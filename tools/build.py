@@ -135,6 +135,63 @@ sys.path.insert(0, str(OUT/"tools/photos"))
 import photos
 import candidates  # photo picker: the photos that fit each image slot (staff edit mode)
 
+# Motion clips (Cullen, 2026-11-30): a short muted loop laid over a photo slot. The photo stays underneath, so
+# it is still the alt text, the poster while the clip loads, and all a visitor sees with reduced motion on.
+# Each line: photo slot (its data-photo name) -> clip file in tools/motion. Delete a line to go back to the still.
+# Same in both launch forms. No boomerang (Cullen, 2026-11-30): each clip plays forward once, no sound, and holds its
+# last frame; never loop a reversed copy. Hero: the full 5 s render. Island green: its first 3 s (the camera turns after that).
+# Encoded at 1080p (Lanczos plus light sharpening, CRF 22) from the 16 Mbps Higgsfield originals; the renders are 720p.
+# Each clip also gets a small per-channel colour lift fitted to its poster photo, so the hand-off from photo to clip
+# does not darken (2026-11-30). A Real-ESRGAN upscale was tried and not used: crisper edges, painted grass.
+MOTION = {
+    "home:hero-aerial": "hero-aerial.mp4",
+    "home:g18": "island-green.mp4",
+}
+MOTION_CSS = (".figure-frame.has-motion{position:relative}video.motion{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"
+              "object-position:var(--pos,50% 50%);pointer-events:none}"
+              "@media(max-width:700px){video.motion{object-position:var(--pos-m,var(--pos,50% 50%))}}"
+              "@media(prefers-reduced-motion:reduce){video.motion{display:none}}\n")
+# Clips below the fold start when half of them scrolls into view, not at page load, so a visitor sees the move
+# instead of a clip that already finished (2026-11-30). Still forward only, once, holding the last frame; nothing plays
+# with reduced motion on. Without IntersectionObserver the clip just plays.
+MOTION_ON_VIEW = {"home:g18"}
+MOTION_JS = ("\n(function(){var vs=document.querySelectorAll('video.motion[data-play=\"visible\"]');if(!vs.length)return;"
+             "if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;"
+             "var go=function(v){var p=v.play();if(p&&p.catch)p.catch(function(){})};"
+             "if(!('IntersectionObserver' in window)){vs.forEach(go);return}"
+             "var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){o.unobserve(e.target);go(e.target)}})},{threshold:.5});"
+             "vs.forEach(function(v){o.observe(v)})})();\n")
+
+def motion(slug, s, prefix):
+    """Put each MOTION clip for this page right after its photo, inside the same frame."""
+    page = slug or "home"
+    for slot, clip in MOTION.items():
+        if not slot.startswith(page + ":"): continue
+        assert (OUT/"tools/motion"/clip).exists(), ("motion clip missing", clip)
+        m = re.search(r'<img [^>]*data-photo="' + re.escape(slot) + r'"[^>]*>', s)
+        assert m, ("motion slot", slot)
+        img = m.group(0)
+        poster = re.search(r'src="([^"]*)"', img).group(1)
+        style = re.search(r'style="([^"]*)"', img)
+        start = ('data-play="visible" preload="auto"' if slot in MOTION_ON_VIEW else 'autoplay preload="metadata"')
+        video = (f'<video class="motion" src="{prefix}assets/video/{clip}" poster="{poster}" muted {start} playsinline '
+                 f'aria-hidden="true" tabindex="-1"' + (f' style="{style.group(1)}"' if style else "") + '></video>')
+        s = s[:m.end()] + video + s[m.end():]
+        # the frame that holds the photo becomes the positioning box for the clip
+        i = s.rfind("<div ", 0, m.start())
+        j = s.find(">", i)
+        tag = s[i:j]
+        tag = tag.replace('class="', 'class="has-motion ', 1) if 'class="' in tag else tag + ' class="has-motion"'
+        s = s[:i] + tag + s[j:]
+    return s
+
+def install_motion():
+    clips = sorted(set(MOTION.values()))
+    if not clips: return
+    (OUT/"assets/video").mkdir(parents=True, exist_ok=True)
+    for c in clips:
+        shutil.copy(OUT/"tools/motion"/c, OUT/"assets/video"/c)
+
 def club_items(mails, week):
     # newest first, with the week at a glance tagged where it falls by date
     items = [dict(m, week=False) for m in mails]
@@ -535,6 +592,7 @@ def build():
         for f in ("heron-mark-reverse.png", "heron-mark.png", "apple-touch-icon.png", "favicon-64.png"):
             shutil.copy(OUT/"tools/brand"/f, OUT/"assets/img"/f)
     photos.install(OUT)
+    install_motion()
     global MAILS, WEEK
     MAILS, WEEK = club_emails.write()
     exec_url = edit_exec()
@@ -560,6 +618,7 @@ def build():
         s = re.sub(r' data-to="[^"]*"', "", s)
         s = edit(f, s)
         s = photos.apply(slug, s)
+        s = motion(slug, s, prefix)
         # Golf Camps is now Junior Golf: camps, Operation 36 and the junior academy (E10 option A, Cullen 2026-10-17)
         s = s.replace(">Golf Camps<", ">Junior Golf<")
         # Junior Golf hub (Braeden, 2026-11-20): the menu, phone menu and footer entry opens /junior-golf/, whose
@@ -605,12 +664,12 @@ def build():
     t = t[:a] + ("document.querySelectorAll('.inquiry-form:not([data-live])').forEach(function(f){f.addEventListener('submit',function(e){"
         "e.preventDefault();var n=f.querySelector('.form-note');if(n){n.style.display='block';"
         "n.textContent='Preview only. This form is not connected yet, so nothing was sent.';}})});") + t[b:]
-    js.write_text(t)
+    js.write_text(t + MOTION_JS)
     # June CSS: the mobile .btn padding squeezed the menu icon to 4px wide
     css = OUT/"assets/css/style.css"
     shop_css = "" if SOFT else SHOP_CSS + (SHOP_MENU_CSS if SHOP_PLACEMENT == "menu" else "")
     css.write_text(photos.css(css.read_text() + "\n.btn.menu-toggle{padding:8px;gap:0}.menu-toggle svg{flex-shrink:0}\n.hp{position:absolute;left:-9999px}\n" + WEEK_CSS + NAV_CSS + SR_CSS + HERO_H1_CSS
-                              + ("" if SOFT else HERON_CSS) + JUNIOR_CSS + IMG_CSS + shop_css))
+                              + ("" if SOFT else HERON_CSS) + JUNIOR_CSS + IMG_CSS + MOTION_CSS + shop_css))
     shutil.copy(OUT/"tools/members/weather.js", OUT/"assets/js/weather.js")
     shutil.copy(OUT/"tools/forms/inquiry.js", OUT/"assets/js/inquiry.js")
     if exec_url:
