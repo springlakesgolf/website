@@ -250,6 +250,22 @@ class LaunchForms(unittest.TestCase):
             self.assertEqual(css.count(".hero h1.hero-title{"), 1, out.name)  # one copy, from HERO_H1_CSS
             self.assertIn("color:var(--gold-soft)", css[css.index(".hero h1.hero-title{"):].split("}")[0], out.name)
 
+    def test_every_built_button_has_a_type(self):
+        # a button with no type acts as the default button of any form around it; the phone menu's open and close
+        # buttons come from the June pages without one
+        for out in (self.soft, self.full):
+            pages = [p for p in sorted(out.rglob("*.html")) if p.relative_to(out).parts[0] != "tools"]
+            menus = 0
+            for p in pages:
+                s = p.read_text()
+                bare = [b for b in re.findall(r"<button\b[^>]*>", s) if not re.search(r"\btype=", b)]
+                self.assertEqual(bare, [], (out.name, p.relative_to(out).as_posix()))
+                for bid in ("menuToggle", "drawerClose"):
+                    tags = re.findall(rf'<button\b[^>]*\bid="{bid}"[^>]*>', s)
+                    self.assertTrue(all('type="button"' in t for t in tags), (out.name, p.relative_to(out).as_posix(), bid))
+                    menus += len(tags)
+            self.assertGreaterEqual(menus, 2 * len(set(ADDRESSES) - {"tournaments", "events-spring-lakes"}), out.name)
+
     def test_no_dashes(self):
         for t in (self.soft_text, self.full_text):
             self.assertNotIn("—", t); self.assertNotIn("–", t)

@@ -548,6 +548,10 @@ def build():
     for f, slug in SLUG.items():
         prefix = "../" if slug else ""
         s = (SRC/f).read_text()
+        # the phone menu's open and close buttons are plain buttons, not a form's default button
+        for bid in ("menuToggle", "drawerClose"):
+            s, n = re.subn(rf'<button (?![^>]*\btype=)([^>]*\bid="{bid}")', r'<button type="button" \1', s)
+            assert n == 1, (f, bid, n)
         s = re.sub(r'href="([a-z-]+\.html)(#[^"]*)?"', lambda m: rel(prefix, m), s)
         s = s.replace('src="assets/', f'src="{prefix}assets/').replace('href="assets/', f'href="{prefix}assets/')
         s = s.replace('poster="assets/', f'poster="{prefix}assets/')
