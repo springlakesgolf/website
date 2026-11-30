@@ -138,7 +138,8 @@ import candidates  # photo picker: the photos that fit each image slot (staff ed
 # Motion clips (Cullen, 2026-11-30): a short muted loop laid over a photo slot. The photo stays underneath, so
 # it is still the alt text, the poster while the clip loads, and all a visitor sees with reduced motion on.
 # Each line: photo slot (its data-photo name) -> clip file in tools/motion. Delete a line to go back to the still.
-# Same in both launch forms. Clips are Seedance 5 second renders played forward then back (10 s, no sound).
+# Same in both launch forms. Clips are Seedance renders played forward then back, no sound (hero: all 5 s;
+# island green: its first 2.5 s, since the camera turns after that).
 MOTION = {
     "home:hero-aerial": "hero-aerial.mp4",
     "home:g18": "island-green.mp4",
