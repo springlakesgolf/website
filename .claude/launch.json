@@ -24,6 +24,20 @@
         "C:/Users/culle/Projects/springlakes-website"
       ],
       "port": 8743
+    },
+    {
+      "name": "springlakes-website-full",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8745",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/Users/cullenpacas/Projects/springlakes-website-full-preview"
+      ],
+      "port": 8745
     }
   ]
 }
