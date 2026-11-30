@@ -140,6 +140,7 @@ import candidates  # photo picker: the photos that fit each image slot (staff ed
 # Each line: photo slot (its data-photo name) -> clip file in tools/motion. Delete a line to go back to the still.
 # Same in both launch forms. No boomerang (Cullen, 2026-11-30): each clip plays forward once, no sound, and holds its
 # last frame; never loop a reversed copy. Hero: the full 5 s render. Island green: its first 3 s (the camera turns after that).
+# Encoded at 1080p (Lanczos plus light sharpening, CRF 22) from the 16 Mbps Higgsfield originals; the renders are 720p.
 MOTION = {
     "home:hero-aerial": "hero-aerial.mp4",
     "home:g18": "island-green.mp4",
