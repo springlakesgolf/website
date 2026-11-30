@@ -63,6 +63,19 @@ class LaunchForms(unittest.TestCase):
                     self.assertIn(attr, m.group(1), (slot, attr))
                 # no boomerang (Cullen, 2026-11-30): plays forward once and holds the last frame
                 self.assertNotIn("loop", m.group(1), slot)
+                # below the fold: starts when scrolled into view, not at page load (2026-11-30)
+                if slot in b.MOTION_ON_VIEW:
+                    self.assertIn('data-play="visible"', m.group(1), slot)
+                    self.assertNotIn("autoplay", m.group(1), slot)
+                else:
+                    self.assertIn("autoplay", m.group(1), slot)
+                    self.assertNotIn("data-play", m.group(1), slot)
+            js = (out/"assets/js/site.js").read_text()
+            self.assertEqual(js.count("video.motion[data-play"), 1)
+            for bit in ("IntersectionObserver", "prefers-reduced-motion: reduce", "o.unobserve(e.target)"):
+                self.assertIn(bit, js)
+            self.assertNotIn(".loop", js)
+            self.assertNotIn("playbackRate", js)
             css = (out/"assets/css/style.css").read_text()
             self.assertIn("@media(prefers-reduced-motion:reduce){video.motion{display:none}}", css)
 

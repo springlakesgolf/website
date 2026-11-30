@@ -141,6 +141,8 @@ import candidates  # photo picker: the photos that fit each image slot (staff ed
 # Same in both launch forms. No boomerang (Cullen, 2026-11-30): each clip plays forward once, no sound, and holds its
 # last frame; never loop a reversed copy. Hero: the full 5 s render. Island green: its first 3 s (the camera turns after that).
 # Encoded at 1080p (Lanczos plus light sharpening, CRF 22) from the 16 Mbps Higgsfield originals; the renders are 720p.
+# Each clip also gets a small per-channel colour lift fitted to its poster photo, so the hand-off from photo to clip
+# does not darken (2026-11-30). A Real-ESRGAN upscale was tried and not used: crisper edges, painted grass.
 MOTION = {
     "home:hero-aerial": "hero-aerial.mp4",
     "home:g18": "island-green.mp4",
@@ -149,6 +151,16 @@ MOTION_CSS = (".figure-frame.has-motion{position:relative}video.motion{position:
               "object-position:var(--pos,50% 50%);pointer-events:none}"
               "@media(max-width:700px){video.motion{object-position:var(--pos-m,var(--pos,50% 50%))}}"
               "@media(prefers-reduced-motion:reduce){video.motion{display:none}}\n")
+# Clips below the fold start when half of them scrolls into view, not at page load, so a visitor sees the move
+# instead of a clip that already finished (2026-11-30). Still forward only, once, holding the last frame; nothing plays
+# with reduced motion on. Without IntersectionObserver the clip just plays.
+MOTION_ON_VIEW = {"home:g18"}
+MOTION_JS = ("\n(function(){var vs=document.querySelectorAll('video.motion[data-play=\"visible\"]');if(!vs.length)return;"
+             "if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;"
+             "var go=function(v){var p=v.play();if(p&&p.catch)p.catch(function(){})};"
+             "if(!('IntersectionObserver' in window)){vs.forEach(go);return}"
+             "var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){o.unobserve(e.target);go(e.target)}})},{threshold:.5});"
+             "vs.forEach(function(v){o.observe(v)})})();\n")
 
 def motion(slug, s, prefix):
     """Put each MOTION clip for this page right after its photo, inside the same frame."""
@@ -161,8 +173,9 @@ def motion(slug, s, prefix):
         img = m.group(0)
         poster = re.search(r'src="([^"]*)"', img).group(1)
         style = re.search(r'style="([^"]*)"', img)
-        video = (f'<video class="motion" src="{prefix}assets/video/{clip}" poster="{poster}" muted autoplay playsinline '
-                 f'preload="metadata" aria-hidden="true" tabindex="-1"' + (f' style="{style.group(1)}"' if style else "") + '></video>')
+        start = ('data-play="visible" preload="auto"' if slot in MOTION_ON_VIEW else 'autoplay preload="metadata"')
+        video = (f'<video class="motion" src="{prefix}assets/video/{clip}" poster="{poster}" muted {start} playsinline '
+                 f'aria-hidden="true" tabindex="-1"' + (f' style="{style.group(1)}"' if style else "") + '></video>')
         s = s[:m.end()] + video + s[m.end():]
         # the frame that holds the photo becomes the positioning box for the clip
         i = s.rfind("<div ", 0, m.start())
@@ -651,7 +664,7 @@ def build():
     t = t[:a] + ("document.querySelectorAll('.inquiry-form:not([data-live])').forEach(function(f){f.addEventListener('submit',function(e){"
         "e.preventDefault();var n=f.querySelector('.form-note');if(n){n.style.display='block';"
         "n.textContent='Preview only. This form is not connected yet, so nothing was sent.';}})});") + t[b:]
-    js.write_text(t)
+    js.write_text(t + MOTION_JS)
     # June CSS: the mobile .btn padding squeezed the menu icon to 4px wide
     css = OUT/"assets/css/style.css"
     shop_css = "" if SOFT else SHOP_CSS + (SHOP_MENU_CSS if SHOP_PLACEMENT == "menu" else "")
