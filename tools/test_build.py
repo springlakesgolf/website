@@ -49,6 +49,21 @@ class LaunchForms(unittest.TestCase):
     def tearDownClass(cls):
         for d in (cls.soft, cls.full): shutil.rmtree(d, ignore_errors=True)
 
+    def test_motion_clips_are_muted_over_their_photo_in_both_forms(self):
+        # MOTION in tools/build.py: each clip sits on top of its photo, silent, with the photo as poster and
+        # the reduced-motion fallback (Cullen, 2026-11-30)
+        import build as b
+        for out in (self.soft, self.full):
+            home = (out/"index.html").read_text()
+            for slot, clip in b.MOTION.items():
+                self.assertTrue((out/"assets/video"/clip).exists(), clip)
+                m = re.search(r'<img [^>]*data-photo="' + re.escape(slot) + r'"[^>]*><video ([^>]*)></video>', home)
+                self.assertTrue(m, slot)
+                for attr in ("muted", "playsinline", "loop", 'aria-hidden="true"', f'src="assets/video/{clip}"', 'poster="assets/img/'):
+                    self.assertIn(attr, m.group(1), (slot, attr))
+            css = (out/"assets/css/style.css").read_text()
+            self.assertIn("@media(prefers-reduced-motion:reduce){video.motion{display:none}}", css)
+
     def test_soft_has_no_shop_link(self):
         self.assertNotIn(self.shop, self.soft_text)
         self.assertNotIn("myshopify", self.soft_text)
