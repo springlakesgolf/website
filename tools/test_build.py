@@ -59,8 +59,10 @@ class LaunchForms(unittest.TestCase):
                 self.assertTrue((out/"assets/video"/clip).exists(), clip)
                 m = re.search(r'<img [^>]*data-photo="' + re.escape(slot) + r'"[^>]*><video ([^>]*)></video>', home)
                 self.assertTrue(m, slot)
-                for attr in ("muted", "playsinline", "loop", 'aria-hidden="true"', f'src="assets/video/{clip}"', 'poster="assets/img/'):
+                for attr in ("muted", "playsinline", 'aria-hidden="true"', f'src="assets/video/{clip}"', 'poster="assets/img/'):
                     self.assertIn(attr, m.group(1), (slot, attr))
+                # no boomerang (Cullen, 2026-11-30): plays forward once and holds the last frame
+                self.assertNotIn("loop", m.group(1), slot)
             css = (out/"assets/css/style.css").read_text()
             self.assertIn("@media(prefers-reduced-motion:reduce){video.motion{display:none}}", css)
 

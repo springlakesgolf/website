@@ -138,8 +138,8 @@ import candidates  # photo picker: the photos that fit each image slot (staff ed
 # Motion clips (Cullen, 2026-11-30): a short muted loop laid over a photo slot. The photo stays underneath, so
 # it is still the alt text, the poster while the clip loads, and all a visitor sees with reduced motion on.
 # Each line: photo slot (its data-photo name) -> clip file in tools/motion. Delete a line to go back to the still.
-# Same in both launch forms. Clips are Seedance renders played forward then back, no sound (hero: all 5 s;
-# island green: its first 2.5 s, since the camera turns after that).
+# Same in both launch forms. No boomerang (Cullen, 2026-11-30): each clip plays forward once, no sound, and holds its
+# last frame; never loop a reversed copy. Hero: the full 5 s render. Island green: its first 3 s (the camera turns after that).
 MOTION = {
     "home:hero-aerial": "hero-aerial.mp4",
     "home:g18": "island-green.mp4",
@@ -160,7 +160,7 @@ def motion(slug, s, prefix):
         img = m.group(0)
         poster = re.search(r'src="([^"]*)"', img).group(1)
         style = re.search(r'style="([^"]*)"', img)
-        video = (f'<video class="motion" src="{prefix}assets/video/{clip}" poster="{poster}" muted autoplay loop playsinline '
+        video = (f'<video class="motion" src="{prefix}assets/video/{clip}" poster="{poster}" muted autoplay playsinline '
                  f'preload="metadata" aria-hidden="true" tabindex="-1"' + (f' style="{style.group(1)}"' if style else "") + '></video>')
         s = s[:m.end()] + video + s[m.end():]
         # the frame that holds the photo becomes the positioning box for the clip
