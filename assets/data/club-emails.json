@@ -1,6 +1,12 @@
 {
  "emails": [
   {
+   "date": "2026-12-02",
+   "label": "Dec 2",
+   "title": "Reminder: Our Christmas Sale Starts Tomorrow!",
+   "link": "https://mailchi.mp/b1cd181c4824/reminder-our-christmas-sale-starts-tomorrow"
+  },
+  {
    "date": "2026-11-26",
    "label": "Nov 26",
    "title": "Last Call for Santa Brunch",
@@ -23,12 +29,6 @@
    "label": "Nov 16",
    "title": "Spring Lakes Honey - Reserve Your Jars Today!",
    "link": "https://mailchi.mp/f42660bf7f11/spring-lakes-honey-reserve-your-jars-today-6752993"
-  },
-  {
-   "date": "2026-11-12",
-   "label": "Nov 12",
-   "title": "Final Week of the 2026 Season",
-   "link": "https://mailchi.mp/19f72ad53dc7/final-week-of-the-2026-season-6752935"
   }
  ],
  "week": null,
