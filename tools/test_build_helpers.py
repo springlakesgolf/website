@@ -52,7 +52,8 @@ class EscTest(unittest.TestCase):
 
     def test_other_inputs_escape_as_before(self):
         old = lambda v: str(v or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
-        for v in ("", "x", "Fish & Chips", '<a href="x">&</a>', "Cullen's", 18, -1.3, 4962, 2.5, True, "0", " "):
+        for v in ("", "x", "Fish & Chips", '<a href="x">&</a>', "Cullen's", 18, -1.3, 4962, 2.5, True, "0", " ",
+                  [], {}, (), 0j, ["<b>"]):
             self.assertEqual(b.esc(v), old(v), v)
 
     def test_returns_str(self):

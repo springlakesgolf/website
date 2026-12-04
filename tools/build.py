@@ -263,8 +263,9 @@ EVENTS_SEED = OUT/"tools/members/events.json"
 EVENT_PILL = {"Sign-up open": "evh-open", "Opens soon": "evh-soon", "Details to come": "evh-later"}
 
 def esc(v):
-    # None and False are empty; a zero (0, 0.0) is a real value and stays "0"
-    return ("" if v is None or v is False else str(v)).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+    # a numeric zero (0, 0.0) is a real value and stays "0"; None, False and other empties stay ""
+    keep_zero = isinstance(v, (int, float)) and not isinstance(v, bool) and v == 0
+    return (str(v) if keep_zero else str(v or "")).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 def https(v):
     v = str(v or "").strip()
