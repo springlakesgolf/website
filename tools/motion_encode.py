@@ -4,7 +4,7 @@
 Run by hand: python3 tools/motion_encode.py   (needs ffmpeg, Pillow, numpy)
 Writes tools/motion/*.mp4 and assets/video/*.mp4. No boomerang: each clip plays forward once and the page holds the
 last frame. Changes from the 2026-11-30 encode, from the design review:
-  * the camera eases to a stop over the last ~0.8 s (time remap plus motion interpolation) instead of freezing at speed
+  * the camera eases to a stop over the last ~0.7 s (time remap, blended in-between frames; motion-compensated interpolation smeared the trees) instead of freezing at speed
   * colour is fitted per channel (mean and spread) to the first frame of the poster photo, so the photo to clip hand-off
     does not pop, and the sharpening is lighter (less crunch on the pines)
 """
@@ -17,9 +17,9 @@ ROOT = Path(__file__).resolve().parent.parent
 M = Path.home()/"Downloads/Marketing & Promotions"
 CLIPS = {
     # name: (source render, poster photo, width x height, source seconds kept, ease-out seconds, end speed)
-    "hero-aerial": (M/"Higgsfield test clip 2 tighter prompt 2026-11-30.mp4", ROOT/"assets/img/hero-aerial.jpg", (1920, 1080), 5.04, 0.8, 0.35),
+    "hero-aerial": (M/"Higgsfield test clip 2 tighter prompt 2026-11-30.mp4", ROOT/"assets/img/hero-aerial.jpg", (1920, 1080), 5.04, 0.7, 0.55),
     "island-green": (M/"Course motion clips 2026-11-30/Spring Lakes island green aerial Seedance 2026-11-30.mp4",
-                     ROOT/"assets/img/sl26-island-green-m.webp", (1440, 1080), 2.6, 0.9, 0.35),
+                     ROOT/"assets/img/sl26-island-green-m.webp", (1440, 1080), 2.6, 0.7, 0.55),
 }
 
 def stats(img, w=320):
@@ -41,7 +41,7 @@ def run(name, gain, off):
     src, poster, (w, h), keep, ease, end = CLIPS[name]
     lut = ":".join(f"{c}='clip(val*{g:.4f}+{o:.3f},0,255)'" for c, g, o in zip("rgb", gain, off))
     vf = (f"trim=duration={keep},setpts=PTS-STARTPTS,setpts='{ease_expr(keep, ease, end)}',"
-          f"minterpolate=fps=48:mi_mode=mci:mc_mode=aobmc:vsbmc=1,scale={w}:{h}:flags=lanczos,unsharp=5:5:0.3,lutrgb={lut},"
+          f"minterpolate=fps=48:mi_mode=blend,scale={w}:{h}:flags=lanczos,unsharp=5:5:0.3,lutrgb={lut},"
           "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p")
     out = ROOT/"tools/motion"/f"{name}.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-an", "-vf", vf, "-c:v", "libx264", "-preset", "slow", "-crf", "22",
