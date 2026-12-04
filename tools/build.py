@@ -663,6 +663,7 @@ def build():
             '<title>Member Events | Spring Lakes Golf Club</title>'
             '<meta name="description" content="Club events at Spring Lakes are for members. Find them in the Member’s Area.">'
             '<meta http-equiv="refresh" content="0; url=../members/#events">'
+            '<link rel="icon" type="image/png" href="../assets/img/' + MARK["icon"] + '">'
             '<link rel="canonical" href="../members/"><a href="../members/#events">Member events</a>')
     # preview forms send nothing; they get wired to the inquiry sheet at launch
     js = OUT/"assets/js/site.js"; t = js.read_text()
