@@ -58,7 +58,7 @@ def slots(hero):
             ("golf-aerial.jpg", golf, "", None, "50% 55%" if golf == "property-wide" else "50% 30%", "56% 50%" if golf == "property-wide" else "36% 50%"),
             ("course-east.webp", "green-big-sky", "m", None, "50% 70%", "50% 70%"),
         ],
-        "golf-academy": [("g05.webp", "bunker-shot", "", None, "50% 47%", "42% 50%")],
+        "golf-academy": [("g05.webp", "coach-grip", "", None, "50% 28%", "50% 50%")],
         "golf-camps": [("g26.webp", "bunker-blue-sky", "", None, "50% 60%", "30% 50%")],
         "memberships": [("g15.webp", "clubhouse-green", "", None, "50% 42%", "52% 50%")],
         "contact-us": [("g04.webp", "clubhouse-aerial", "", None, "50% 55%", "58% 50%")],

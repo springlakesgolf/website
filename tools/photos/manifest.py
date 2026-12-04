@@ -49,6 +49,8 @@ PHOTOS = {
     "foursome-tee":      ("_RSN8959", None, "A foursome on the tee"),
     "walking-bags":      ("_RSN9469", None, "Two members walking a fairway with their bags"),
     "driver-swing":      ("RSN06336", None, "A member finishing a driver swing"),
+    # teaching (junior photo consent collected at camp registration, confirmed by Cullen 2026-12-04)
+    "coach-grip":        ("Summer Camp|_RSN0642", None, "A coach crouched on the range, setting a junior golfer's grip"),
 }
 
 def name(pid, size=""):

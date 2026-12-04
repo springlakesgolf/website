@@ -1564,6 +1564,12 @@
     "group": "play"
    },
    {
+    "id": "coach-grip",
+    "file": "sl26-coach-grip-t.webp",
+    "alt": "A coach crouched on the range, setting a junior golfer's grip",
+    "group": "play"
+   },
+   {
     "id": "walking-fairway-bag",
     "file": "sl26-walking-fairway-bag-t.webp",
     "alt": "A golfer carrying a bag up the fairway",
@@ -2701,12 +2707,18 @@
  },
  "golf-academy:g05": {
   "label": "Golf Academy page, top photo",
-  "current": "sl26-bunker-shot.webp",
+  "current": "sl26-coach-grip.webp",
   "options": [
    {
     "id": "chip-shot",
     "file": "sl26-chip-shot-t.webp",
     "alt": "A golfer chipping onto a green",
+    "group": "play"
+   },
+   {
+    "id": "bunker-shot",
+    "file": "sl26-bunker-shot-t.webp",
+    "alt": "A golfer playing from a bunker, sand in the air",
     "group": "play"
    },
    {
@@ -4504,6 +4516,12 @@
     "group": "play"
    },
    {
+    "id": "coach-grip",
+    "file": "sl26-coach-grip-t.webp",
+    "alt": "A coach crouched on the range, setting a junior golfer's grip",
+    "group": "play"
+   },
+   {
     "id": "walking-fairway-bag",
     "file": "sl26-walking-fairway-bag-t.webp",
     "alt": "A golfer carrying a bag up the fairway",
@@ -5302,6 +5320,12 @@
     "group": "play"
    },
    {
+    "id": "coach-grip",
+    "file": "sl26-coach-grip-t.webp",
+    "alt": "A coach crouched on the range, setting a junior golfer's grip",
+    "group": "play"
+   },
+   {
     "id": "walking-fairway-bag",
     "file": "sl26-walking-fairway-bag-t.webp",
     "alt": "A golfer carrying a bag up the fairway",
@@ -5731,6 +5755,12 @@
     "id": "driver-swing",
     "file": "sl26-driver-swing-t.webp",
     "alt": "A member finishing a driver swing",
+    "group": "play"
+   },
+   {
+    "id": "coach-grip",
+    "file": "sl26-coach-grip-t.webp",
+    "alt": "A coach crouched on the range, setting a junior golfer's grip",
     "group": "play"
    },
    {
@@ -6331,6 +6361,12 @@
     "id": "driver-swing",
     "file": "sl26-driver-swing-t.webp",
     "alt": "A member finishing a driver swing",
+    "group": "play"
+   },
+   {
+    "id": "coach-grip",
+    "file": "sl26-coach-grip-t.webp",
+    "alt": "A coach crouched on the range, setting a junior golfer's grip",
     "group": "play"
    },
    {
