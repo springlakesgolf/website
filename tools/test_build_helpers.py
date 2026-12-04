@@ -41,14 +41,41 @@ class EscTest(unittest.TestCase):
         self.assertEqual(b.esc(-1.3), "-1.3")
         self.assertEqual(b.esc(4962), "4962")
 
-    def test_zero_is_currently_empty(self):
-        # pins today's behaviour: `v or ""` turns 0 (and False) into ""; Proposed fix logged 2026-12-03 in ~/CullenAI/Knowledge/Backlog.md
-        self.assertEqual(b.esc(0), "")
+    def test_zero_is_kept(self):
+        # a zero count must not vanish from a built page (was "" under `v or ""` until 2026-12-03)
+        self.assertEqual(b.esc(0), "0")
+        self.assertEqual(b.esc(0.0), "0.0")
+
+    def test_none_and_false_stay_empty(self):
+        self.assertEqual(b.esc(None), "")
         self.assertEqual(b.esc(False), "")
 
+    def test_other_inputs_escape_as_before(self):
+        old = lambda v: str(v or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+        for v in ("", "x", "Fish & Chips", '<a href="x">&</a>', "Cullen's", 18, -1.3, 4962, 2.5, True, "0", " ",
+                  [], {}, (), 0j, ["<b>"]):
+            self.assertEqual(b.esc(v), old(v), v)
+
     def test_returns_str(self):
-        for v in (None, 0, 7, 2.5, "x"):
+        for v in (None, False, 0, 7, 2.5, "x"):
             self.assertIsInstance(b.esc(v), str)
+
+
+class EventsPageUnchangedTest(unittest.TestCase):
+    """esc only feeds the Club Events list; with the real events data the rebuilt list must be
+    byte for byte what the old esc gave, so keeping zeros changes nothing else on the page."""
+
+    def test_club_events_list_matches_old_esc(self):
+        old = lambda v: str(v or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+        new_html = b.club_events()
+        keep = b.esc
+        try:
+            b.esc = old
+            old_html = b.club_events()
+        finally:
+            b.esc = keep
+        self.assertIn("evh-list", new_html)
+        self.assertEqual(new_html, old_html)
 
 
 class CutTest(unittest.TestCase):
