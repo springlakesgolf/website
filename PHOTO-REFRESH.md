@@ -29,12 +29,12 @@ The site now runs on the Rich Nixx Media 2026 photos. Picks and the do-not-use l
 | Home | Academy card | `chip-shot` | Golfer chipping onto a green |
 | Home | Junior Golf card | `bunker-blue-sky` | Bunker and fairway, blue sky |
 | Golf | hero | `property-wide` | Wide over the property, island green and clubhouse |
-| Golf Academy | hero | `bunker-shot` | Bunker shot, sand in the air |
+| Golf Academy | hero | `coach-grip` | A coach setting a junior's grip on the range (2026-12-04) |
 | Junior Golf | hero | `bunker-blue-sky` | Bunker and fairway, blue sky |
 | Memberships | hero | `clubhouse-green` | Clubhouse across a green, Canada flag pin |
 | Contact | hero | `clubhouse-aerial` | Clubhouse and island green from the air |
 | Dining | hero | `clubhouse-fountain` | Clubhouse across the pond and fountain |
-| Dining | figure | `clubhouse-gardens` | Clubhouse veranda and gardens |
+| Dining | figure | `clubhouse-green` | The clubhouse across a green, Canada flag pin (2026-12-04; swap to `clubhouse-pond-reeds` once the PC exports it full size) |
 | Members | hero | `members-putting` | Members putting under a big sky |
 | Members | events card, corporate and golf days | `teams-clubhouse` | Both Ryder Cup teams at the clubhouse |
 | Members | events card, social celebrations | `banquet-room` | Members in the banquet room (members area only) |
@@ -74,3 +74,10 @@ In "Suggest an edit" mode, tapping a photo (or the background of a page's top ba
 ## Still to come
 - Member Guest photos are not downloaded yet.
 - Drive 2 (F:) has not been mirrored since the Club Championship set was sorted.
+
+## Photo fixes (2026-12-04)
+- The grey building with the veranda and gardens is the PRO SHOP, not the clubhouse. The clubhouse is the long low building by the pond and fountain, with the dining room windows. Photo ids and alt text that call the veranda building "clubhouse" (`clubhouse-gardens`, `clubhouse-path`, and the veranda and walkway entries in `library.py`) are named wrong; do not use them where the words say clubhouse or dining.
+- Dining figure: `clubhouse-gardens` (pro shop) out, `clubhouse-green` in. It is also the Memberships hero, so swap to `clubhouse-pond-reeds` once it has full size files.
+- Golf Academy hero: `coach-grip` (Junior Summer Camp `_RSN0642`). Cullen confirmed 2026-12-04 that photo consent was collected at camp registration. The file came from a 2000 px copy sent from the PC (`~/CullenAI/Inbox/pc-photos-2026-12-04/teaching-1-rsn0642.jpg`), exported with the same sizes and limits as `export.py`.
+- Still open: the home page clubhouse and dining teaser (`clubhouse-path`) and the course gallery's Clubhouse section also show the pro shop building.
+
