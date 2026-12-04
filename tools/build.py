@@ -263,7 +263,8 @@ EVENTS_SEED = OUT/"tools/members/events.json"
 EVENT_PILL = {"Sign-up open": "evh-open", "Opens soon": "evh-soon", "Details to come": "evh-later"}
 
 def esc(v):
-    return str(v or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+    # None and False are empty; a zero (0, 0.0) is a real value and stays "0"
+    return ("" if v is None or v is False else str(v)).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 def https(v):
     v = str(v or "").strip()
