@@ -42,7 +42,7 @@ class EscTest(unittest.TestCase):
         self.assertEqual(b.esc(4962), "4962")
 
     def test_zero_is_currently_empty(self):
-        # pins today's behaviour: `v or ""` turns 0 (and False) into "" (see Backlog Proposed)
+        # pins today's behaviour: `v or ""` turns 0 (and False) into ""; Proposed fix logged 2026-12-03 in ~/CullenAI/Knowledge/Backlog.md
         self.assertEqual(b.esc(0), "")
         self.assertEqual(b.esc(False), "")
 
