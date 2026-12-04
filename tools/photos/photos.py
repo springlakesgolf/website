@@ -64,7 +64,7 @@ def slots(hero):
         "contact-us": [("g04.webp", "clubhouse-aerial", "", None, "50% 55%", "58% 50%")],
         "food-beverage": [
             ("g25.webp", "clubhouse-fountain", "", None, "50% 35%", "8% 50%"),
-            ("clubhouse.jpg", "clubhouse-gardens", "m", None, "60% 50%", "60% 50%"),
+            ("clubhouse.jpg", "clubhouse-green", "m", None, "50% 50%", "50% 50%"),  # the real clubhouse; the veranda building is the pro shop
         ],
         "members": [
             ("g17.webp", "members-putting", "", None, "50% 63%", "40% 50%"),
