@@ -150,7 +150,8 @@ MOTION = {
 MOTION_CSS = (".figure-frame.has-motion{position:relative}video.motion{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"
               "object-position:var(--pos,50% 50%);pointer-events:none}"
               "@media(max-width:700px){video.motion{object-position:var(--pos-m,var(--pos,50% 50%))}}"
-              "@media(prefers-reduced-motion:reduce){video.motion{display:none}}\n")
+              "@media(prefers-reduced-motion:reduce){video.motion{display:none}}\n"
+              ".about-video::before,.about-video::after{content:none}\n")  # no navy scrims over the island green (design review 2026-12-03)
 # Clips below the fold start when half of them scrolls into view, not at page load, so a visitor sees the move
 # instead of a clip that already finished (2026-11-30). Still forward only, once, holding the last frame; nothing plays
 # with reduced motion on. Without IntersectionObserver the clip just plays.
