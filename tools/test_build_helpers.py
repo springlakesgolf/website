@@ -1,5 +1,5 @@
-"""Unit tests for two small build.py helpers: esc (escapes text put into built pages)
-and cut (swaps a marked span of a page). Fast, no build, no June source folder needed.
+"""Unit tests for small build.py helpers: esc (escapes text put into built pages),
+cut (swaps a marked span of a page), and shop_a and shop_link (where the online pro shop link goes). Fast, no build, no June source folder needed.
 Run: python3 -m unittest tools/test_build_helpers.py
 """
 import sys, unittest
@@ -130,6 +130,122 @@ class CutTest(unittest.TestCase):
             b.cut("a<M>b", "<M>", "<M>", "X", "p")
         with self.assertRaises(AssertionError):
             b.cut("a<M>b<M>c", "<M>", "<M>", "X", "p")
+
+
+class ShopATest(unittest.TestCase):
+    """shop_a: one link to the online pro shop that opens in a new tab."""
+
+    def test_link_to_shop_in_new_tab(self):
+        a = b.shop_a("Shop")
+        self.assertEqual(a, f'<a href="{b.SHOP_URL}" target="_blank" rel="noopener">Shop{b.NEW_TAB}</a>')
+
+    def test_no_class_attribute_without_class(self):
+        self.assertNotIn("class=", b.shop_a("Shop").replace(b.NEW_TAB, ""))
+
+    def test_class_only_when_given(self):
+        self.assertTrue(b.shop_a("Visit the shop", "btn btn-navy").startswith('<a class="btn btn-navy" href='))
+
+    def test_new_tab_note_for_screen_readers(self):
+        self.assertIn("(opens in a new tab)", b.shop_a("Shop"))
+        self.assertIn('rel="noopener"', b.shop_a("Shop", "sub"))
+
+
+# a made up page with every spot shop_link looks for
+FOOTER = '<div><ul><li><a href="members/">Member\'s Area</a></li></ul></div>'
+TOP = '<nav><ul><li><a href="about/">About</a></li><li><a href="../contact-us/">Contact Us</a></li></ul></nav>'
+PHONE = '<div class="mobile"><a class="sub" href="course-gallery/">Course Gallery</a><a href="contact-us/">Contact Us</a><a class="btn btn-gold" href="x">Book</a></div>'
+GOLF = '<ul class="submenu"><li><a href="courses/">Courses</a></li></ul>'
+MAIN = '<main><section>hello</section></main>'
+PAGE = TOP + GOLF + PHONE + MAIN + FOOTER
+
+
+class ShopLinkTest(unittest.TestCase):
+    URL = b.SHOP_URL
+
+    def count(self, s):
+        return s.count(f'href="{self.URL}"')
+
+    def test_footer_link_for_every_placement(self):
+        for where in ("menu", "golf", "footer", "home"):
+            for f in ("index.html", "about/index.html"):
+                s = b.shop_link(f, PAGE, where)
+                self.assertIn("Member's Area</a></li><li>" + b.shop_a("Pro Shop Online") + "</li></ul></div>", s, (where, f))
+
+    def test_footer_only(self):
+        s = b.shop_link("index.html", PAGE, "footer")
+        self.assertEqual(self.count(s), 1)
+        self.assertEqual(s, PAGE.replace("</li></ul></div>", "</li><li>" + b.shop_a("Pro Shop Online") + "</li></ul></div>"))
+
+    def test_menu_adds_top_menu_and_phone_menu(self):
+        s = b.shop_link("about/index.html", PAGE, "menu")
+        self.assertIn("<li>" + b.shop_a("Shop") + '</li><li><a href="../contact-us/">Contact Us</a></li></ul></nav>', s)
+        self.assertIn(b.shop_a("Shop") + '<a href="contact-us/">Contact Us</a><a class="btn btn-gold"', s)
+        self.assertEqual(self.count(s), 3)
+        self.assertNotIn("shop-band", s)
+        self.assertNotIn("sub-arrow", s)
+
+    def test_golf_adds_dropdown_and_phone_menu(self):
+        s = b.shop_link("about/index.html", PAGE, "golf")
+        item = f'<li><a href="{self.URL}" target="_blank" rel="noopener">Pro Shop Online{b.NEW_TAB}{b.ARROW}</a></li></ul>'
+        self.assertIn('<li><a href="courses/">Courses</a></li>' + item, s)
+        self.assertIn('Course Gallery</a>' + b.shop_a("Pro Shop Online", "sub"), s)
+        self.assertEqual(self.count(s), 3)
+        self.assertNotIn(b.shop_a("Shop"), s)
+
+    def test_home_band_only_on_home_page(self):
+        s = b.shop_link("index.html", PAGE, "home")
+        self.assertIn('</section><section class="bg-cream shop-band">', s)
+        self.assertIn(b.shop_a("Visit the shop", "btn btn-navy") + "</div></section></main>", s)
+        self.assertEqual(self.count(s), 2)
+        other = b.shop_link("about/index.html", PAGE, "home")
+        self.assertNotIn("shop-band", other)
+        self.assertEqual(other, b.shop_link("about/index.html", PAGE, "footer"))
+
+    def test_home_page_needs_no_main_on_other_pages(self):
+        page = PAGE.replace(MAIN, "")
+        self.assertNotIn("shop-band", b.shop_link("about/index.html", page, "home"))
+
+    def test_unknown_placement_refused(self):
+        for where in ("Menu", "header", "band", "nowhere"):
+            with self.assertRaises(AssertionError) as cm:
+                b.shop_link("index.html", PAGE, where)
+            self.assertEqual(cm.exception.args[0], ("SLG_SHOP", where))
+
+    def test_default_placement_from_setting(self):
+        keep = b.SHOP_PLACEMENT
+        try:
+            b.SHOP_PLACEMENT = "golf"
+            self.assertEqual(b.shop_link("index.html", PAGE), b.shop_link("index.html", PAGE, "golf"))
+            b.SHOP_PLACEMENT = "bogus"
+            with self.assertRaises(AssertionError):
+                b.shop_link("index.html", PAGE)
+        finally:
+            b.SHOP_PLACEMENT = keep
+
+    def assertStops(self, page, where, label, f="index.html"):
+        with self.assertRaises(AssertionError) as cm:
+            b.shop_link(f, page, where)
+        self.assertEqual(cm.exception.args[0], (f, "shop link", label))
+
+    def test_stops_without_footer_spot(self):
+        for where in ("menu", "golf", "footer", "home"):
+            self.assertStops(PAGE.replace(FOOTER, ""), where, "footer")
+
+    def test_menu_stops_without_top_menu_or_phone_menu(self):
+        self.assertStops(PAGE.replace(TOP, ""), "menu", "top menu")
+        self.assertStops(PAGE.replace('<a class="btn btn-gold"', '<a class="btn"'), "menu", "phone menu")
+
+    def test_golf_stops_without_dropdown_or_phone_menu(self):
+        self.assertStops(PAGE.replace(GOLF, ""), "golf", "Golf dropdown")
+        self.assertStops(PAGE.replace("Course Gallery", "Gallery"), "golf", "phone menu")
+
+    def test_home_stops_without_main_on_home_page(self):
+        self.assertStops(PAGE.replace(MAIN, ""), "home", "home band")
+
+    def test_page_passed_in_is_unchanged(self):
+        page = str(PAGE)
+        b.shop_link("index.html", page, "menu")
+        self.assertEqual(page, PAGE)
 
 
 if __name__ == "__main__":
