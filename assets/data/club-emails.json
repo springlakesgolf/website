@@ -1,10 +1,16 @@
 {
  "emails": [
   {
-   "date": "2026-12-02",
-   "label": "Dec 2",
+   "date": "2026-12-05",
+   "label": "Dec 5",
+   "title": "Introducing Fore the Core: Winter Pilates for Golfers",
+   "link": "https://mailchi.mp/5ac55616954d/introducing-fore-the-core-winter-pilates-for-golfers"
+  },
+  {
+   "date": "2026-12-05",
+   "label": "Dec 5",
    "title": "Reminder: Our Christmas Sale Starts Tomorrow!",
-   "link": "https://mailchi.mp/b1cd181c4824/reminder-our-christmas-sale-starts-tomorrow"
+   "link": "https://mailchi.mp/a36babdd4846/reminder-our-christmas-sale-starts-tomorrow-6753253"
   },
   {
    "date": "2026-11-26",
@@ -23,12 +29,6 @@
    "label": "Nov 20",
    "title": "Christmas Sale",
    "link": "https://mailchi.mp/53ee6a2c14d2/christmas-sale-6753069"
-  },
-  {
-   "date": "2026-11-16",
-   "label": "Nov 16",
-   "title": "Spring Lakes Honey - Reserve Your Jars Today!",
-   "link": "https://mailchi.mp/f42660bf7f11/spring-lakes-honey-reserve-your-jars-today-6752993"
   }
  ],
  "week": null,
