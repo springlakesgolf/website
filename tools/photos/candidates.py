@@ -47,6 +47,8 @@ SLOTS = {
 # junior photos wait on the consent check: no picker on these
 JUNIOR = {"home:g26", "golf-camps:g26"}
 MEMBERS_ONLY = {"banquet-room"} | library.MEMBERS_ONLY   # members area pages only
+# the grey veranda building is the pro shop (ids proshop-*): never offered where the words say clubhouse or dining
+CLUBHOUSE_SLOTS = {"home:g25", "food-beverage:g25", "food-beverage:clubhouse"}
 HERO_MIN_RATIO = 1.25             # top photos are wide: portrait and near square files are left out
 
 def groups():
@@ -88,6 +90,8 @@ def options(slot, now, hero):
             if pg != g or pid == now or any(o["id"] == pid for o in out):
                 continue
             if pid in MEMBERS_ONLY and page != "members":
+                continue
+            if slot in CLUBHOUSE_SLOTS and pid.startswith("proshop-"):
                 continue
             if hero and ratio(pid) < HERO_MIN_RATIO:
                 continue
