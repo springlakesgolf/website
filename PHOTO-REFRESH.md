@@ -76,7 +76,7 @@ In "Suggest an edit" mode, tapping a photo (or the background of a page's top ba
 - Drive 2 (F:) has not been mirrored since the Club Championship set was sorted.
 
 ## Photo fixes (2026-12-04)
-- The grey building with the veranda and gardens is the PRO SHOP, not the clubhouse. The clubhouse is the long low building by the pond and fountain, with the dining room windows. Photo ids and alt text that call the veranda building "clubhouse" (`clubhouse-gardens`, `clubhouse-path`, and the veranda and walkway entries in `library.py`) are named wrong; do not use them where the words say clubhouse or dining.
+- The grey building with the veranda and gardens is the PRO SHOP, not the clubhouse. The clubhouse is the long low building by the pond and fountain, with the dining room windows. The photo ids and alt text that called the veranda building "clubhouse" (`clubhouse-gardens`, `clubhouse-path`, and the veranda and walkway entries in `library.py`) were renamed on 2026-12-06 and now say pro shop, see the next section. Still do not use a pro shop photo where the words say clubhouse or dining.
 - Dining figure: `clubhouse-gardens` (pro shop) out, `clubhouse-green` in. It is also the Memberships hero, so swap to `clubhouse-pond-reeds` once it has full size files.
 - Golf Academy hero: `coach-grip` (Junior Summer Camp `_RSN0642`). Cullen confirmed 2026-12-04 that photo consent was collected at camp registration. The file came from a 2000 px copy sent from the PC (`~/CullenAI/Inbox/pc-photos-2026-12-04/teaching-1-rsn0642.jpg`), exported with the same sizes and limits as `export.py`.
 - Fixed 2026-12-06, see the next section: the home page clubhouse and dining teaser and the course gallery's Clubhouse section also showed the pro shop building.
@@ -87,4 +87,6 @@ In "Suggest an edit" mode, tapping a photo (or the background of a page's top ba
 - Course gallery: the section is now "Clubhouse and Pro Shop" with the line "The clubhouse by the fountain, the pro shop veranda and the gardens." The two clubhouse photos come first, then the pro shop photos.
 - Photo picker: `proshop-*` photos are never offered for the home clubhouse and dining teaser or either Dining page photo (`CLUBHOUSE_SLOTS` in `candidates.py`).
 - `tools/photos/test_proshop.py` keeps it that way: it fails if a pro shop original gets a clubhouse id or alt text, or lands in a clubhouse slot.
+- `tools/test_photo_words.py` checks the words on their own: it fails if any alt text in `manifest.py`, `library.py` or a built page names the veranda and says clubhouse, or names the veranda without saying pro shop. Photos of the real clubhouse by the pond and fountain keep the word clubhouse.
+- Still open: nothing in the photo words. The two swaps to `clubhouse-pond-reeds` wait on the PC exporting it at full size.
 - Staff preview only. Nothing on the live public site changed.
