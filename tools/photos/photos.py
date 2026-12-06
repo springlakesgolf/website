@@ -50,7 +50,7 @@ def slots(hero):
             ("hero-aerial.jpg", h[0], "", None, h[1], h[2]),
             ("g18.webp", "island-green", "m", None, "50% 55%", "50% 55%"),
             ("course-east.webp", "green-big-sky", "m", None, "50% 70%", "50% 70%"),
-            ("g25.webp", "clubhouse-path", "m", None, "45% 40%", "45% 40%"),  # clubhouse and dining teaser
+            ("g25.webp", "clubhouse-fountain", "m", None, "0% 40%", "0% 40%"),  # clubhouse and dining teaser: the real clubhouse, never a proshop-* photo
             ("g05.webp", "chip-shot", "m", None, "60% 45%", "60% 45%"),
             ("g26.webp", "bunker-blue-sky", "m", None, "50% 55%", "50% 55%"),
         ],
@@ -68,7 +68,7 @@ def slots(hero):
         ],
         "members": [
             ("g17.webp", "members-putting", "", None, "50% 63%", "40% 50%"),
-            ("g12.webp", "teams-clubhouse", "m", None, "50% 70%", "50% 70%"),
+            ("g12.webp", "teams-proshop", "m", None, "50% 70%", "50% 70%"),
             ("g28.webp", "banquet-room", "m", None, "50% 60%", "50% 60%"),
             ("member-leagues.webp", "handshake-green", "m", None, "50% 45%", "50% 45%"),
         ],
@@ -79,24 +79,26 @@ def slots(hero):
 LAND = ["morning-ponds", "storm-fairway", "island-green", "bunker-big-sky", "pond-pines", "flag-green-pond",
         "green-big-sky", "swan", "ponds-above", "fescue", "bunker-blue-sky", "figure-eight-pond", "pond-channel",
         "pond-reflection", "sun-rays", "golden-flare", "green-bunker", "dusk-fairway", "golden-fairways"]
-CLUB = ["clubhouse-fountain", "clubhouse-gardens", "clubhouse-path", "heron-sculpture", "white-chairs", "clubhouse-green",
+# the clubhouse is the long low building by the pond and fountain; the grey veranda building with the
+# gardens and white chairs is the pro shop (ids proshop-*). Clubhouse photos first, then the pro shop.
+CLUB = ["clubhouse-fountain", "clubhouse-green", "proshop-gardens", "proshop-path", "heron-sculpture", "white-chairs",
         "stone-lettering"]
 PLAY = ["members-putting", "tee-shot-maple", "foursome-tee", "walking-bags", "driver-swing", "handshake-green",
-        "teams-clubhouse"]
+        "teams-proshop"]
 # layout C: (heading, line under it, feature photo, the rest)
 SECTIONS = [
     ("The Land", "Ponds, pines and fescue across the Oak Ridges Moraine.", "morning-ponds", [p for p in LAND if p != "morning-ponds"]),
-    ("The Clubhouse", "The veranda, the gardens and the fountain.", "clubhouse-fountain", [p for p in CLUB if p != "clubhouse-fountain"]),
+    ("Clubhouse and Pro Shop", "The clubhouse by the fountain, the pro shop veranda and the gardens.", "clubhouse-fountain", [p for p in CLUB if p != "clubhouse-fountain"]),
     ("Members at Play", "Club events through the summer of 2026.", "members-putting", [p for p in PLAY if p != "members-putting"]),
 ]
 # layouts A and B: one mixed run. In B the "*" photos are the large tiles (one, eight small, one, eight small, one, the rest)
 MIXED = ["*morning-ponds", "storm-fairway", "island-green", "bunker-big-sky", "pond-pines", "flag-green-pond",
          "green-big-sky", "swan", "ponds-above",
-         "*clubhouse-fountain", "fescue", "clubhouse-gardens", "heron-sculpture", "white-chairs", "bunker-blue-sky",
+         "*clubhouse-fountain", "fescue", "proshop-gardens", "heron-sculpture", "white-chairs", "bunker-blue-sky",
          "figure-eight-pond", "clubhouse-green", "pond-channel",
          "*members-putting", "tee-shot-maple", "foursome-tee", "walking-bags", "driver-swing", "handshake-green",
-         "clubhouse-path", "pond-reflection", "sun-rays", "stone-lettering", "golden-flare", "green-bunker",
-         "dusk-fairway", "teams-clubhouse", "golden-fairways"]
+         "proshop-path", "pond-reflection", "sun-rays", "stone-lettering", "golden-flare", "green-bunker",
+         "dusk-fairway", "teams-proshop", "golden-fairways"]
 # object-position for tiles that are cropped to 3:2 (default is the centre)
 TILE_POS = {"sun-rays": "50% 62%", "morning-ponds": "50% 68%", "clubhouse-fountain": "50% 40%",
             "members-putting": "50% 68%", "dusk-fairway": "50% 70%", "golden-flare": "50% 30%"}

@@ -1357,7 +1357,7 @@
  },
  "home:g25": {
   "label": "Home page, clubhouse and dining",
-  "current": "sl26-clubhouse-path-m.webp",
+  "current": "sl26-clubhouse-fountain-m.webp",
   "options": [
    {
     "id": "clubhouse-green",
@@ -1366,21 +1366,9 @@
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-fountain",
-    "file": "sl26-clubhouse-fountain-t.webp",
-    "alt": "The clubhouse across the pond and fountain",
-    "group": "clubhouse"
-   },
-   {
-    "id": "clubhouse-gardens",
-    "file": "sl26-clubhouse-gardens-t.webp",
-    "alt": "The clubhouse veranda and gardens",
-    "group": "clubhouse"
-   },
-   {
     "id": "heron-sculpture",
     "file": "sl26-heron-sculpture-t.webp",
-    "alt": "A heron sculpture in the flower garden by the clubhouse",
+    "alt": "A heron sculpture in the flower garden by the pro shop",
     "group": "clubhouse"
    },
    {
@@ -1450,33 +1438,9 @@
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-front-tree",
-    "file": "sl26-clubhouse-front-tree-t.webp",
-    "alt": "The front of the clubhouse under a shade tree",
-    "group": "clubhouse"
-   },
-   {
     "id": "clubhouse-wide-sky",
     "file": "sl26-clubhouse-wide-sky-t.webp",
     "alt": "The clubhouse under a wide summer sky",
-    "group": "clubhouse"
-   },
-   {
-    "id": "clubhouse-veranda-chairs",
-    "file": "sl26-clubhouse-veranda-chairs-t.webp",
-    "alt": "The clubhouse veranda and gardens with white chairs on the lawn",
-    "group": "clubhouse"
-   },
-   {
-    "id": "clubhouse-veranda-clouds",
-    "file": "sl26-clubhouse-veranda-clouds-t.webp",
-    "alt": "The clubhouse veranda and flower gardens under summer clouds",
-    "group": "clubhouse"
-   },
-   {
-    "id": "clubhouse-front-path",
-    "file": "sl26-clubhouse-front-path-t.webp",
-    "alt": "The path to the clubhouse veranda past gardens and white chairs",
     "group": "clubhouse"
    },
    {
@@ -1489,24 +1453,6 @@
     "id": "fountain-pond",
     "file": "sl26-fountain-pond-t.webp",
     "alt": "The fountain in the pond in front of the clubhouse",
-    "group": "clubhouse"
-   },
-   {
-    "id": "clubhouse-entry-tall",
-    "file": "sl26-clubhouse-entry-tall-t.webp",
-    "alt": "The clubhouse entrance seen down the drive",
-    "group": "clubhouse"
-   },
-   {
-    "id": "clubhouse-walkway",
-    "file": "sl26-clubhouse-walkway-t.webp",
-    "alt": "The brick walkway up to the clubhouse veranda",
-    "group": "clubhouse"
-   },
-   {
-    "id": "clubhouse-flower-walk",
-    "file": "sl26-clubhouse-flower-walk-t.webp",
-    "alt": "Flower beds along the brick walk to the clubhouse",
     "group": "clubhouse"
    }
   ]
@@ -1528,9 +1474,9 @@
     "group": "play"
    },
    {
-    "id": "teams-clubhouse",
-    "file": "sl26-teams-clubhouse-t.webp",
-    "alt": "Two teams of members gathered in front of the clubhouse",
+    "id": "teams-proshop",
+    "file": "sl26-teams-proshop-t.webp",
+    "alt": "Two teams of members gathered in front of the pro shop",
     "group": "play"
    },
    {
@@ -1896,7 +1842,7 @@
    {
     "id": "team-maroon",
     "file": "sl26-team-maroon-t.webp",
-    "alt": "A team of members in matching shirts in front of the clubhouse veranda",
+    "alt": "A team of members in matching shirts in front of the pro shop veranda",
     "group": "play"
    },
    {
@@ -1908,7 +1854,7 @@
    {
     "id": "team-navy",
     "file": "sl26-team-navy-t.webp",
-    "alt": "A team of members in matching navy shirts in front of the clubhouse",
+    "alt": "A team of members in matching navy shirts in front of the pro shop",
     "group": "play"
    },
    {
@@ -2728,9 +2674,9 @@
     "group": "play"
    },
    {
-    "id": "teams-clubhouse",
-    "file": "sl26-teams-clubhouse-t.webp",
-    "alt": "Two teams of members gathered in front of the clubhouse",
+    "id": "teams-proshop",
+    "file": "sl26-teams-proshop-t.webp",
+    "alt": "Two teams of members gathered in front of the pro shop",
     "group": "play"
    },
    {
@@ -3090,7 +3036,7 @@
    {
     "id": "team-maroon",
     "file": "sl26-team-maroon-t.webp",
-    "alt": "A team of members in matching shirts in front of the clubhouse veranda",
+    "alt": "A team of members in matching shirts in front of the pro shop veranda",
     "group": "play"
    },
    {
@@ -3102,7 +3048,7 @@
    {
     "id": "team-navy",
     "file": "sl26-team-navy-t.webp",
-    "alt": "A team of members in matching navy shirts in front of the clubhouse",
+    "alt": "A team of members in matching navy shirts in front of the pro shop",
     "group": "play"
    },
    {
@@ -3142,21 +3088,21 @@
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-gardens",
-    "file": "sl26-clubhouse-gardens-t.webp",
-    "alt": "The clubhouse veranda and gardens",
+    "id": "proshop-gardens",
+    "file": "sl26-proshop-gardens-t.webp",
+    "alt": "The pro shop veranda and gardens",
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-path",
-    "file": "sl26-clubhouse-path-t.webp",
-    "alt": "A couple walking up the garden path to the clubhouse veranda",
+    "id": "proshop-path",
+    "file": "sl26-proshop-path-t.webp",
+    "alt": "A couple walking up the garden path to the pro shop veranda",
     "group": "clubhouse"
    },
    {
     "id": "heron-sculpture",
     "file": "sl26-heron-sculpture-t.webp",
-    "alt": "A heron sculpture in the flower garden by the clubhouse",
+    "alt": "A heron sculpture in the flower garden by the pro shop",
     "group": "clubhouse"
    },
    {
@@ -3226,9 +3172,9 @@
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-front-tree",
-    "file": "sl26-clubhouse-front-tree-t.webp",
-    "alt": "The front of the clubhouse under a shade tree",
+    "id": "proshop-front-tree",
+    "file": "sl26-proshop-front-tree-t.webp",
+    "alt": "The front of the pro shop under a shade tree",
     "group": "clubhouse"
    },
    {
@@ -3238,21 +3184,21 @@
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-veranda-chairs",
-    "file": "sl26-clubhouse-veranda-chairs-t.webp",
-    "alt": "The clubhouse veranda and gardens with white chairs on the lawn",
+    "id": "proshop-veranda-chairs",
+    "file": "sl26-proshop-veranda-chairs-t.webp",
+    "alt": "The pro shop veranda and gardens with white chairs on the lawn",
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-veranda-clouds",
-    "file": "sl26-clubhouse-veranda-clouds-t.webp",
-    "alt": "The clubhouse veranda and flower gardens under summer clouds",
+    "id": "proshop-veranda-clouds",
+    "file": "sl26-proshop-veranda-clouds-t.webp",
+    "alt": "The pro shop veranda and flower gardens under summer clouds",
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-front-path",
-    "file": "sl26-clubhouse-front-path-t.webp",
-    "alt": "The path to the clubhouse veranda past gardens and white chairs",
+    "id": "proshop-front-path",
+    "file": "sl26-proshop-front-path-t.webp",
+    "alt": "The path to the pro shop veranda past gardens and white chairs",
     "group": "clubhouse"
    },
    {
@@ -3268,15 +3214,15 @@
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-walkway",
-    "file": "sl26-clubhouse-walkway-t.webp",
-    "alt": "The brick walkway up to the clubhouse veranda",
+    "id": "proshop-walkway",
+    "file": "sl26-proshop-walkway-t.webp",
+    "alt": "The brick walkway up to the pro shop veranda",
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-flower-walk",
-    "file": "sl26-clubhouse-flower-walk-t.webp",
-    "alt": "Flower beds along the brick walk to the clubhouse",
+    "id": "proshop-flower-walk",
+    "file": "sl26-proshop-flower-walk-t.webp",
+    "alt": "Flower beds along the brick walk to the pro shop",
     "group": "clubhouse"
    },
    {
@@ -3844,21 +3790,21 @@
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-gardens",
-    "file": "sl26-clubhouse-gardens-t.webp",
-    "alt": "The clubhouse veranda and gardens",
+    "id": "proshop-gardens",
+    "file": "sl26-proshop-gardens-t.webp",
+    "alt": "The pro shop veranda and gardens",
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-path",
-    "file": "sl26-clubhouse-path-t.webp",
-    "alt": "A couple walking up the garden path to the clubhouse veranda",
+    "id": "proshop-path",
+    "file": "sl26-proshop-path-t.webp",
+    "alt": "A couple walking up the garden path to the pro shop veranda",
     "group": "clubhouse"
    },
    {
     "id": "heron-sculpture",
     "file": "sl26-heron-sculpture-t.webp",
-    "alt": "A heron sculpture in the flower garden by the clubhouse",
+    "alt": "A heron sculpture in the flower garden by the pro shop",
     "group": "clubhouse"
    },
    {
@@ -3928,9 +3874,9 @@
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-front-tree",
-    "file": "sl26-clubhouse-front-tree-t.webp",
-    "alt": "The front of the clubhouse under a shade tree",
+    "id": "proshop-front-tree",
+    "file": "sl26-proshop-front-tree-t.webp",
+    "alt": "The front of the pro shop under a shade tree",
     "group": "clubhouse"
    },
    {
@@ -3940,21 +3886,21 @@
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-veranda-chairs",
-    "file": "sl26-clubhouse-veranda-chairs-t.webp",
-    "alt": "The clubhouse veranda and gardens with white chairs on the lawn",
+    "id": "proshop-veranda-chairs",
+    "file": "sl26-proshop-veranda-chairs-t.webp",
+    "alt": "The pro shop veranda and gardens with white chairs on the lawn",
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-veranda-clouds",
-    "file": "sl26-clubhouse-veranda-clouds-t.webp",
-    "alt": "The clubhouse veranda and flower gardens under summer clouds",
+    "id": "proshop-veranda-clouds",
+    "file": "sl26-proshop-veranda-clouds-t.webp",
+    "alt": "The pro shop veranda and flower gardens under summer clouds",
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-front-path",
-    "file": "sl26-clubhouse-front-path-t.webp",
-    "alt": "The path to the clubhouse veranda past gardens and white chairs",
+    "id": "proshop-front-path",
+    "file": "sl26-proshop-front-path-t.webp",
+    "alt": "The path to the pro shop veranda past gardens and white chairs",
     "group": "clubhouse"
    },
    {
@@ -3970,15 +3916,15 @@
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-walkway",
-    "file": "sl26-clubhouse-walkway-t.webp",
-    "alt": "The brick walkway up to the clubhouse veranda",
+    "id": "proshop-walkway",
+    "file": "sl26-proshop-walkway-t.webp",
+    "alt": "The brick walkway up to the pro shop veranda",
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-flower-walk",
-    "file": "sl26-clubhouse-flower-walk-t.webp",
-    "alt": "Flower beds along the brick walk to the clubhouse",
+    "id": "proshop-flower-walk",
+    "file": "sl26-proshop-flower-walk-t.webp",
+    "alt": "Flower beds along the brick walk to the pro shop",
     "group": "clubhouse"
    },
    {
@@ -4162,21 +4108,9 @@
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-gardens",
-    "file": "sl26-clubhouse-gardens-t.webp",
-    "alt": "The clubhouse veranda and gardens",
-    "group": "clubhouse"
-   },
-   {
-    "id": "clubhouse-path",
-    "file": "sl26-clubhouse-path-t.webp",
-    "alt": "A couple walking up the garden path to the clubhouse veranda",
-    "group": "clubhouse"
-   },
-   {
     "id": "heron-sculpture",
     "file": "sl26-heron-sculpture-t.webp",
-    "alt": "A heron sculpture in the flower garden by the clubhouse",
+    "alt": "A heron sculpture in the flower garden by the pro shop",
     "group": "clubhouse"
    },
    {
@@ -4246,33 +4180,9 @@
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-front-tree",
-    "file": "sl26-clubhouse-front-tree-t.webp",
-    "alt": "The front of the clubhouse under a shade tree",
-    "group": "clubhouse"
-   },
-   {
     "id": "clubhouse-wide-sky",
     "file": "sl26-clubhouse-wide-sky-t.webp",
     "alt": "The clubhouse under a wide summer sky",
-    "group": "clubhouse"
-   },
-   {
-    "id": "clubhouse-veranda-chairs",
-    "file": "sl26-clubhouse-veranda-chairs-t.webp",
-    "alt": "The clubhouse veranda and gardens with white chairs on the lawn",
-    "group": "clubhouse"
-   },
-   {
-    "id": "clubhouse-veranda-clouds",
-    "file": "sl26-clubhouse-veranda-clouds-t.webp",
-    "alt": "The clubhouse veranda and flower gardens under summer clouds",
-    "group": "clubhouse"
-   },
-   {
-    "id": "clubhouse-front-path",
-    "file": "sl26-clubhouse-front-path-t.webp",
-    "alt": "The path to the clubhouse veranda past gardens and white chairs",
     "group": "clubhouse"
    },
    {
@@ -4285,18 +4195,6 @@
     "id": "fountain-pond",
     "file": "sl26-fountain-pond-t.webp",
     "alt": "The fountain in the pond in front of the clubhouse",
-    "group": "clubhouse"
-   },
-   {
-    "id": "clubhouse-walkway",
-    "file": "sl26-clubhouse-walkway-t.webp",
-    "alt": "The brick walkway up to the clubhouse veranda",
-    "group": "clubhouse"
-   },
-   {
-    "id": "clubhouse-flower-walk",
-    "file": "sl26-clubhouse-flower-walk-t.webp",
-    "alt": "Flower beds along the brick walk to the clubhouse",
     "group": "clubhouse"
    }
   ]
@@ -4312,21 +4210,9 @@
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-gardens",
-    "file": "sl26-clubhouse-gardens-t.webp",
-    "alt": "The clubhouse veranda and gardens",
-    "group": "clubhouse"
-   },
-   {
-    "id": "clubhouse-path",
-    "file": "sl26-clubhouse-path-t.webp",
-    "alt": "A couple walking up the garden path to the clubhouse veranda",
-    "group": "clubhouse"
-   },
-   {
     "id": "heron-sculpture",
     "file": "sl26-heron-sculpture-t.webp",
-    "alt": "A heron sculpture in the flower garden by the clubhouse",
+    "alt": "A heron sculpture in the flower garden by the pro shop",
     "group": "clubhouse"
    },
    {
@@ -4396,33 +4282,9 @@
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-front-tree",
-    "file": "sl26-clubhouse-front-tree-t.webp",
-    "alt": "The front of the clubhouse under a shade tree",
-    "group": "clubhouse"
-   },
-   {
     "id": "clubhouse-wide-sky",
     "file": "sl26-clubhouse-wide-sky-t.webp",
     "alt": "The clubhouse under a wide summer sky",
-    "group": "clubhouse"
-   },
-   {
-    "id": "clubhouse-veranda-chairs",
-    "file": "sl26-clubhouse-veranda-chairs-t.webp",
-    "alt": "The clubhouse veranda and gardens with white chairs on the lawn",
-    "group": "clubhouse"
-   },
-   {
-    "id": "clubhouse-veranda-clouds",
-    "file": "sl26-clubhouse-veranda-clouds-t.webp",
-    "alt": "The clubhouse veranda and flower gardens under summer clouds",
-    "group": "clubhouse"
-   },
-   {
-    "id": "clubhouse-front-path",
-    "file": "sl26-clubhouse-front-path-t.webp",
-    "alt": "The path to the clubhouse veranda past gardens and white chairs",
     "group": "clubhouse"
    },
    {
@@ -4435,24 +4297,6 @@
     "id": "fountain-pond",
     "file": "sl26-fountain-pond-t.webp",
     "alt": "The fountain in the pond in front of the clubhouse",
-    "group": "clubhouse"
-   },
-   {
-    "id": "clubhouse-entry-tall",
-    "file": "sl26-clubhouse-entry-tall-t.webp",
-    "alt": "The clubhouse entrance seen down the drive",
-    "group": "clubhouse"
-   },
-   {
-    "id": "clubhouse-walkway",
-    "file": "sl26-clubhouse-walkway-t.webp",
-    "alt": "The brick walkway up to the clubhouse veranda",
-    "group": "clubhouse"
-   },
-   {
-    "id": "clubhouse-flower-walk",
-    "file": "sl26-clubhouse-flower-walk-t.webp",
-    "alt": "Flower beds along the brick walk to the clubhouse",
     "group": "clubhouse"
    }
   ]
@@ -4474,9 +4318,9 @@
     "group": "play"
    },
    {
-    "id": "teams-clubhouse",
-    "file": "sl26-teams-clubhouse-t.webp",
-    "alt": "Two teams of members gathered in front of the clubhouse",
+    "id": "teams-proshop",
+    "file": "sl26-teams-proshop-t.webp",
+    "alt": "Two teams of members gathered in front of the pro shop",
     "group": "play"
    },
    {
@@ -4848,7 +4692,7 @@
    {
     "id": "team-maroon",
     "file": "sl26-team-maroon-t.webp",
-    "alt": "A team of members in matching shirts in front of the clubhouse veranda",
+    "alt": "A team of members in matching shirts in front of the pro shop veranda",
     "group": "play"
    },
    {
@@ -4860,7 +4704,7 @@
    {
     "id": "team-navy",
     "file": "sl26-team-navy-t.webp",
-    "alt": "A team of members in matching navy shirts in front of the clubhouse",
+    "alt": "A team of members in matching navy shirts in front of the pro shop",
     "group": "play"
    },
    {
@@ -5263,7 +5107,7 @@
  },
  "members:g12": {
   "label": "Member's Area, corporate and golf days card",
-  "current": "sl26-teams-clubhouse-m.webp",
+  "current": "sl26-teams-proshop-m.webp",
   "options": [
    {
     "id": "chip-shot",
@@ -5652,7 +5496,7 @@
    {
     "id": "team-maroon",
     "file": "sl26-team-maroon-t.webp",
-    "alt": "A team of members in matching shirts in front of the clubhouse veranda",
+    "alt": "A team of members in matching shirts in front of the pro shop veranda",
     "group": "play"
    },
    {
@@ -5664,7 +5508,7 @@
    {
     "id": "team-navy",
     "file": "sl26-team-navy-t.webp",
-    "alt": "A team of members in matching navy shirts in front of the clubhouse",
+    "alt": "A team of members in matching navy shirts in front of the pro shop",
     "group": "play"
    },
    {
@@ -5722,9 +5566,9 @@
     "group": "play"
    },
    {
-    "id": "teams-clubhouse",
-    "file": "sl26-teams-clubhouse-t.webp",
-    "alt": "Two teams of members gathered in front of the clubhouse",
+    "id": "teams-proshop",
+    "file": "sl26-teams-proshop-t.webp",
+    "alt": "Two teams of members gathered in front of the pro shop",
     "group": "play"
    },
    {
@@ -6090,7 +5934,7 @@
    {
     "id": "team-maroon",
     "file": "sl26-team-maroon-t.webp",
-    "alt": "A team of members in matching shirts in front of the clubhouse veranda",
+    "alt": "A team of members in matching shirts in front of the pro shop veranda",
     "group": "play"
    },
    {
@@ -6102,7 +5946,7 @@
    {
     "id": "team-navy",
     "file": "sl26-team-navy-t.webp",
-    "alt": "A team of members in matching navy shirts in front of the clubhouse",
+    "alt": "A team of members in matching navy shirts in front of the pro shop",
     "group": "play"
    },
    {
@@ -6148,21 +5992,21 @@
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-gardens",
-    "file": "sl26-clubhouse-gardens-t.webp",
-    "alt": "The clubhouse veranda and gardens",
+    "id": "proshop-gardens",
+    "file": "sl26-proshop-gardens-t.webp",
+    "alt": "The pro shop veranda and gardens",
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-path",
-    "file": "sl26-clubhouse-path-t.webp",
-    "alt": "A couple walking up the garden path to the clubhouse veranda",
+    "id": "proshop-path",
+    "file": "sl26-proshop-path-t.webp",
+    "alt": "A couple walking up the garden path to the pro shop veranda",
     "group": "clubhouse"
    },
    {
     "id": "heron-sculpture",
     "file": "sl26-heron-sculpture-t.webp",
-    "alt": "A heron sculpture in the flower garden by the clubhouse",
+    "alt": "A heron sculpture in the flower garden by the pro shop",
     "group": "clubhouse"
    },
    {
@@ -6232,9 +6076,9 @@
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-front-tree",
-    "file": "sl26-clubhouse-front-tree-t.webp",
-    "alt": "The front of the clubhouse under a shade tree",
+    "id": "proshop-front-tree",
+    "file": "sl26-proshop-front-tree-t.webp",
+    "alt": "The front of the pro shop under a shade tree",
     "group": "clubhouse"
    },
    {
@@ -6244,21 +6088,21 @@
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-veranda-chairs",
-    "file": "sl26-clubhouse-veranda-chairs-t.webp",
-    "alt": "The clubhouse veranda and gardens with white chairs on the lawn",
+    "id": "proshop-veranda-chairs",
+    "file": "sl26-proshop-veranda-chairs-t.webp",
+    "alt": "The pro shop veranda and gardens with white chairs on the lawn",
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-veranda-clouds",
-    "file": "sl26-clubhouse-veranda-clouds-t.webp",
-    "alt": "The clubhouse veranda and flower gardens under summer clouds",
+    "id": "proshop-veranda-clouds",
+    "file": "sl26-proshop-veranda-clouds-t.webp",
+    "alt": "The pro shop veranda and flower gardens under summer clouds",
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-front-path",
-    "file": "sl26-clubhouse-front-path-t.webp",
-    "alt": "The path to the clubhouse veranda past gardens and white chairs",
+    "id": "proshop-front-path",
+    "file": "sl26-proshop-front-path-t.webp",
+    "alt": "The path to the pro shop veranda past gardens and white chairs",
     "group": "clubhouse"
    },
    {
@@ -6274,21 +6118,21 @@
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-entry-tall",
-    "file": "sl26-clubhouse-entry-tall-t.webp",
-    "alt": "The clubhouse entrance seen down the drive",
+    "id": "proshop-entry-tall",
+    "file": "sl26-proshop-entry-tall-t.webp",
+    "alt": "The pro shop seen down the drive",
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-walkway",
-    "file": "sl26-clubhouse-walkway-t.webp",
-    "alt": "The brick walkway up to the clubhouse veranda",
+    "id": "proshop-walkway",
+    "file": "sl26-proshop-walkway-t.webp",
+    "alt": "The brick walkway up to the pro shop veranda",
     "group": "clubhouse"
    },
    {
-    "id": "clubhouse-flower-walk",
-    "file": "sl26-clubhouse-flower-walk-t.webp",
-    "alt": "Flower beds along the brick walk to the clubhouse",
+    "id": "proshop-flower-walk",
+    "file": "sl26-proshop-flower-walk-t.webp",
+    "alt": "Flower beds along the brick walk to the pro shop",
     "group": "clubhouse"
    },
    {
@@ -6328,9 +6172,9 @@
     "group": "play"
    },
    {
-    "id": "teams-clubhouse",
-    "file": "sl26-teams-clubhouse-t.webp",
-    "alt": "Two teams of members gathered in front of the clubhouse",
+    "id": "teams-proshop",
+    "file": "sl26-teams-proshop-t.webp",
+    "alt": "Two teams of members gathered in front of the pro shop",
     "group": "play"
    },
    {
@@ -6696,7 +6540,7 @@
    {
     "id": "team-maroon",
     "file": "sl26-team-maroon-t.webp",
-    "alt": "A team of members in matching shirts in front of the clubhouse veranda",
+    "alt": "A team of members in matching shirts in front of the pro shop veranda",
     "group": "play"
    },
    {
@@ -6708,7 +6552,7 @@
    {
     "id": "team-navy",
     "file": "sl26-team-navy-t.webp",
-    "alt": "A team of members in matching navy shirts in front of the clubhouse",
+    "alt": "A team of members in matching navy shirts in front of the pro shop",
     "group": "play"
    },
    {

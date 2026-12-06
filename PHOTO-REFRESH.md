@@ -25,7 +25,7 @@ The site now runs on the Rich Nixx Media 2026 photos. Picks and the do-not-use l
 | Home | hero | `hero-aerial.jpg` (option O, the original) | Autumn aerial with the island green, ponds and fairways |
 | Home | about figure | `island-green` | Island green beside the clubhouse, from the air |
 | Home, Golf | East course card | `green-big-sky` | A green on the East Course (Ryder Cup) |
-| Home | clubhouse and dining teaser | `clubhouse-path` | A couple walking up the garden path to the clubhouse veranda |
+| Home | clubhouse and dining teaser | `clubhouse-fountain` | The clubhouse across the pond and fountain (2026-12-06; was a pro shop photo) |
 | Home | Academy card | `chip-shot` | Golfer chipping onto a green |
 | Home | Junior Golf card | `bunker-blue-sky` | Bunker and fairway, blue sky |
 | Golf | hero | `property-wide` | Wide over the property, island green and clubhouse |
@@ -36,11 +36,11 @@ The site now runs on the Rich Nixx Media 2026 photos. Picks and the do-not-use l
 | Dining | hero | `clubhouse-fountain` | Clubhouse across the pond and fountain |
 | Dining | figure | `clubhouse-green` | The clubhouse across a green, Canada flag pin (2026-12-04; swap to `clubhouse-pond-reeds` once the PC exports it full size) |
 | Members | hero | `members-putting` | Members putting under a big sky |
-| Members | events card, corporate and golf days | `teams-clubhouse` | Both Ryder Cup teams at the clubhouse |
+| Members | events card, corporate and golf days | `teams-proshop` | Both Ryder Cup teams in front of the pro shop |
 | Members | events card, social celebrations | `banquet-room` | Members in the banquet room (members area only) |
 | Members | leagues figure | `handshake-green` | Four players shaking hands on a green |
 | Course Gallery | hero | `ponds-wide` | Wide aerial with ponds |
-| Course Gallery | 33 photos | see `LAND`, `CLUB`, `PLAY` in `photos.py` | Land first, then the clubhouse, then members at play |
+| Course Gallery | 33 photos | see `LAND`, `CLUB`, `PLAY` in `photos.py` | Land first, then the clubhouse and pro shop, then members at play |
 
 ## Photo matches the words (checked 2026-11-18, at Cullen's request)
 Every slot was checked against the heading and copy beside it and against its own alt text, at desktop and phone crops.
@@ -79,5 +79,12 @@ In "Suggest an edit" mode, tapping a photo (or the background of a page's top ba
 - The grey building with the veranda and gardens is the PRO SHOP, not the clubhouse. The clubhouse is the long low building by the pond and fountain, with the dining room windows. Photo ids and alt text that call the veranda building "clubhouse" (`clubhouse-gardens`, `clubhouse-path`, and the veranda and walkway entries in `library.py`) are named wrong; do not use them where the words say clubhouse or dining.
 - Dining figure: `clubhouse-gardens` (pro shop) out, `clubhouse-green` in. It is also the Memberships hero, so swap to `clubhouse-pond-reeds` once it has full size files.
 - Golf Academy hero: `coach-grip` (Junior Summer Camp `_RSN0642`). Cullen confirmed 2026-12-04 that photo consent was collected at camp registration. The file came from a 2000 px copy sent from the PC (`~/CullenAI/Inbox/pc-photos-2026-12-04/teaching-1-rsn0642.jpg`), exported with the same sizes and limits as `export.py`.
-- Still open: the home page clubhouse and dining teaser (`clubhouse-path`) and the course gallery's Clubhouse section also show the pro shop building.
+- Fixed 2026-12-06, see the next section: the home page clubhouse and dining teaser and the course gallery's Clubhouse section also showed the pro shop building.
 
+## Pro shop is not the clubhouse (2026-12-06)
+- Every photo of the grey veranda building now has a `proshop` id and alt text that says pro shop. Renamed: `clubhouse-gardens` to `proshop-gardens`, `clubhouse-path` to `proshop-path`, `teams-clubhouse` to `teams-proshop`, and in `library.py` the veranda chairs, veranda clouds, front path, walkway, flower walk, front tree and entry photos (`clubhouse-*` to `proshop-*`). The web files in `tools/photos/img` were renamed to match, so `export.py` on the PC writes the same names. `heron-sculpture`, `team-maroon` and `team-navy` kept their ids; their alt text now says pro shop.
+- Home page clubhouse and dining teaser: `clubhouse-fountain`, the real clubhouse across the pond and fountain (crop position 0% 40% so the building stays in frame). It is also the Dining top photo; swap to `clubhouse-pond-reeds` once the PC exports it at full size, the same swap the Dining figure is waiting on.
+- Course gallery: the section is now "Clubhouse and Pro Shop" with the line "The clubhouse by the fountain, the pro shop veranda and the gardens." The two clubhouse photos come first, then the pro shop photos.
+- Photo picker: `proshop-*` photos are never offered for the home clubhouse and dining teaser or either Dining page photo (`CLUBHOUSE_SLOTS` in `candidates.py`).
+- `tools/photos/test_proshop.py` keeps it that way: it fails if a pro shop original gets a clubhouse id or alt text, or lands in a clubhouse slot.
+- Staff preview only. Nothing on the live public site changed.
