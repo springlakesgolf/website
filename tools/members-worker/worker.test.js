@@ -36,8 +36,10 @@ function assets() {
   };
 }
 
+const openLimiter = { async limit() { return { success: true }; } };
+
 function env(extra = {}) {
-  return { MEMBERS_PASSWORD: PASSWORD, COOKIE_SECRET: SECRET, ASSETS: assets(), ...extra };
+  return { MEMBERS_PASSWORD: PASSWORD, COOKIE_SECRET: SECRET, ASSETS: assets(), LOGIN_LIMITER: openLimiter, ...extra };
 }
 
 const get = (path, headers = {}) => new Request(SITE + path, { headers });
@@ -130,7 +132,7 @@ test("the headers suit a public site on the club domain", () => {
 });
 
 test("the members area fails closed when the password or cookie secret is missing", async () => {
-  for (const missing of [{ MEMBERS_PASSWORD: "" }, { COOKIE_SECRET: undefined }, { MEMBERS_PASSWORD: "   " }]) {
+  for (const missing of [{ MEMBERS_PASSWORD: "" }, { COOKIE_SECRET: undefined }, { MEMBERS_PASSWORD: "   " }, { LOGIN_LIMITER: undefined }]) {
     const e = env(missing);
     const res = await worker.fetch(get("/members/"), e);
     assert.equal(res.status, 503);
@@ -213,6 +215,30 @@ test("the login form only takes a small url encoded form from this site", async 
   assert.equal(cross.headers.get("Set-Cookie"), null);
   const same = await worker.fetch(post("/members/", "password=" + PASSWORD, { Origin: SITE }), e);
   assert.equal(same.status, 303);
+  const crossNoOrigin = await worker.fetch(post("/members/", "password=" + PASSWORD, { "Sec-Fetch-Site": "cross-site" }), e);
+  assert.equal(crossNoOrigin.status, 403);
+  assert.equal(crossNoOrigin.headers.get("Set-Cookie"), null);
+  const sameNoOrigin = await worker.fetch(post("/members/", "password=" + PASSWORD, { "Sec-Fetch-Site": "same-origin" }), e);
+  assert.equal(sameNoOrigin.status, 303);
+});
+
+test("a large body sent without a length (chunked) is refused before it is all read", async () => {
+  let pulled = 0;
+  const body = new ReadableStream({
+    pull(c) {
+      pulled++;
+      if (pulled > 50) return c.close();
+      c.enqueue(new TextEncoder().encode("password=" + "a".repeat(1000)));
+    },
+  });
+  const req = new Request(SITE + "/members/", {
+    method: "POST", body, duplex: "half",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+  });
+  assert.equal(req.headers.get("Content-Length"), null);
+  const res = await worker.fetch(req, env());
+  assert.equal(res.status, 413);
+  assert.ok(pulled < 10, `read ${pulled} chunks`);
 });
 
 test("password tries are capped per network when the rate limit binding is present", async () => {

@@ -13,8 +13,9 @@
 //
 // Secrets: MEMBERS_PASSWORD (the shared password) and COOKIE_SECRET (32+ random
 // bytes, hex). Missing either one closes /members/ with a 503; it never opens.
-// Optional binding: LOGIN_LIMITER (Workers rate limiting) caps password tries
-// per network address. See README.md in this folder.
+// Binding LOGIN_LIMITER (Workers rate limiting) caps password tries per
+// network address. When the Worker serves the site (ASSETS), a missing limiter
+// also closes /members/ with a 503. See README.md in this folder.
 
 export const COOKIE_NAME = "__Host-slg_members";
 export const MAX_AGE = 30 * 24 * 60 * 60; // seconds
@@ -96,8 +97,35 @@ export async function safeEqual(a, b) {
 function configured(env) {
   return Boolean(
     env && typeof env.MEMBERS_PASSWORD === "string" && env.MEMBERS_PASSWORD.trim() &&
-    typeof env.COOKIE_SECRET === "string" && env.COOKIE_SECRET.trim(),
+    typeof env.COOKIE_SECRET === "string" && env.COOKIE_SECRET.trim() &&
+    // in production (the Worker serves the site) password guessing must be capped
+    (!env.ASSETS || env.LOGIN_LIMITER),
   );
+}
+
+/**
+ * The request body as text, or null once it passes max bytes. Reads the stream
+ * itself, so a body sent without a Content-Length (chunked) is capped too.
+ */
+export async function readCapped(request, max) {
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const chunks = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) {
+      try { await reader.cancel(); } catch {}
+      return null;
+    }
+    chunks.push(value);
+  }
+  const all = new Uint8Array(size);
+  let at = 0;
+  for (const c of chunks) { all.set(c, at); at += c.byteLength; }
+  return new TextDecoder().decode(all);
 }
 
 /**
@@ -161,16 +189,17 @@ body{background:var(--cream,#f7f5ef);min-height:100vh;display:flex;flex-directio
 .mw-band a{display:inline-flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none}
 .mw-band img{width:64px;height:auto}
 .mw-name{font-family:var(--display,'Cinzel',Georgia,serif);color:var(--gold-soft,#cdb155);font-size:1.02rem;font-weight:600;letter-spacing:.17em;text-transform:uppercase;line-height:1.3}
-.mw-main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:48px 16px 64px}
-.mw-card{background:#fff;border:1px solid var(--line,#e3ded1);border-radius:var(--radius,4px);box-shadow:var(--shadow-sm);width:100%;max-width:420px;padding:36px 28px}
+.mw-main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:clamp(40px,8vh,72px) 16px 64px}
+.mw-card{background:#fff;border:1px solid var(--line,#e3ded1);border-radius:var(--radius,4px);width:100%;max-width:420px;padding:36px 28px}
 .mw-card h1{font-size:2.3rem;margin:0 0 .6rem}
-.mw-card p{margin:0 0 1.2rem;color:var(--ink,#222639)}
+.mw-card p{margin:0 0 1.2rem;color:var(--ink,#222639);text-wrap:balance}
 .mw-card label{display:block;font-weight:600;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--navy,#323C60);margin:0 0 .45rem}
 .mw-card input[type=password]{width:100%;font:inherit;font-size:1rem;padding:12px 14px;min-height:48px;border:1.5px solid var(--line,#e3ded1);border-radius:var(--radius,4px);background:#fff;color:var(--ink,#222639)}
 .mw-card input[type=password]:focus{outline:3px solid var(--gold-soft,#cdb155);outline-offset:1px;border-color:var(--navy,#323C60)}
-.mw-card .btn{width:100%;justify-content:center;margin-top:18px}
-.mw-error{background:#fbeeee;border-left:3px solid #a33;color:#6b1f1f;padding:10px 14px;margin:0 0 1.1rem;font-size:.95rem}
-.mw-help{font-size:.92rem;color:var(--muted,#5b6178);margin-top:1.4rem}
+.mw-card .btn{width:100%;justify-content:center;margin-top:18px;font-size:1rem;font-weight:600;min-height:48px}
+.mw-card .mw-error{background:#fbeeee;border-left:3px solid #a33;color:#6b1f1f;padding:10px 14px;margin:0 0 1.1rem;font-size:.95rem}
+.mw-card .mw-help{font-size:.92rem;color:var(--muted,#5b6178);margin:1.4rem 0 0}
+.mw-help a[href^=tel]{white-space:nowrap}
 .mw-help a{color:var(--navy,#323C60);font-weight:600;display:inline-block;padding:6px 0}
 </style></head>
 <body>
@@ -233,13 +262,18 @@ async function fetchSite(request, env, canon, search) {
 async function handleLogin(request, env, canon, url) {
   const origin = request.headers.get("Origin");
   if (origin && origin !== url.origin) return page(403, { ...COPY.login, error: COPY.wrong });
+  // no Origin: a browser that still says where the form came from must say this site
+  const site = (request.headers.get("Sec-Fetch-Site") || "").toLowerCase();
+  if (!origin && site && site !== "same-origin" && site !== "none") {
+    return page(403, { ...COPY.login, error: COPY.wrong });
+  }
 
   const type = (request.headers.get("Content-Type") || "").split(";")[0].trim().toLowerCase();
   if (type !== "application/x-www-form-urlencoded") return new Response("Unsupported form", { status: 415 });
   const declared = Number(request.headers.get("Content-Length") || 0);
   if (declared > MAX_BODY) return new Response("Form too large", { status: 413 });
-  const text = await request.text();
-  if (enc.encode(text).length > MAX_BODY) return new Response("Form too large", { status: 413 });
+  const text = await readCapped(request, MAX_BODY);
+  if (text === null) return new Response("Form too large", { status: 413 });
 
   if (env.LOGIN_LIMITER) {
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";

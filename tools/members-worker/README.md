@@ -10,7 +10,8 @@ Deploying needs the club's own Cloudflare account and Cullen's yes.
   SameSite=Lax). Changing the password signs everyone out.
 - Adds the club platform's security headers to every page (no framing by other sites, no
   content sniffing, HTTPS only, no camera, microphone or location).
-- If either secret is missing, `/members/` answers 503. It never opens by mistake.
+- If either secret or the rate limit binding is missing, `/members/` answers 503. It never opens by mistake.
+- Password tries are capped at 10 a minute per network address; the login form only takes a small form posted from this site.
 - Paths are checked in one canonical spelling, so `/Members/`, `/%6dembers/`, `//members/`
   and `/assets/../members/` all get the password form.
 
@@ -28,7 +29,7 @@ published. So:
 ## Files
 - `worker.js` the Worker. `worker.test.js` its tests (`node --test tools/members-worker/worker.test.js`, also run by `python3 tools/run_tests.py`).
 - `wrangler.toml` deploy settings, no account id and no secrets (the repo is public).
-- `stage.sh` copies the launch build (and the private member documents) into `./site`.
+- `stage.sh` copies the launch build into `./site` with the same allow-list GitHub Pages uses (`tools/publish.py`), plus the private member documents. It refuses a documents folder inside this repo.
 - `dev.mjs` local harness, no Cloudflare account needed.
 
 ## Try it locally
@@ -40,7 +41,7 @@ form. Leave `MEMBERS_PASSWORD` out to see the closed (503) page.
 
 ## Deploy at launch (Cullen's yes, club Cloudflare account)
 1. Build the launch form: `LAUNCH` in `tools/build.py`, then `python3 tools/build.py`.
-2. `tools/members-worker/stage.sh ~/path/to/private/member-documents`
+2. `tools/members-worker/stage.sh ~/path/to/private/member-documents` (or `--no-docs` for a first test deploy)
 3. `cd tools/members-worker && npx wrangler login` (the club's Cloudflare account).
 4. Secrets, once: `npx wrangler secret put MEMBERS_PASSWORD` and
    `npx wrangler secret put COOKIE_SECRET` (value from `openssl rand -hex 32`).

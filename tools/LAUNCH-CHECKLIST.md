@@ -21,4 +21,5 @@ From the review on 2026-10-16 (CullenAI/Knowledge/Website-Review-2026-10-16.md, 
 
 ## Cutover
 - [ ] Change only the `@` A records and the `www` CNAME. Leave MX, `mail`, `autodiscover` and the TXT records alone.
+- [ ] Make the `springlakes-website` GitHub repo private once the Cloudflare Worker serves the site and the domain points at it (Cullen's decision 2026-12-07, no history purge). This takes the github.io copy of /members/, the old history with the restaurant menu and wine list (added `c04f3b4`, removed `68a30ca`), the pull request #1 ref that still holds them, and the dining script link in `tools/dining/config.json` out of public view. Then check that springlakesgolf.github.io/website no longer loads.
 - [ ] Keep the Lightspeed site up for about two weeks, then give notice (calendar reminder set for Dec 1, 2026).
