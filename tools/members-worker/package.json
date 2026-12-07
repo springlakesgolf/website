@@ -1,0 +1,10 @@
+{
+  "name": "springlakes-members-worker",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker for springlakesgolf.com at launch: serves the site, guards /members/, adds security headers. Not deployed yet; see README.md.",
+  "scripts": {
+    "test": "node --test",
+    "dev": "node dev.mjs"
+  }
+}

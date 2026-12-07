@@ -1,0 +1,35 @@
+# Cloudflare Worker for springlakesgolf.com at launch. NOT deployed yet.
+# Deploying is a launch step that needs the club's own Cloudflare account and
+# Cullen's yes (see README.md). No account_id here on purpose: the repo is public;
+# wrangler picks the account from `npx wrangler login`.
+name = "springlakes-site"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+# The built site, staged by stage.sh into ./site (git ignored). The Worker runs
+# before any file is served, so /members/ is checked and every response gets the
+# security headers. Without run_worker_first, files would be served straight
+# from storage and skip both.
+[assets]
+directory = "./site"
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+
+# Caps password tries per network address (10 a minute). Check the binding
+# syntax against the current Workers rate limiting docs at deploy time.
+[[ratelimits]]
+name = "LOGIN_LIMITER"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
+# Secrets, set once with the CLI, never in this file:
+#   npx wrangler secret put MEMBERS_PASSWORD
+#   npx wrangler secret put COOKIE_SECRET     (openssl rand -hex 32)
+
+# Routes are added at cutover only (Cullen's yes), for example:
+# routes = [
+#   { pattern = "springlakesgolf.com", custom_domain = true },
+#   { pattern = "www.springlakesgolf.com", custom_domain = true },
+# ]

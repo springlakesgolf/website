@@ -4,8 +4,8 @@ Things that are correct on the staff preview but must change when the site goes 
 From the review on 2026-10-16 (CullenAI/Knowledge/Website-Review-2026-10-16.md, items 6 and 7).
 
 ## Before DNS moves
-- [ ] Put /members/ behind the shared password, checked on the server (Cloudflare Worker), and test it on a phone.
-- [ ] Add the member documents to /members/: the 2027 forms, the calendar, the restaurant menu and the wine list.
+- [ ] Put /members/ behind the shared password, checked on the server (Cloudflare Worker), and test it on a phone. Built and tested in `tools/members-worker/` (not deployed); deploy steps in its README. The domain must point at the Worker, not at GitHub Pages, or the github.io copy of /members/ stays open.
+- [ ] Add the member documents to /members/: the 2027 forms, the calendar, the restaurant menu and the wine list. Keep them in a private folder outside this public repo; `tools/members-worker/stage.sh` copies them in at deploy time. Never commit them.
 - [ ] Wire the forms. Memberships goes to the existing Apps Script inquiry endpoint (Membership Inquiries sheet). Events, dining, contact and renewal go to the same script with a `form` field. Add a hidden honeypot field to each, then send one test submission per form and check it lands.
 
 - [ ] Reservations: Laura's answers in Settings, the real Members list loaded, Email mode Live, confirmations from the club dining address, 2027 calendar events loaded, the PIN lockout reviewed, and /dining-staff/ saved to the restaurant iPad home screen. See tools/dining/README.md.
@@ -21,4 +21,5 @@ From the review on 2026-10-16 (CullenAI/Knowledge/Website-Review-2026-10-16.md, 
 
 ## Cutover
 - [ ] Change only the `@` A records and the `www` CNAME. Leave MX, `mail`, `autodiscover` and the TXT records alone.
+- [ ] Make the `springlakes-website` GitHub repo private once the Cloudflare Worker serves the site and the domain points at it (Cullen's decision 2026-12-07, no history purge). This takes the github.io copy of /members/, the old history with the restaurant menu and wine list (added `c04f3b4`, removed `68a30ca`), the pull request #1 ref that still holds them, and the dining script link in `tools/dining/config.json` out of public view. Then check that springlakesgolf.github.io/website no longer loads.
 - [ ] Keep the Lightspeed site up for about two weeks, then give notice (calendar reminder set for Dec 1, 2026).
