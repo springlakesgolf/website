@@ -4,8 +4,8 @@ Things that are correct on the staff preview but must change when the site goes 
 From the review on 2026-10-16 (CullenAI/Knowledge/Website-Review-2026-10-16.md, items 6 and 7).
 
 ## Before DNS moves
-- [ ] Put /members/ behind the shared password, checked on the server (Cloudflare Worker), and test it on a phone.
-- [ ] Add the member documents to /members/: the 2027 forms, the calendar, the restaurant menu and the wine list.
+- [ ] Put /members/ behind the shared password, checked on the server (Cloudflare Worker), and test it on a phone. Built and tested in `tools/members-worker/` (not deployed); deploy steps in its README. The domain must point at the Worker, not at GitHub Pages, or the github.io copy of /members/ stays open.
+- [ ] Add the member documents to /members/: the 2027 forms, the calendar, the restaurant menu and the wine list. Keep them in a private folder outside this public repo; `tools/members-worker/stage.sh` copies them in at deploy time. Never commit them.
 - [ ] Wire the forms. Memberships goes to the existing Apps Script inquiry endpoint (Membership Inquiries sheet). Events, dining, contact and renewal go to the same script with a `form` field. Add a hidden honeypot field to each, then send one test submission per form and check it lands.
 
 - [ ] Reservations: Laura's answers in Settings, the real Members list loaded, Email mode Live, confirmations from the club dining address, 2027 calendar events loaded, the PIN lockout reviewed, and /dining-staff/ saved to the restaurant iPad home screen. See tools/dining/README.md.
