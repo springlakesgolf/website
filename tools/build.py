@@ -930,13 +930,23 @@ def league_hub(s, f):
             'display:block;padding:8px 0;margin:-8px 0">{}</a></li>')
     items = "".join(link.format(league_href(code), html.escape(name, quote=False)) for name, code in LEAGUES)
     items += link.format(f"{APP_URL}/app/events", "Events")  # My Events in the app, after the member signs in
+    if SOFT:  # Cullen 2026-12-08: the club app is not open yet, so the lite form has no link into it
+        items = "".join(f'<li style="color:var(--navy);font-weight:600">{html.escape(name, quote=False)}</li>' for name, _ in LEAGUES)
+        items += '<li style="color:var(--navy);font-weight:600">Events</li>'
     s, n = re.subn(r'<p style="color:var\(--muted\);font-size:1\.04rem">Sign up for weekly leagues and member events through Golf Genius:</p>'
                    r'<ul class="reg-list">(?:(?!</ul>).)*?golfhub\.golfgenius\.com.*?</ul>',
                    lambda m: '<p style="color:var(--muted);font-size:1.04rem">Sign up for weekly leagues, see who is playing '
                              f'and check results in the club app:</p><ul class="reg-list">{items}</ul>', s, count=1, flags=re.S)
+    s = s.replace("<p style=\"color:var(--muted);font-size:1.04rem\">Sign up for weekly leagues, see who is playing and check results in the club app:</p>",
+                  "<p style=\"color:var(--muted);font-size:1.04rem\">Weekly league sign up, who is playing and results will live in the club app:</p>", 1) if SOFT else s
     assert n == 1, (f, "league list", n)
+    def hub_button(m):
+        if SOFT:  # a muted label, not a link: no href, no tap target, not focusable
+            return ('<p role="note" style="margin-top:1.4rem;color:#323C60;font-style:italic;'
+                    'font-weight:600;font-size:1.04rem">Club app coming soon</p>')
+        return f'<a class="btn btn-navy"{m.group(1)} href="{APP_URL}/app"{m.group(2)}>Open the club app</a>'
     s, n = re.subn(r'<a class="btn btn-navy"([^>]*) href="https://golfhub\.golfgenius\.com/[^"]*"([^>]*)>Open the League Hub</a>',
-                   lambda m: f'<a class="btn btn-navy"{m.group(1)} href="{APP_URL}/app"{m.group(2)}>Open the club app</a>', s, count=1)
+                   hub_button, s, count=1)
     assert n == 1, (f, "league hub button", n)
     assert "golfgenius" not in s, (f, "Golf Genius link left")
     return s

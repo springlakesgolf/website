@@ -49,22 +49,22 @@ def slots(hero):
         "": [
             ("hero-aerial.jpg", h[0], "", None, h[1], h[2]),
             ("g18.webp", "island-green", "m", None, "50% 55%", "50% 55%"),
-            ("course-east.webp", "green-big-sky", "m", None, "50% 70%", "50% 70%"),
+            ("course-east.webp", "dusk-fairway", "m", "The East Course at dusk, seen from the air, with a pond, fairways and bunkers", "50% 72%", "50% 72%"),
             ("g25.webp", "clubhouse-fountain", "m", None, "0% 40%", "0% 40%"),  # clubhouse and dining teaser: the real clubhouse, never a proshop-* photo
             ("g05.webp", "chip-shot", "m", None, "60% 45%", "60% 45%"),
-            ("g26.webp", "bunker-blue-sky", "m", None, "50% 55%", "50% 55%"),
+            ("g26.webp", "camp-volleyball", "m", None, "50% 55%", "50% 55%"),  # Junior Golf card: Summer Camp 2026 volleyball, Cullen's pick 2026-12-08
         ],
         "golf": [
             ("golf-aerial.jpg", golf, "", None, "50% 55%" if golf == "property-wide" else "50% 30%", "56% 50%" if golf == "property-wide" else "36% 50%"),
-            ("course-east.webp", "green-big-sky", "m", None, "50% 70%", "50% 70%"),
+            ("course-east.webp", "dusk-fairway", "m", "The East Course at dusk, seen from the air, with a pond, fairways and bunkers", "50% 72%", "50% 72%"),
         ],
         "golf-academy": [("g05.webp", "coach-grip", "", None, "50% 28%", "50% 50%")],
-        "golf-camps": [("g26.webp", "bunker-blue-sky", "", None, "50% 60%", "30% 50%")],
+        "golf-camps": [("g26.webp", "camp-volleyball", "", None, "50% 55%", "50% 50%")],  # also the Junior Golf hub and academy heroes (build.py copies this page)
         "memberships": [("g15.webp", "clubhouse-green", "", None, "50% 42%", "52% 50%")],
         "contact-us": [("g04.webp", "clubhouse-aerial", "", None, "50% 55%", "58% 50%")],
         "food-beverage": [
             ("g25.webp", "clubhouse-fountain", "", None, "50% 35%", "8% 50%"),
-            ("clubhouse.jpg", "clubhouse-green", "m", None, "50% 50%", "50% 50%"),  # the real clubhouse; the veranda building is the pro shop
+            ("clubhouse.jpg", "plated-dish", "m", None, "50% 50%", "50% 50%"),  # a plated dish, Cullen's pick 2026-12-08 (dining page only; clubhouse-green was here)
         ],
         "members": [
             ("g17.webp", "members-putting", "", None, "50% 63%", "40% 50%"),

@@ -24,7 +24,7 @@ The site now runs on the Rich Nixx Media 2026 photos. Picks and the do-not-use l
 |---|---|---|---|
 | Home | hero | `hero-aerial.jpg` (option O, the original) | Autumn aerial with the island green, ponds and fairways |
 | Home | about figure | `island-green` | Island green beside the clubhouse, from the air |
-| Home, Golf | East course card | `green-big-sky` | A green on the East Course (Ryder Cup) |
+| Home, Golf | East course card | `dusk-fairway` | Drone shot of the East Course at dusk (Club Championship flight, 2026-12-08; was `green-big-sky`) |
 | Home | clubhouse and dining teaser | `clubhouse-fountain` | The clubhouse across the pond and fountain (2026-12-06; was a pro shop photo) |
 | Home | Academy card | `chip-shot` | Golfer chipping onto a green |
 | Home | Junior Golf card | `bunker-blue-sky` | Bunker and fairway, blue sky |
@@ -34,7 +34,7 @@ The site now runs on the Rich Nixx Media 2026 photos. Picks and the do-not-use l
 | Memberships | hero | `clubhouse-green` | Clubhouse across a green, Canada flag pin |
 | Contact | hero | `clubhouse-aerial` | Clubhouse and island green from the air |
 | Dining | hero | `clubhouse-fountain` | Clubhouse across the pond and fountain |
-| Dining | figure | `clubhouse-green` | The clubhouse across a green, Canada flag pin (2026-12-04; swap to `clubhouse-pond-reeds` once the PC exports it full size) |
+| Dining | figure | `plated-dish` | A plated braised short rib dish, Member Guest dinner `_RSN5069`, cropped to remove a place card (2026-12-08, Cullen's pick; dining page only; was `clubhouse-green`) |
 | Members | hero | `members-putting` | Members putting under a big sky |
 | Members | events card, corporate and golf days | `teams-proshop` | Both Ryder Cup teams in front of the pro shop |
 | Members | events card, social celebrations | `banquet-room` | Members in the banquet room (members area only) |
@@ -90,3 +90,10 @@ In "Suggest an edit" mode, tapping a photo (or the background of a page's top ba
 - `tools/test_photo_words.py` checks the words on their own: it fails if any alt text in `manifest.py`, `library.py` or a built page names the veranda and says clubhouse, or names the veranda without saying pro shop. Photos of the real clubhouse by the pond and fountain keep the word clubhouse.
 - Still open: nothing in the photo words. The two swaps to `clubhouse-pond-reeds` wait on the PC exporting it at full size.
 - Staff preview only. Nothing on the live public site changed.
+
+## East drone and dining plate (2026-12-08)
+- Cullen asked for a drone shot for the East card and a plate of food for Dining. East: `dusk-fairway` (Club Championship drone flight, East). Dining figure: `plated-dish`, original `_RSN5069` from Rich's Member Guest gallery (High-Res download, saved in `~/Downloads/Photos/Rich Nixx 2026 Web Picks/`). This overrides the 'no food photos on public pages' rule for the Dining page only; every other public page stays food free.
+
+## Camp games photo and lite club app label (2026-12-08)
+- Junior Golf card (home) and the Junior Camps, Junior Golf and Junior Academy heroes now use `camp-volleyball`: `_RSN1186` from Rich's Summer Camp 2026 gallery (coaches and campers playing volleyball on the sand court by the barn), option A on the contact sheet, zoomed in a little (crop .06,.08,.92,.88). Cullen confirmed 2026-12-04 that photo consent was collected at camp registration. The Mac copy is the 1600 px web size saved in `~/Downloads/Photos/Rich Nixx 2026 Web Picks/_RSN1186.jpg` (High-Res needs Cullen's gallery login), so the 2000 px hero tops out at 1376 px. `export.py` now also reads that folder when the drive is absent.
+- Lite (soft) form only: the members page League hub has no link into the club app. The button reads "Club app coming soon" as a muted non-link label and the league names are plain text. Full form unchanged. Tested in `tools/test_build.py`.
