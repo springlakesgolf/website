@@ -114,10 +114,10 @@ class JuniorGolf(unittest.TestCase):
         self.assertNotIn('data-photo="golf-camps:', self.hub)
 
     def test_no_new_junior_photos(self):
-        # only the junior photos already public before 2026-11-20, plus the Summer Camp 2026 volleyball photo
-        # (Cullen's pick 2026-12-08; he confirmed 2026-12-04 that photo consent was collected at camp registration)
-        allowed = {"member-junior.webp", "junior-lesson.jpg", "sl26-flag-green-pond-m.webp", "sl26-bunker-blue-sky.webp",
-                   "sl26-camp-volleyball.webp"}
+        # only the junior photos already public before 2026-11-20, plus the Summer Camp 2026 volleyball photo on the
+        # Junior Camps card only (Cullen's pick 2026-12-08; he confirmed 2026-12-04 that photo consent was collected at camp registration)
+        allowed = {"member-junior.webp", "junior-lesson.jpg", "sl26-bunker-blue-sky.webp",
+                   "sl26-camp-volleyball-m.webp"}
         for s in (self.hub, self.academy):
             imgs = {Path(p).name for p in re.findall(r'<img src="([^"]+)"', main(s) + s[s.index('class="page-hero"'):s.index('<main id="main">')])}
             self.assertLessEqual(imgs, allowed, imgs - allowed)

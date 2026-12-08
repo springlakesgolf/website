@@ -585,7 +585,7 @@ def build():
     shutil.copy(OUT/"tools/camps/camp-2027-flyer.jpg", OUT/"assets/img/camp-2027-flyer.jpg")
     shutil.copy(OUT/"tools/camps/2027-Camp-Flyer.pdf", OUT/"assets/docs/2027-Camp-Flyer.pdf")
     shutil.copy(OUT/"tools/camps/junior-lesson.jpg", OUT/"assets/img/junior-lesson.jpg")
-    shutil.copy(OUT/"tools/photos/img/sl26-flag-green-pond-m.webp", OUT/"assets/img/sl26-flag-green-pond-m.webp")  # Junior Golf hub card
+    shutil.copy(OUT/"tools/photos/img/sl26-camp-volleyball-m.webp", OUT/"assets/img/sl26-camp-volleyball-m.webp")  # Junior Camps card on the Junior Golf hub (Cullen 2026-12-08: the volleyball photo is for this card only)
     # full form: the new club heron (standing heron in the reeds, Fable kit 2026-11-10, approved by Braeden 2026-11-17)
     # replaces the old flying heron everywhere; the June heron-gold/heron-navy files are skipped above.
     # soft form: the June flying heron stays, with icons made from it; prune() drops whichever file goes unused.
@@ -792,7 +792,7 @@ JUNIOR_HUB = (
   '<h2 class="reveal d1" style="font-size:clamp(2rem,4vw,3rem)">A pathway for young golfers</h2>'
   '<p class="lead-text reveal d2" style="margin:1rem auto 0">Summer camp, Operation 36 and the junior academy, all taught by our PGA of Canada professionals.</p>'
   '</div></section><section class="jg-programs"><div class="container"><div class="card-grid jg-cards">'
-  '<article id="junior-camps" class="course-card reveal"><div class="course-art"><img src="../assets/img/sl26-flag-green-pond-m.webp" alt="A Canada flag on a green beside a pond"></div>'
+  '<article id="junior-camps" class="course-card reveal"><div class="course-art"><img src="../assets/img/sl26-camp-volleyball-m.webp" alt="Coaches and campers playing volleyball on a sand court beside a red barn and silo" style="object-position:50% 55%"></div>'
   '<div class="course-body"><h3 class="script">Junior Camps</h3><p class="jg-when">Ages 6 to 14, July and August</p>'
   '<p>Four weeks of summer camp, each a full week of skills, games and time on the course with our professionals.</p>'
   f'<a class="link-arrow" href="../golf-camps/">Camp details {LINK_ARROW}</a></div></article>'
