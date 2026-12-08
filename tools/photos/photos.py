@@ -148,8 +148,9 @@ def gallery(layout, prefix="../"):
             for t, line, feat, rest in SECTIONS) + "</div>"
     return "<!--gallery-->" + body + "<!--/gallery-->"
 
-def apply(slug, s, hero=None, layout=None):
-    """Rewrite one built page. Safe to run twice: swapped images carry data-photo."""
+def apply(slug, s, hero=None, layout=None, absent=()):
+    """Rewrite one built page. Safe to run twice: swapped images carry data-photo.
+    absent: June image names this build left off the page on purpose (the lite form has no member events)."""
     hero, layout = hero or HERO, layout or GALLERY
     prefix = "../" if slug else ""
     if slug == "course-gallery":
@@ -161,6 +162,7 @@ def apply(slug, s, hero=None, layout=None):
         if "assets/js/gallery.js" not in s:
             s = s.replace("</body>", f'<script src="{prefix}assets/js/gallery.js" defer></script></body>', 1)
     for i, (old, pid, size, a, pos, pos_m) in enumerate(slots(hero).get(slug, [])):
+        if old in absent: continue
         sid = f"{slug or 'home'}:{Path(old).stem}"
         first = i == 0 and size == ""  # the page hero loads first; everything else is lazy
         tag = (f'<img src="{prefix}assets/img/{src(pid, size)}" alt="{html.escape(a, quote=True) if a else alt(pid)}" '

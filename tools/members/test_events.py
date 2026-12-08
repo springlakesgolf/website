@@ -12,7 +12,17 @@ sys.path.insert(0, str(ROOT/"tools"))
 import build  # noqa: E402  (importing does not build)
 
 SEED = json.loads((ROOT/"tools/members/events.json").read_text())
+# The lite (soft) form keeps member events private (Cullen, 2026-12-08), and members/index.html is the soft
+# form, so the list is checked on a full build (test_build.build, in a temporary folder). test_build.py
+# holds the lite side: no events section, rows or #events anchors.
 PAGE = (ROOT/"members/index.html").read_text()
+FULL_JS = ROOT/"assets/js/content.js"
+if 'id="events-box"' not in PAGE:
+    import test_build  # noqa: E402
+    if not test_build.SRC.exists(): raise unittest.SkipTest("needs the June source folder (Mac only)")
+    _full = test_build.build("full")
+    PAGE = (_full/"members/index.html").read_text()
+    FULL_JS = _full/"assets/js/content.js"
 STATUSES = {"Sign-up open", "Opens soon", "Details to come"}
 
 def block():
@@ -63,7 +73,7 @@ class Page(unittest.TestCase):
         self.assertNotRegex(b, r"(braeden|cullen|laura|rhys|luke|ashley)", "staff names in member copy")
 
     def test_content_js_ships_with_the_events_box(self):
-        js = (ROOT/"assets/js/content.js").read_text()
+        js = FULL_JS.read_text()
         self.assertIn("events-box", js)
         self.assertNotIn("__EXEC_URL__", js)
         self.assertIn("assets/js/content.js", PAGE)
