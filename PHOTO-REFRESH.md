@@ -26,7 +26,7 @@ The site now runs on the Rich Nixx Media 2026 photos. Picks and the do-not-use l
 | Home | about figure | `island-green` | Island green beside the clubhouse, from the air |
 | Home, Golf | East course card | `dusk-fairway` | Drone shot of the East Course at dusk (Club Championship flight, 2026-12-08; was `green-big-sky`) |
 | Home | clubhouse and dining teaser | `clubhouse-fountain` | The clubhouse across the pond and fountain (2026-12-06; was a pro shop photo) |
-| Home | Academy card | `chip-shot` | Golfer chipping onto a green |
+| Home | Academy card | `coach-watching` | A young golfer finishing a swing while a coach watches (2026-12-08; was `chip-shot`) |
 | Home | Junior Golf card | `bunker-blue-sky` | Bunker and fairway, blue sky |
 | Golf | hero | `property-wide` | Wide over the property, island green and clubhouse |
 | Golf Academy | hero | `coach-grip` | A coach setting a junior's grip on the range (2026-12-04) |

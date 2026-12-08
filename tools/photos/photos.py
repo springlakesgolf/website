@@ -51,7 +51,7 @@ def slots(hero):
             ("g18.webp", "island-green", "m", None, "50% 55%", "50% 55%"),
             ("course-east.webp", "dusk-fairway", "m", "The East Course at dusk, seen from the air, with a pond, fairways and bunkers", "50% 72%", "50% 72%"),
             ("g25.webp", "clubhouse-fountain", "m", None, "0% 40%", "0% 40%"),  # clubhouse and dining teaser: the real clubhouse, never a proshop-* photo
-            ("g05.webp", "chip-shot", "m", None, "60% 45%", "60% 45%"),
+            ("g05.webp", "coach-watching", "m", None, "50% 15%", "50% 15%"),
             ("g26.webp", "bunker-blue-sky", "m", None, "50% 55%", "50% 55%"),
         ],
         "golf": [
