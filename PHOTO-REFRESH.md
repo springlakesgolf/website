@@ -93,3 +93,7 @@ In "Suggest an edit" mode, tapping a photo (or the background of a page's top ba
 
 ## East drone and dining plate (2026-12-08)
 - Cullen asked for a drone shot for the East card and a plate of food for Dining. East: `dusk-fairway` (Club Championship drone flight, East). Dining figure: `plated-dish`, original `_RSN5069` from Rich's Member Guest gallery (High-Res download, saved in `~/Downloads/Photos/Rich Nixx 2026 Web Picks/`). This overrides the 'no food photos on public pages' rule for the Dining page only; every other public page stays food free.
+
+## Camp games photo and lite club app label (2026-12-08)
+- Junior Golf card (home) and the Junior Camps, Junior Golf and Junior Academy heroes now use `camp-volleyball`: `_RSN1186` from Rich's Summer Camp 2026 gallery (coaches and campers playing volleyball on the sand court by the barn), option A on the contact sheet, zoomed in a little (crop .06,.08,.92,.88). Cullen confirmed 2026-12-04 that photo consent was collected at camp registration. The Mac copy is the 1600 px web size saved in `~/Downloads/Photos/Rich Nixx 2026 Web Picks/_RSN1186.jpg` (High-Res needs Cullen's gallery login), so the 2000 px hero tops out at 1376 px. `export.py` now also reads that folder when the drive is absent.
+- Lite (soft) form only: the members page League hub has no link into the club app. The button reads "Club app coming soon" as a muted non-link label and the league names are plain text. Full form unchanged. Tested in `tools/test_build.py`.

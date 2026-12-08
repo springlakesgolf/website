@@ -23,9 +23,11 @@ IMG = Path(__file__).resolve().parent / "img"
 SIZES = {"": (2000, 400), "m": (1200, 190), "t": (800, 100)}  # long edge px, max KB
 LIB_SIZES = {"t": (800, 70)}  # picker only thumbnails
 
+MAC_PICKS = Path.home() / "Downloads/Photos/Rich Nixx 2026 Web Picks"  # single photos saved on the Mac (no drive needed)
+
 def index():
     idx = {}
-    for f in DRIVE.rglob("*.jpg"):
+    for f in list(DRIVE.rglob("*.jpg")) + list(MAC_PICKS.glob("*.jpg")):
         if "Sneak Peak" in str(f) and f.stem in idx: continue
         idx.setdefault(f.stem, f)
     return idx
