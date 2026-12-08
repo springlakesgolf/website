@@ -53,6 +53,7 @@ PHOTOS = {
     "driver-swing":      ("RSN06336", None, "A member finishing a driver swing"),
     # teaching (junior photo consent collected at camp registration, confirmed by Cullen 2026-12-04)
     "coach-grip":        ("Summer Camp|_RSN0642", None, "A coach crouched on the range, setting a junior golfer's grip"),
+    "coach-watching":    ("_RSN0256", (0, .21, 1, .51), "A young golfer finishing a swing on the range while a coach watches"),  # Canada Day Men's Night event gallery (2000 px copy on the Mac, 2026-12-08); Cullen's home Academy card pick; junior consent confirmed 2026-12-04
 }
 
 def name(pid, size=""):
