@@ -225,7 +225,7 @@ class LaunchForms(unittest.TestCase):
     def test_league_hub_opens_the_app(self):
         # every league in the members League hub opens its own page in the club app (Cullen, 2026-11-21)
         import build as b
-        for out in (self.soft, self.full):
+        for out in (self.full,):
             page = (out/"members/index.html").read_text()
             sec = page[page.index('<section id="leagues"'):]
             sec = sec[:sec.index("</section>")]
@@ -240,6 +240,27 @@ class LaunchForms(unittest.TestCase):
             self.assertNotIn("Golf Genius", sec, out.name)
         for t in (self.soft_text, self.full_text):
             self.assertNotIn("golfgenius", t)
+
+    def test_soft_form_has_no_link_into_the_club_app(self):
+        # the club app is not open yet (Cullen, 2026-12-08): the lite form shows a muted label, never a link
+        import build as b
+        host = b.APP_URL.split("//", 1)[1]
+        for rel in sorted(self.soft.rglob("*.html")):
+            if rel.relative_to(self.soft).parts[0] == "tools": continue
+            self.assertNotIn(host, rel.read_text(), rel.name)
+        page = (self.soft/"members/index.html").read_text()
+        sec = page[page.index('<section id="leagues"'):]
+        sec = sec[:sec.index("</section>")]
+        self.assertIn(">Club app coming soon<", sec)
+        self.assertNotIn("Open the club app", sec)
+        self.assertNotIn("View on the club app", sec)
+        label = re.search(r'<[^>]*>Club app coming soon<', sec).group(0)
+        self.assertNotIn("href=", label)
+        self.assertNotIn("<a", label)
+        for name, _ in b.LEAGUES:
+            self.assertIn(html.escape(name, quote=False), sec)
+        # the full form still links to the app
+        self.assertIn(f'href="{b.APP_URL}/app"', (self.full/"members/index.html").read_text())
 
     def test_published_site_has_no_staff_dining_files(self):
         # the preview serves what tools/publish.py copies out, not the checkout: tools/dining/staff.html,
@@ -470,9 +491,14 @@ class LeagueHub(unittest.TestCase):
         with self.assertRaises(AssertionError):
             self.b.league_hub(page, "members.html")
         self.b.LEAGUES = [("Ladies League", "WCZ7ZX")]
+        self.b.SOFT = False  # the full form links into the app; the soft form never does (see the members page test)
         out = self.b.league_hub(page, "members.html")
         self.assertIn(f'href="{self.b.APP_URL}/e/WCZ7ZX"', out)
         self.assertNotIn("golfgenius", out)
+        self.b.SOFT = True
+        out = self.b.league_hub(page, "members.html")
+        self.assertNotIn(self.b.APP_URL, out)
+        self.assertIn("Club app coming soon", out)
 
 class AssetsHaveNoStaffNames(unittest.TestCase):
     """Public copy says "our team": no staff names in the text of anything under assets/ (comments included).
