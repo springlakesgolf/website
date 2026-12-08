@@ -31,6 +31,7 @@ PHOTOS = {
     "green-bunker":      ("_RSN9149", None, "A green and bunker framed by maples"),
     "pond-channel":      ("Club Championship|_RSN9866", None, "A quiet channel of water between reeds and willows"),
     # the clubhouse and grounds
+    "plated-dish":       ("_RSN5069", (0, .22, .83, .70), "A plated dish from the Spring Lakes clubhouse kitchen"),  # Member Guest dinner, downloaded 2026-12-08; Dining page only
     "clubhouse-green":   ("_RSN0152", None, "The clubhouse across a green with a Canada flag on the pin"),
     "clubhouse-fountain": ("_RSN0096", None, "The clubhouse across the pond and fountain"),
     "proshop-gardens": ("_RSN5979", None, "The pro shop veranda and gardens"),

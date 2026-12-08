@@ -769,12 +769,18 @@
  },
  "home:course-east": {
   "label": "Home page, East Course card",
-  "current": "sl26-green-big-sky-m.webp",
+  "current": "sl26-dusk-fairway-m.webp",
   "options": [
    {
     "id": "bunker-blue-sky",
     "file": "sl26-bunker-blue-sky-t.webp",
     "alt": "A bunker and fairway under a blue summer sky",
+    "group": "land"
+   },
+   {
+    "id": "green-big-sky",
+    "file": "sl26-green-big-sky-t.webp",
+    "alt": "A green on the East Course under a big summer sky",
     "group": "land"
    },
    {
@@ -1180,12 +1186,6 @@
     "group": "drone"
    },
    {
-    "id": "dusk-fairway",
-    "file": "sl26-dusk-fairway-t.webp",
-    "alt": "Dusk over a fairway and bunkers, with the clubhouse in the trees",
-    "group": "drone"
-   },
-   {
     "id": "island-green",
     "file": "sl26-island-green-t.webp",
     "alt": "The island green beside the clubhouse, seen from the air",
@@ -1359,6 +1359,12 @@
   "label": "Home page, clubhouse and dining",
   "current": "sl26-clubhouse-fountain-m.webp",
   "options": [
+   {
+    "id": "plated-dish",
+    "file": "sl26-plated-dish-t.webp",
+    "alt": "A plated dish from the Spring Lakes clubhouse kitchen",
+    "group": "clubhouse"
+   },
    {
     "id": "clubhouse-green",
     "file": "sl26-clubhouse-green-t.webp",
@@ -2065,12 +2071,18 @@
  },
  "golf:course-east": {
   "label": "Golf page, East Course card",
-  "current": "sl26-green-big-sky-m.webp",
+  "current": "sl26-dusk-fairway-m.webp",
   "options": [
    {
     "id": "bunker-blue-sky",
     "file": "sl26-bunker-blue-sky-t.webp",
     "alt": "A bunker and fairway under a blue summer sky",
+    "group": "land"
+   },
+   {
+    "id": "green-big-sky",
+    "file": "sl26-green-big-sky-t.webp",
+    "alt": "A green on the East Course under a big summer sky",
     "group": "land"
    },
    {
@@ -2473,12 +2485,6 @@
     "id": "property-sky",
     "file": "sl26-property-sky-t.webp",
     "alt": "The whole of Spring Lakes from high above, ponds and fairways under a wide sky",
-    "group": "drone"
-   },
-   {
-    "id": "dusk-fairway",
-    "file": "sl26-dusk-fairway-t.webp",
-    "alt": "Dusk over a fairway and bunkers, with the clubhouse in the trees",
     "group": "drone"
    },
    {
@@ -4201,8 +4207,14 @@
  },
  "food-beverage:clubhouse": {
   "label": "Dining page, clubhouse photo",
-  "current": "sl26-clubhouse-green-m.webp",
+  "current": "sl26-plated-dish-m.webp",
   "options": [
+   {
+    "id": "clubhouse-green",
+    "file": "sl26-clubhouse-green-t.webp",
+    "alt": "The clubhouse across a green with a Canada flag on the pin",
+    "group": "clubhouse"
+   },
    {
     "id": "clubhouse-fountain",
     "file": "sl26-clubhouse-fountain-t.webp",
