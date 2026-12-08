@@ -942,8 +942,8 @@ def league_hub(s, f):
     assert n == 1, (f, "league list", n)
     def hub_button(m):
         if SOFT:  # a muted label, not a link: no href, no tap target, not focusable
-            return ('<span class="btn btn-navy" role="note" aria-disabled="true" '
-                    'style="margin-top:1.4rem;opacity:.5;cursor:default;pointer-events:none">Club app coming soon</span>')
+            return ('<p role="note" style="margin-top:1.4rem;color:#323C60;font-style:italic;'
+                    'font-weight:600;font-size:1.04rem">Club app coming soon</p>')
         return f'<a class="btn btn-navy"{m.group(1)} href="{APP_URL}/app"{m.group(2)}>Open the club app</a>'
     s, n = re.subn(r'<a class="btn btn-navy"([^>]*) href="https://golfhub\.golfgenius\.com/[^"]*"([^>]*)>Open the League Hub</a>',
                    hub_button, s, count=1)
