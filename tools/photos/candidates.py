@@ -98,20 +98,21 @@ def options(slot, now, hero):
             out.append({"id": pid, "file": name(pid, "t"), "alt": alt(pid), "group": g})
     return out
 
-def candidates():
+def candidates(skip=()):
+    """skip: slots this build leaves off its pages on purpose (the lite form has no member events)."""
     now = current()
     out = {}
     for slot, (label, _) in SLOTS.items():
-        if junior(slot) or slot not in now:
+        if junior(slot) or slot not in now or slot in skip:
             continue
         pid, size = now[slot]
         out[slot] = {"label": label, "current": photos.src(pid, size),
                      "options": options(slot, pid, hero=size == "")}
     return out
 
-def write(out):
+def write(out, skip=()):
     """Copy the candidate files into <out>/photo-candidates/ and write candidates.json there."""
-    data = candidates()
+    data = candidates(skip)
     d = Path(out) / OUT_DIR
     if d.exists():
         shutil.rmtree(d)

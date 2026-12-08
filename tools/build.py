@@ -13,6 +13,7 @@ OUT = Path(__file__).resolve().parents[1]  # the checkout this script sits in (w
 LAUNCH = os.environ.get("SLG_LAUNCH", "soft")
 assert LAUNCH in ("soft", "full"), ("SLG_LAUNCH", LAUNCH)
 SOFT = LAUNCH == "soft"
+HIDE_MEMBER_EVENTS = SOFT  # Cullen 2026-12-08: the lite (soft) form keeps member events private: no events section on /members/, no #events links
 # Unfinished members area pieces, one line each: True shows it, False hides it. They apply in both forms,
 # so each piece goes live when it is ready, not with the logo.
 MEMBER_PIECES = {
@@ -624,7 +625,7 @@ def build():
         s = s.replace("</body>", tail + "</body>", 1)
         s = re.sub(r' data-to="[^"]*"', "", s)
         s = edit(f, s)
-        s = photos.apply(slug, s)
+        s = photos.apply(slug, s, absent=("g12.webp", "g28.webp") if HIDE_MEMBER_EVENTS and slug == "members" else ())  # their cards were in the events section
         s = motion(slug, s, prefix)
         # Golf Camps is now Junior Golf: camps, Operation 36 and the junior academy (E10 option A, Cullen 2026-10-17)
         s = s.replace(">Golf Camps<", ">Junior Golf<")
@@ -656,15 +657,16 @@ def build():
     junior_pages()
     # the live /tournaments/ page is leftover template copy, and events are members only (E12): both old
     # addresses keep working and land on the events section of the Member's Area
+    stub_to = "../members/" if HIDE_MEMBER_EVENTS else "../members/#events"  # lite form has no events section to land on
     for old in ("tournaments", "events-spring-lakes"):
         (OUT/old).mkdir(exist_ok=True)
         (OUT/old/"index.html").write_text(
             '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex">'
             '<title>Member Events | Spring Lakes Golf Club</title>'
             '<meta name="description" content="Club events at Spring Lakes are for members. Find them in the Member’s Area.">'
-            '<meta http-equiv="refresh" content="0; url=../members/#events">'
+            '<meta http-equiv="refresh" content="0; url=' + stub_to + '">'
             '<link rel="icon" type="image/png" href="../assets/img/' + MARK["icon"] + '">'
-            '<link rel="canonical" href="../members/"><a href="../members/#events">Member events</a>')
+            '<link rel="canonical" href="../members/"><a href="' + stub_to + '">Member events</a>')
     # preview forms send nothing; they get wired to the inquiry sheet at launch
     js = OUT/"assets/js/site.js"; t = js.read_text()
     a = t.find("document.querySelectorAll('.inquiry-form')"); b = t.find("\n", a)
@@ -682,7 +684,7 @@ def build():
     shutil.copy(OUT/"tools/forms/inquiry.js", OUT/"assets/js/inquiry.js")
     if exec_url:
         # photo picker in the staff edit mode: other photos that fit each image slot (junior slots left out)
-        candidates.write(OUT)
+        candidates.write(OUT, skip=("members:g12", "members:g28") if HIDE_MEMBER_EVENTS else ())
         (OUT/"assets/js/content.js").write_text((OUT/"tools/members/content.js").read_text().replace("__EXEC_URL__", exec_url))
     og_tags()
     (OUT/".nojekyll").write_text("")
@@ -1104,7 +1106,7 @@ def edit(f, s):
         s = cut(s, '<div id="memgate"', '<div id="memarea"', '<p class="preview-note">Preview: at launch this page sits behind the '
                 'member password, checked on the server. Member documents (calendar, renewal forms) are added then.</p>', "members")
         s = sub(s, '<div id="memarea" hidden>', '<div id="memarea">' + TEE_BAND + this_week(MAILS, WEEK)
-                + member_events().replace('<div class="container">', '<div class="container">' + club_events(), 1), f)
+                + ("" if HIDE_MEMBER_EVENTS else member_events().replace('<div class="container">', '<div class="container">' + club_events(), 1)), f)
         s, n = re.subn(r'<section id="book" class="bg-cream">.*?</section>', "", s, count=1, flags=re.S)
         assert n == 1, (f, "old tee time section")
         s = sub(s, '</section><section><div class="container split"><div class="figure-wrap reveal"><div class="figure-frame ratio-54"><img src="../assets/img/member-leagues.webp"',

@@ -181,10 +181,10 @@ class LaunchForms(unittest.TestCase):
             b.OUT = out
             shutil.rmtree(tmp, ignore_errors=True)
 
-    def test_members_events_section_has_club_events_and_event_planning(self):
+    def test_full_form_members_events_section_has_club_events_and_event_planning(self):
         # the memarea line joins member_events() (soft launch pieces) and club_events() (events hub)
         import build as b
-        for out in (self.soft, self.full):
+        for out in (self.full,):
             page = (out/"members/index.html").read_text()
             sec = page[page.index('<section id="events"'):]
             sec = sec[:sec.index("</section>")]
@@ -197,6 +197,30 @@ class LaunchForms(unittest.TestCase):
             if b.MEMBER_PIECES["event_inquiry"]:
                 form = sec[sec.index('<form class="inquiry-form"'):sec.index("</form>")]
                 self.assertIn('name="website"', form, out.name)
+            for stub in ("tournaments", "events-spring-lakes"):
+                self.assertIn('url=../members/#events"', (out/stub/"index.html").read_text(), (out.name, stub))
+
+    def test_lite_form_keeps_member_events_private(self):
+        # Cullen 2026-12-08: the lite (soft) form shows no club events at all: no section, no rows, no #events
+        # anchors, and no events box for content.js to fill
+        import json
+        names = [r["name"] for r in json.loads((REPO/"tools/members/events.json").read_text())]
+        self.assertGreater(len(names), 0)
+        page = (self.soft/"members/index.html").read_text()
+        for gone in ('id="events"', 'id="events-box"', 'evh-item', 'class="evh"', "Club Events", "2027 Season",
+                     "Host your event at the club", "Plan your event with us", 'id="event-inquiry"'):
+            self.assertNotIn(gone, page, gone)
+        # the League hub (sign-up links for weekly leagues) is its own section and stays; no event row is left outside it
+        rest = re.sub(r'<section id="leagues">.*?</section>', "", page, flags=re.S)
+        for name in names:
+            self.assertNotIn(html.escape(name, quote=True), rest, name)
+        for stub in ("tournaments", "events-spring-lakes"):
+            self.assertIn('url=../members/"', (self.soft/stub/"index.html").read_text(), stub)
+        for rel in sorted(self.soft.rglob("*.html")):
+            if rel.relative_to(self.soft).parts[0] == "tools": continue
+            self.assertNotIn("#events", rel.read_text(), rel.name)
+        # the full form is unchanged
+        self.assertIn('id="events-box"', (self.full/"members/index.html").read_text())
 
     def test_league_hub_opens_the_app(self):
         # every league in the members League hub opens its own page in the club app (Cullen, 2026-11-21)
