@@ -50,6 +50,8 @@ def slots(hero):
             ("hero-aerial.jpg", h[0], "", None, h[1], h[2]),
             ("g18.webp", "island-green", "m", None, "50% 55%", "50% 55%"),
             ("course-east.webp", "dusk-fairway", "m", "The East Course at dusk, seen from the air, with a pond, fairways and bunkers", "50% 72%", "50% 72%"),
+            ("course-north.webp", "golden-fairways", "m", None, "50% 50%", "50% 50%"),  # North and South: Club Championship evening drone flight, same light as the East (Cullen 2026-12-10)
+            ("course-south.webp", "south-sunset", "m", None, "50% 50%", "50% 50%"),
             ("g25.webp", "clubhouse-fountain", "m", None, "0% 40%", "0% 40%"),  # clubhouse and dining teaser: the real clubhouse, never a proshop-* photo
             ("g05.webp", "coach-watching", "m", None, "50% 15%", "50% 15%"),
             ("g26.webp", "bunker-blue-sky", "m", None, "50% 55%", "50% 55%"),
@@ -57,9 +59,11 @@ def slots(hero):
         "golf": [
             ("golf-aerial.jpg", golf, "", None, "50% 55%" if golf == "property-wide" else "50% 30%", "56% 50%" if golf == "property-wide" else "36% 50%"),
             ("course-east.webp", "dusk-fairway", "m", "The East Course at dusk, seen from the air, with a pond, fairways and bunkers", "50% 72%", "50% 72%"),
+            ("course-north.webp", "golden-fairways", "m", None, "50% 50%", "50% 50%"),  # North and South: Club Championship evening drone flight, same light as the East (Cullen 2026-12-10)
+            ("course-south.webp", "south-sunset", "m", None, "50% 50%", "50% 50%"),
         ],
         "golf-academy": [("g05.webp", "coach-grip", "", None, "50% 28%", "50% 50%")],
-        "golf-camps": [("g26.webp", "bunker-blue-sky", "", None, "50% 60%", "30% 50%")],
+        "golf-camps": [("g26.webp", "camp-range", "", None, "50% 30%", "55% 50%")],
         "memberships": [("g15.webp", "clubhouse-green", "", None, "50% 42%", "52% 50%")],
         "contact-us": [("g04.webp", "clubhouse-aerial", "", None, "50% 55%", "58% 50%")],
         "food-beverage": [
@@ -67,7 +71,7 @@ def slots(hero):
             ("clubhouse.jpg", "plated-dish", "m", None, "50% 50%", "50% 50%"),  # a plated dish, Cullen's pick 2026-12-08 (dining page only; clubhouse-green was here)
         ],
         "members": [
-            ("g17.webp", "members-putting", "", None, "50% 63%", "40% 50%"),
+            ("g17.webp", "golden-flare", "", None, "50% 30%", "45% 50%"),
             ("g12.webp", "teams-proshop", "m", None, "50% 70%", "50% 70%"),
             ("g28.webp", "banquet-room", "m", None, "50% 60%", "50% 60%"),
             ("member-leagues.webp", "handshake-green", "m", None, "50% 45%", "50% 45%"),
