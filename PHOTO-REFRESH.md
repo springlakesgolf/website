@@ -24,23 +24,32 @@ The site now runs on the Rich Nixx Media 2026 photos. Picks and the do-not-use l
 |---|---|---|---|
 | Home | hero | `hero-aerial.jpg` (option O, the original) | Autumn aerial with the island green, ponds and fairways |
 | Home | about figure | `island-green` | Island green beside the clubhouse, from the air |
+| Home, Golf | North course card | `golden-fairways` | Club Championship evening drone shot (2026-12-10, Cullen's pick; was the old June photo) |
+| Home, Golf | South course card | `south-sunset` | Club Championship evening drone shot, bunkers, pond and fairways (2026-12-10; Mac copy made from the 800 px thumb, see below) |
 | Home, Golf | East course card | `dusk-fairway` | Drone shot of the East Course at dusk (Club Championship flight, 2026-12-08; was `green-big-sky`) |
 | Home | clubhouse and dining teaser | `clubhouse-fountain` | The clubhouse across the pond and fountain (2026-12-06; was a pro shop photo) |
 | Home | Academy card | `coach-watching` | A young golfer finishing a swing while a coach watches (2026-12-08; was `chip-shot`) |
 | Home | Junior Golf card | `bunker-blue-sky` | Bunker and fairway, blue sky |
 | Golf | hero | `property-wide` | Wide over the property, island green and clubhouse |
 | Golf Academy | hero | `coach-grip` | A coach setting a junior's grip on the range (2026-12-04) |
-| Junior Golf | hero | `bunker-blue-sky` | Bunker and fairway, blue sky |
+| Junior Golf, Junior Camps, Junior Academy | hero | `camp-range` | Campers hitting on the range with coaches among them, Summer Camp `_RSN0782` (2026-12-10, Cullen's pick; was `bunker-blue-sky`) |
 | Memberships | hero | `clubhouse-green` | Clubhouse across a green, Canada flag pin |
 | Contact | hero | `clubhouse-aerial` | Clubhouse and island green from the air |
 | Dining | hero | `clubhouse-fountain` | Clubhouse across the pond and fountain |
 | Dining | figure | `plated-dish` | A plated braised short rib dish, Member Guest dinner `_RSN5069`, cropped to remove a place card (2026-12-08, Cullen's pick; dining page only; was `clubhouse-green`) |
-| Members | hero | `members-putting` | Members putting under a big sky |
+| Members | hero | `golden-flare` | The sun setting over fairways and bunkers, from the air (2026-12-10, Cullen's pick; was `members-putting`) |
 | Members | events card, corporate and golf days | `teams-proshop` | Both Ryder Cup teams in front of the pro shop |
 | Members | events card, social celebrations | `banquet-room` | Members in the banquet room (members area only) |
 | Members | leagues figure | `handshake-green` | Four players shaking hands on a green |
 | Course Gallery | hero | `ponds-wide` | Wide aerial with ponds |
 | Course Gallery | 33 photos | see `LAND`, `CLUB`, `PLAY` in `photos.py` | Land first, then the clubhouse and pro shop, then members at play |
+
+## Dec 10 2026 refresh (Cullen's picks)
+- Course cards: North `golden-fairways`, South `south-sunset`, East `dusk-fairway`, all from the Club Championship evening drone flight (same light). Course identity is not logged by Rich; Cullen accepted that.
+- South card source: `DJI_20260712202527_0109_D` is on the PC SSD only. The Mac has the 800 px picker thumb, so `sl26-south-sunset*.webp` here are cropped from that thumb and upscaled (soft on retina). On the PC run `python tools/photos/export.py south-sunset` (manifest has the real source and crop) for the crisp copy, then rebuild.
+- Junior Golf hero: `camp-range` (Summer Camp `_RSN0782`, 1600 px web copy in Web Picks). Consent at camp registration (Cullen, 2026-12-04). The home Junior Golf card is unchanged.
+- Member's Area hero: `golden-flare`, positions 50% 72% desktop (keeps the parking lot out of the 3:1 crop; 50% 30% shows the sun glow but also the lot), 45% 50% phone (the lot is small under the scrim).
+- Golf Academy hero stays `coach-grip`. Searched for an adult lesson, TrackMan or fitting photo in Canada Day (796), Member Guest (1392), the 10 Year Shoot (29), Summer Camp (543), the Ryder Cup gallery and iPhone Unsorted: none exist. Ask Rich for lesson or fitting shots at the next shoot.
 
 ## Photo matches the words (checked 2026-11-18, at Cullen's request)
 Every slot was checked against the heading and copy beside it and against its own alt text, at desktop and phone crops.

@@ -238,6 +238,12 @@
     "group": "drone"
    },
    {
+    "id": "south-sunset",
+    "file": "sl26-south-sunset-t.webp",
+    "alt": "Evening light over bunkers, fairways and a pond at Spring Lakes, seen from the air",
+    "group": "drone"
+   },
+   {
     "id": "figure-eight-pond",
     "file": "sl26-figure-eight-pond-t.webp",
     "alt": "A figure eight pond ringed by bunkers, seen from straight above",
@@ -1216,6 +1222,12 @@
     "group": "drone"
    },
    {
+    "id": "south-sunset",
+    "file": "sl26-south-sunset-t.webp",
+    "alt": "Evening light over bunkers, fairways and a pond at Spring Lakes, seen from the air",
+    "group": "drone"
+   },
+   {
     "id": "figure-eight-pond",
     "file": "sl26-figure-eight-pond-t.webp",
     "alt": "A figure eight pond ringed by bunkers, seen from straight above",
@@ -1531,6 +1543,12 @@
     "id": "coach-grip",
     "file": "sl26-coach-grip-t.webp",
     "alt": "A coach crouched on the range, setting a junior golfer's grip",
+    "group": "play"
+   },
+   {
+    "id": "camp-range",
+    "file": "sl26-camp-range-t.webp",
+    "alt": "Campers hitting balls on the range with coaches among them",
     "group": "play"
    },
    {
@@ -2530,6 +2548,12 @@
     "group": "drone"
    },
    {
+    "id": "south-sunset",
+    "file": "sl26-south-sunset-t.webp",
+    "alt": "Evening light over bunkers, fairways and a pond at Spring Lakes, seen from the air",
+    "group": "drone"
+   },
+   {
     "id": "figure-eight-pond",
     "file": "sl26-figure-eight-pond-t.webp",
     "alt": "A figure eight pond ringed by bunkers, seen from straight above",
@@ -2725,6 +2749,12 @@
     "id": "driver-swing",
     "file": "sl26-driver-swing-t.webp",
     "alt": "A member finishing a driver swing",
+    "group": "play"
+   },
+   {
+    "id": "camp-range",
+    "file": "sl26-camp-range-t.webp",
+    "alt": "Campers hitting balls on the range with coaches among them",
     "group": "play"
    },
    {
@@ -4357,7 +4387,7 @@
  },
  "members:g17": {
   "label": "Member's Area, top photo",
-  "current": "sl26-members-putting.webp",
+  "current": "sl26-golden-flare.webp",
   "options": [
    {
     "id": "chip-shot",
@@ -4369,6 +4399,12 @@
     "id": "bunker-shot",
     "file": "sl26-bunker-shot-t.webp",
     "alt": "A golfer playing from a bunker, sand in the air",
+    "group": "play"
+   },
+   {
+    "id": "members-putting",
+    "file": "sl26-members-putting-t.webp",
+    "alt": "Members putting under a big sky",
     "group": "play"
    },
    {
@@ -4417,6 +4453,12 @@
     "id": "coach-grip",
     "file": "sl26-coach-grip-t.webp",
     "alt": "A coach crouched on the range, setting a junior golfer's grip",
+    "group": "play"
+   },
+   {
+    "id": "camp-range",
+    "file": "sl26-camp-range-t.webp",
+    "alt": "Campers hitting balls on the range with coaches among them",
     "group": "play"
    },
    {
@@ -5227,6 +5269,12 @@
     "id": "coach-grip",
     "file": "sl26-coach-grip-t.webp",
     "alt": "A coach crouched on the range, setting a junior golfer's grip",
+    "group": "play"
+   },
+   {
+    "id": "camp-range",
+    "file": "sl26-camp-range-t.webp",
+    "alt": "Campers hitting balls on the range with coaches among them",
     "group": "play"
    },
    {

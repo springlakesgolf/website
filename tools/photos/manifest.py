@@ -16,6 +16,7 @@ PHOTOS = {
     "clubhouse-aerial":  ("DJI_20260701163128_0113_D", None, "The clubhouse and the island green from the air"),
     "ponds-wide":        ("DJI_20260712203312_0126_D", None, "Wide aerial view of fairways, ponds and bunkers at Spring Lakes"),
     "ponds-above":       ("DJI_20260701145025_0086_D", None, "Two ponds, a green and winding cart paths seen from straight above"),
+    "south-sunset":      ("Club Championship|DJI_20260712202527_0109_D", (0, .15, .6, .95), "Evening light over bunkers, fairways and a pond at Spring Lakes, seen from the air"),  # South course card, Cullen's pick 2026-12-10. Mac copy is made from the 800 px picker thumb (full file is on the PC SSD only); on the PC run export.py south-sunset for the crisp one
     "figure-eight-pond": ("DJI_20260712192400_0105_D", (0, 0, .95, .735), "A figure eight pond ringed by bunkers, seen from straight above"),
     # the land
     "bunker-blue-sky":   ("_RSN0355", None, "A bunker and fairway under a blue summer sky"),
@@ -53,6 +54,7 @@ PHOTOS = {
     "driver-swing":      ("RSN06336", None, "A member finishing a driver swing"),
     # teaching (junior photo consent collected at camp registration, confirmed by Cullen 2026-12-04)
     "coach-grip":        ("Summer Camp|_RSN0642", None, "A coach crouched on the range, setting a junior golfer's grip"),
+    "camp-range":        ("_RSN0782", None, "Campers hitting balls on the range with coaches among them"),  # Summer Camp 2026 (Rich Nixx), Cullen's Junior Golf hero pick 2026-12-10; Mac copy is the 1600 px web size; consent at camp registration (Cullen, 2026-12-04)
     "coach-watching":    ("_RSN0256", (0, .21, 1, .51), "A young golfer finishing a swing on the range while a coach watches"),  # Canada Day Men's Night event gallery (2000 px copy on the Mac, 2026-12-08); Cullen's home Academy card pick; junior consent confirmed 2026-12-04
 }
 
