@@ -71,7 +71,7 @@ def slots(hero):
             ("clubhouse.jpg", "plated-dish", "m", None, "50% 50%", "50% 50%"),  # a plated dish, Cullen's pick 2026-12-08 (dining page only; clubhouse-green was here)
         ],
         "members": [
-            ("g17.webp", "golden-flare", "", None, "50% 30%", "45% 50%"),
+            ("g17.webp", "golden-flare", "", None, "50% 72%", "45% 50%"),
             ("g12.webp", "teams-proshop", "m", None, "50% 70%", "50% 70%"),
             ("g28.webp", "banquet-room", "m", None, "50% 60%", "50% 60%"),
             ("member-leagues.webp", "handshake-green", "m", None, "50% 45%", "50% 45%"),
