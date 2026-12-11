@@ -122,6 +122,20 @@ class FormsWire(unittest.TestCase):
             self.assertIn(".inquiry-form:not([data-live])", (out/"assets/js/site.js").read_text())
 
 
+    def test_membership_club_and_index(self):
+        # Laura 2026-12-11: optional Current club and Handicap index, sent as club and index (the staff app's INQUIRY_FIELDS keys)
+        for form, out in self.out.items():
+            text = (out/"memberships/index.html").read_text()
+            with self.subTest(form=form):
+                self.assertIn('<label for="if-c">Current club (optional)</label><input name="club" id="if-c" type="text" maxlength="120">', text)
+                self.assertRegex(text, r'<label for="if-h">Handicap index \(optional\)</label><input name="index" id="if-h" type="text" maxlength="10" placeholder="[^"]*\+1\.3[^"]*">')
+                self.assertNotRegex(text, r'id="if-[ch]"[^>]*required')
+        js = (REPO/"tools/forms/inquiry.js").read_text()
+        self.assertIn("club: val('club'), index: val('index')", js)
+        gs = (REPO/"tools/forms/build_forms.gs").read_text()
+        self.assertIn("['Current club', 'club'], ['Handicap index', 'index']", gs)
+
+
 class Script(unittest.TestCase):
     """build_forms.gs holds the inquiry script's doPost, with one tab per form (no Google needed)."""
     gs = (REPO/"tools/forms/build_forms.gs").read_text()
