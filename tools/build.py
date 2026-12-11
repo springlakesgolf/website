@@ -962,23 +962,23 @@ def cut(s, start, end, new, f):
 
 # Home page Golf Academy band (Cullen 2026-12-10, option B), under the wide Junior Golf card
 HOME_ACADEMY_BAND = ('<div class="home-academy"><h3 class="script">Golf Academy</h3>'
-                     '<p>Private lessons, custom club fitting and clinics with our PGA of Canada professionals.</p>'
+                     '<div class="home-academy-body"><p>Private lessons, custom club fitting and clinics with our PGA of Canada professionals.</p>'
                      '<a class="link-arrow" href="golf-academy/">Meet the Pros <svg width="16" height="16" viewBox="0 0 24 24" fill="none" '
-                     'stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>')
+                     'stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>')
 HOME_ACADEMY_CSS = """
 /* home page: wide Junior Golf card plus Golf Academy band (2026-12-10) */
 .home-jr{display:grid;grid-template-columns:1.2fr 1fr}
 .home-jr .course-art{height:auto;min-height:320px}
 .home-jr .course-body{padding:40px 44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.home-academy{margin-top:22px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 var(--radius) var(--radius) 0;padding:34px 36px;display:flex;align-items:center;gap:32px}
-.home-academy h3{font-size:1.9rem;margin:0;white-space:nowrap}
-.home-academy p{margin:0;color:var(--muted);flex:1;max-width:30em;text-wrap:balance}
-.home-academy .link-arrow{white-space:nowrap;margin-left:auto}
+.home-academy{margin-top:22px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 var(--radius) var(--radius) 0;display:grid;grid-template-columns:1.2fr 1fr;align-items:center}
+.home-academy h3{font-size:1.9rem;margin:0;padding:30px 32px}
+.home-academy-body{padding:30px 44px 30px 42px}
+.home-academy p{margin:0 0 .8rem;color:var(--muted)}
 .home-jr .course-body p,.home-academy p{font-size:1rem}
 .home-jr .link-arrow,.home-academy .link-arrow{min-height:44px;margin:-12px 0}
 .section-head:has(+.home-jr) h2,.section-head:has(+.home-jr) p{text-wrap:balance}
 @media(max-width:900px){.home-jr{grid-template-columns:1fr}.home-jr .course-art{min-height:220px}.home-jr .course-body{padding:24px 26px 30px}
-.home-academy{flex-direction:column;align-items:flex-start;gap:10px;padding:24px 26px 24px 23px}.home-academy .link-arrow{margin-left:0}}
+.home-academy{grid-template-columns:1fr}.home-academy h3{padding:24px 26px 6px 23px}.home-academy-body{padding:0 26px 24px 23px}}
 """
 
 def edit(f, s):
@@ -1004,7 +1004,7 @@ def edit(f, s):
         assert n == 1, (f, "events card")
         s = sub(s, '<span class="eyebrow reveal">Events &amp; Academy</span>', '<span class="eyebrow reveal">Academy &amp; Juniors</span>', f)
         s = sub(s, "From junior pathways to golf days on the moraine, Spring Lakes hosts the moments that matter.</p></div><div class=\"card-grid\">",
-                "From first lessons to a real junior pathway, our PGA of Canada professionals teach golfers of every age.</p></div><div class=\"card-grid two\">", f)
+                "From first lessons to a real junior pathway, our PGA&nbsp;of&nbsp;Canada professionals teach golfers of every age.</p></div><div class=\"card-grid two\">", f)
         # 2027 forms: categories differ by tier, so no blanket "unlimited golf" claim
         s = sub(s, "Unlimited golf across three courses, a clubhouse built for the whole family, and a calendar that fills the season, with no hidden minimums.",
                 "Three championship courses, a clubhouse built for the whole family, and a calendar that fills the season, with no clubhouse minimums.", f)
