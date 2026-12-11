@@ -54,7 +54,7 @@ def slots(hero):
             ("course-north.webp", "golden-fairways", "m", None, "50% 50%", "50% 50%"),  # North and South: Club Championship evening drone flight, same light as the East (Cullen 2026-12-10)
             ("course-south.webp", "south-sunset", "m", None, "50% 50%", "50% 50%"),
             ("g25.webp", "clubhouse-fountain", "m", None, "0% 40%", "0% 40%"),  # clubhouse and dining teaser: the real clubhouse, never a proshop-* photo
-            ("g05.webp", "academy-panel-card.webp", "m", None, "50% 50%", "50% 50%"),  # Academy card: navy Damascus panel, Cullen picked option A 2026-12-10 (no photo, no PGA/TPI marks)
+            # g05 (Golf Academy card) left the home page 2026-12-10: the Academy is a text band under the Junior Golf card (build.py HOME_ACADEMY_BAND)
             ("g26.webp", "coach-watching", "m", None, "50% 15%", "50% 15%"),  # Junior Golf card: coach watching a junior (Cullen 2026-12-10)
         ],
         "golf": [

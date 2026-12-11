@@ -32,7 +32,6 @@ SLOTS = {
     "home:course-north":        ("Home page, North Course card", ["land", "drone"]),
     "home:course-south":        ("Home page, South Course card", ["land", "drone"]),
     "home:g25":                 ("Home page, clubhouse and dining", ["clubhouse"]),
-    "home:g05":                 ("Home page, Golf Academy card", ["play"]),
     "golf:golf-aerial":         ("Golf page, top photo", ["drone"]),
     "golf:course-east":         ("Golf page, East Course card", ["land", "drone"]),
     "golf:course-north":        ("Golf page, North Course card", ["land", "drone"]),

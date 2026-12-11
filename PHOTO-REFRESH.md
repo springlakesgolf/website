@@ -28,8 +28,8 @@ The site now runs on the Rich Nixx Media 2026 photos. Picks and the do-not-use l
 | Home, Golf | South course card | `south-sunset` | Club Championship evening drone shot, bunkers, pond and fairways (2026-12-10; Mac copy made from the 800 px thumb, see below) |
 | Home, Golf | East course card | `dusk-fairway` | Drone shot of the East Course at dusk (Club Championship flight, 2026-12-08; was `green-big-sky`) |
 | Home | clubhouse and dining teaser | `clubhouse-fountain` | The clubhouse across the pond and fountain (2026-12-06; was a pro shop photo) |
-| Home | Academy card | `academy-panel-card.webp` | Navy panel with sparse contour lines, no photo (2026-12-10, Cullen's pick, round 5 option A; was `coach-watching`) |
-| Home | Junior Golf card | `coach-watching` | A young golfer finishing a swing while a coach watches, position 50% 15% (2026-12-10, Cullen's pick; was `bunker-blue-sky`) |
+| Home | Academy card | none (removed 2026-12-10) | The Academy card is gone; Golf Academy is a text band under the Junior Golf card (Cullen's pick, option B; was `academy-panel-card.webp`) |
+| Home | Junior Golf card | `coach-watching` | One wide card (photo left, words right): a young golfer finishing a swing while a coach watches, position 50% 15% (2026-12-10, Cullen's pick; was `bunker-blue-sky`) |
 | Golf | hero | `property-wide` | Wide over the property, island green and clubhouse |
 | Golf Academy | hero | `academy-panel.webp` | Navy panel with sparse contour lines, no photo, positions 50% 35% desktop and 70% 50% phone (2026-12-10, Cullen's pick; was `coach-grip`) |
 | Junior Golf, Junior Camps, Junior Academy | hero | `camp-range` | Campers hitting on the range with coaches among them, Summer Camp `_RSN0782` (2026-12-10, Cullen's pick; was `bunker-blue-sky`) |
@@ -56,6 +56,10 @@ The site now runs on the Rich Nixx Media 2026 photos. Picks and the do-not-use l
 - The PGA of Canada and TPI marks are not on it. The only PGA of Canada file on hand is a 275 px emblem we reversed to white ourselves, and their branding rules (1 inch minimum, clear space, no graphic portion alone) do not confirm reversed use; the TPI badge comes from a personal Level 1 certificate. Add them as an HTML overlay once official files are cleared (white versions and overlay CSS in `r4/`).
 - Home Junior Golf card is `coach-watching` at 50% 15% (desktop and phone), moved from the Academy card. `coach-grip` and `bunker-blue-sky` are no longer on any page.
 - `build.py` now keeps `.design/` (it used to wipe it on every build, which lost the direction contracts). `candidates.py` gained the North and South course card slots; `library.py` dropped `aerial-sunset-bunkers`, now `south-sunset` in the manifest.
+
+## Home Academy card removed (2026-12-10, round 7)
+- Cullen: no Academy photo, so the home Academy card goes. He picked option B of three (A navy text tile, B wide card plus band, C text beside one photo): the Junior Golf card is now one full width card (photo left, words right) and Golf Academy is a white band under it with a gold left rule, one line ("Private lessons, custom club fitting and clinics with our PGA of Canada professionals.") and the Meet the Pros link. Phone: card, then band.
+- Where: `build.py` `HOME_ACADEMY_BAND` and `HOME_ACADEMY_CSS` (the June `g05` card is cut in `edit()`); the `g05` row left `photos.py` home slots and `home:g05` left `candidates.py`. `academy-panel-card.webp` is no longer shipped (source kept in `tools/photos/img/`). The Golf Academy page hero is unchanged (`academy-panel.webp`). Option renders: `~/Downloads/Marketing & Promotions/Website Photo Options 2026-12-10/home-academy-section-option-A..C.jpg`.
 
 ## Photo matches the words (checked 2026-11-18, at Cullen's request)
 Every slot was checked against the heading and copy beside it and against its own alt text, at desktop and phone crops.
