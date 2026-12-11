@@ -150,7 +150,8 @@ var INQUIRY_FAIL = 'That did not go through. Please call the clubhouse at 905-64
 var INQUIRY_MAX = 10 * 1024;  // bytes per post
 var INQUIRY_FORMS = {
   membership: {tab: 'Membership', cols: [['Name', 'name'], ['Email', 'email'], ['Interest', 'membership'],
-                                        ['Year', 'year'], ['Referral', 'referral']]},
+                                        ['Year', 'year'], ['Referral', 'referral'],
+                                        ['Current club', 'club'], ['Handicap index', 'index']]},
   events: {tab: 'Events', cols: [['Name', 'name'], ['Email', 'email'], ['Phone', 'phone'], ['Message', 'message']]},
   renewal: {tab: 'Renewal', cols: [['Full name', 'rn-name'], ['Membership number', 'rn-no'], ['Membership category', 'rn-cat'],
                                    ['Email', 'rn-email'], ['Phone', 'rn-phone'], ['Preferred payment', 'rn-pay'], ['Notes', 'rn-notes']]},

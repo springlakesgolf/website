@@ -1317,8 +1317,12 @@ def edit(f, s):
           '<div class="field"><label for="if-y">When would you like to join?</label><select name="year" id="if-y">'
           '<option value="">Choose one</option><option>2027 season</option><option>2028 or later</option></select></div>'
           '<div class="field"><label for="if-r">Referred by a member? (optional)</label><input name="referral" id="if-r" type="text"></div>'
+          # Laura 2026-12-11: two optional answers; the index is kept as typed, so a plus index stays +1.3
+          '<div class="field"><label for="if-c">Current club (optional)</label><input name="club" id="if-c" type="text" maxlength="120"></div>'
+          '<div class="field"><label for="if-h">Handicap index (optional)</label><input name="index" id="if-h" type="text" maxlength="10" '
+          'placeholder="For example 12.4, or +1.3 for a plus index"></div>'
           '<div class="field"><label for="if-m">Message</label>', f)
-        # E7: the form posts to the Membership Inquiries sheet, which keeps name, email, interest, year and referral,
+        # E7: the form posts to the Membership Inquiries sheet, which keeps name, email, interest, year, referral, club and index,
         # so phone and message come off rather than being dropped silently
         s, n = re.subn(r'<div class="field"><label for="if-p">Phone</label>.*?</div>', "", s, count=1, flags=re.S)
         assert n == 1, (f, "phone field")

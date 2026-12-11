@@ -25,7 +25,7 @@
     function fail(msg, el){ say(msg, true); btn.disabled = false; btn.textContent = label; if (el) el.focus(); }
     function payload(){
       if (kind === 'membership') return {form: kind, name: val('name'), email: val('email'), membership: val('interest'),
-        year: val('year'), referral: val('referral'), website: val('website')};
+        year: val('year'), referral: val('referral'), club: val('club'), index: val('index'), website: val('website')};
       var p = {};
       Array.prototype.forEach.call(f.elements, function(el){ if (el.name) p[el.name] = el.value.trim(); });
       return p;
