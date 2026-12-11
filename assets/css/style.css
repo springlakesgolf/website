@@ -517,4 +517,5 @@ img[data-photo],.hero-bg img[data-photo],.page-hero .ph-bg img[data-photo]{objec
 /* photos:end */
 /* minimum sizes: paragraphs 16 px, footer links 24 px tall */
 .course-body p,.perk p,.pro-card p,.tier-card>p,.footer .f-brand p,.note,.wx-src,.ac-privacy,.gal-head p,p.preview-note,.rv-sub,.rv-msg,.rv-note{font-size:1rem}
+.course-body p,.perk p,.pro-card p,.tier-card>p{text-wrap:pretty}
 .footer li{margin-bottom:5px}.footer li a,.footer-bottom a{display:inline-block;padding:3px 0}

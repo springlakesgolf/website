@@ -754,6 +754,7 @@ IMG_CSS = "img{height:auto}.footer .f-lock .heron,.cx img{width:auto}\n"
 # Written last, after the photo rules, so these win over the June and the earlier build rules.
 MIN_SIZE_CSS = ("/* minimum sizes: paragraphs 16 px, footer links 24 px tall */\n"
     ".course-body p,.perk p,.pro-card p,.tier-card>p,.footer .f-brand p,.note,.wx-src,.ac-privacy,.gal-head p,p.preview-note,.rv-sub,.rv-msg,.rv-note{font-size:1rem}\n"
+    ".course-body p,.perk p,.pro-card p,.tier-card>p{text-wrap:pretty}\n"
     ".footer li{margin-bottom:5px}.footer li a,.footer-bottom a{display:inline-block;padding:3px 0}\n")
 
 def og_tags():
