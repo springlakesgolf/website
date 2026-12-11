@@ -540,19 +540,28 @@ SHOP_CSS = """
 # the words and button come first. The three facts sit on gold hairlines; their labels are navy (gold text on white
 # is under 4.5 to 1).
 SHOP_PAGE_CSS = """
-.shop-intro .split{align-items:center}
+.shop-intro{padding-top:clamp(36px,4vw,56px)}
+.shop-intro .split{align-items:start}
+.page-hero.shop-hero{min-height:40vh}
 .page-hero.shop-hero::after{background:linear-gradient(180deg,rgba(31,39,64,.6) 0%,rgba(31,39,64,.55) 40%,rgba(31,39,64,.9) 100%)}
 .shop-intro h2{font-size:clamp(2.2rem,4.4vw,3.2rem);margin:0 0 .8rem}
 .shop-intro .lead-text{margin:0;color:var(--ink)}
-.shop-facts{list-style:none;margin:1.8rem 0 2.2rem;padding:0;border-top:1px solid rgba(184,154,45,.55)}
-.shop-facts li{display:grid;grid-template-columns:9.5rem 1fr;gap:2px 20px;padding:15px 0;border-bottom:1px solid rgba(184,154,45,.55)}
+.shop-facts{list-style:none;margin:1.4rem 0 1.8rem;padding:0;border-top:1px solid rgba(184,154,45,.55)}
+.shop-facts li{display:grid;grid-template-columns:9.5rem 1fr;gap:2px 20px;padding:11px 0;border-bottom:1px solid rgba(184,154,45,.55)}
 .shop-facts b{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);font-weight:700;padding-top:4px}
 .shop-facts span{color:var(--ink)}
 .shop-facts a{color:var(--navy);font-weight:600;white-space:nowrap}
-.shop-note{font-size:1rem;color:var(--muted);margin:.9rem 0 0}
-.shop-intro .figure-frame{aspect-ratio:4/3}
+.shop-note{font-size:1.0625rem;color:var(--navy);margin:.9rem 0 0}
+.shop-intro .figure-frame{aspect-ratio:4/3;background:var(--cream,#f7f5ef);box-shadow:none}
+.shop-intro .figure-wrap{margin-top:.4rem}
 .shop-intro .figure-wrap{order:1}
 @media(max-width:600px){.shop-facts li{grid-template-columns:1fr}.shop-intro .btn{width:100%;justify-content:center}}
+"""
+# Large text (200 percent zoom on a phone, a viewport about 195 px wide): the heron, the wordmark and the menu button
+# no longer fit, so the header scrolled sideways and pushed the menu button off screen (member test, 2026-12-11).
+# Below 360 px the wordmark stays for screen readers but leaves the row, and the heron and the menu button stay.
+NARROW_CSS = """
+@media(max-width:359px){.nav .brand{margin-right:0;gap:0;padding-left:0}.nav .brand .wordmark{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
 """
 # a seventh top-menu item needs about 1100px on one line, so below that the menu button takes over
 SHOP_MENU_CSS = """
@@ -721,7 +730,7 @@ def build():
     css = OUT/"assets/css/style.css"
     shop_css = SHOP_CSS + SHOP_PAGE_CSS + (SHOP_MENU_CSS if SHOP_PLACEMENT == "menu" else "") if SHOP_LIVE else ""
     css.write_text(photos.css(css.read_text() + "\n.btn.menu-toggle{padding:8px;gap:0}.menu-toggle svg{flex-shrink:0}\n.hp{position:absolute;left:-9999px}\n" + WEEK_CSS + NAV_CSS + SR_CSS + HERO_H1_CSS
-                              + ("" if SOFT else HERON_CSS) + JUNIOR_CSS + HOME_ACADEMY_CSS + IMG_CSS + MOTION_CSS + LEGAL_CSS + shop_css) + MIN_SIZE_CSS)
+                              + ("" if SOFT else HERON_CSS) + JUNIOR_CSS + HOME_ACADEMY_CSS + IMG_CSS + MOTION_CSS + LEGAL_CSS + shop_css) + MIN_SIZE_CSS + NARROW_CSS)
     shutil.copy(OUT/"tools/members/weather.js", OUT/"assets/js/weather.js")
     shutil.copy(OUT/"tools/forms/inquiry.js", OUT/"assets/js/inquiry.js")
     if exec_url:
@@ -1104,14 +1113,14 @@ def shop_main():
              ("Questions", 'Call the pro shop at <a href="tel:9056403633">905-640-3633</a> and our team will help.'))
     items = "".join(f"<li><b>{k}</b><span>{v}</span></li>" for k, v in facts)
     return ('<section class="shop-intro"><div class="container split">'
-            '<div class="reveal"><span class="eyebrow">Pro Shop Online</span><h2>The pro shop, online</h2>'
+            '<div class="reveal"><span class="eyebrow">Order online</span><h2>The pro shop, online</h2>'
             '<p class="lead-text">Shop the Spring Lakes pro shop from home, any time.</p>'
             f'<ul class="shop-facts">{items}</ul>'
             f'<a class="btn btn-gold" href="{SHOP_URL}">Visit the online store</a>'
             '<p class="shop-note">This opens our online store, run&nbsp;on&nbsp;Shopify.</p></div>'
             '<div class="figure-wrap reveal d1"><div class="figure-frame">'
             '<img src="../assets/img/sl26-proshop-gardens.webp" width="2000" height="1334" '
-            'alt="The Spring Lakes pro shop, its porch hung with flower baskets above the gardens" loading="lazy" decoding="async">'
+            'alt="The Spring Lakes pro shop, its porch hung with flower baskets above the gardens" decoding="async">'
             '</div></div></div></section>')
 
 def shop_page():
@@ -1127,7 +1136,7 @@ def shop_page():
                       base, count=1)
     assert n == 1, ("shop page", "hero photo", n)
     s = camps_based_page(base, "Shop", "The Spring Lakes pro shop online: golf apparel, shoes and accessories, with pick up at the pro shop or shipping.",
-                         "Spring Lakes Golf Club", "Shop", '<a href="../">Home</a> &nbsp;/&nbsp; Shop', shop_main())
+                         "Pro Shop Online", "Shop", '<a href="../">Home</a> &nbsp;/&nbsp; Shop', shop_main())
     s = re.sub(r'<link rel="canonical"[^>]*>', "", s)
     s, n = re.subn(r'<section class="page-hero"', '<section class="page-hero shop-hero"', s, count=1)
     assert n == 1, ("shop page", "hero class", n)  # a deeper shade: the garden photo is brighter than the others

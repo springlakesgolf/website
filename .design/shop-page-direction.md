@@ -14,7 +14,7 @@ Existing site system only: navy #323C60 and navy deep #262e4c, gold #B89A2D and 
 
 ## FIRST VIEW
 1. The page hero: the pro shop path photo under the h1 "Shop" with the eyebrow "Pro Shop Online" and the breadcrumb.
-2. Below it, an editorial split (the same .split the home page uses): left column with eyebrow, Cormorant h2 "The pro shop, online", one lead sentence, three short facts on gold hairlines (what is in the store, pick up at the pro shop or have it shipped, call the pro shop with questions), then the gold "Visit the online store" button. Right column: the pro shop gardens photo in the figure frame.
+2. Below it, an editorial split (the same .split the home page uses): left column with the eyebrow "Order online", Cormorant h2 "The pro shop, online", one lead sentence, three short facts on gold hairlines (what is in the store, pick up at the pro shop or have it shipped, call the pro shop with questions), then the gold "Visit the online store" button. Right column: the pro shop gardens photo in the figure frame.
 3. The action is that one button. It opens the store in the same tab so a phone's back button returns to the site (a deliberate change from the site's new tab habit, for older members on phones). Phone: words and button first, photo after.
 
 ## OPTIONS
