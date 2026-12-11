@@ -679,7 +679,7 @@ def build():
     css = OUT/"assets/css/style.css"
     shop_css = "" if SOFT else SHOP_CSS + (SHOP_MENU_CSS if SHOP_PLACEMENT == "menu" else "")
     css.write_text(photos.css(css.read_text() + "\n.btn.menu-toggle{padding:8px;gap:0}.menu-toggle svg{flex-shrink:0}\n.hp{position:absolute;left:-9999px}\n" + WEEK_CSS + NAV_CSS + SR_CSS + HERO_H1_CSS
-                              + ("" if SOFT else HERON_CSS) + JUNIOR_CSS + HOME_ACADEMY_CSS + IMG_CSS + MOTION_CSS + shop_css))
+                              + ("" if SOFT else HERON_CSS) + JUNIOR_CSS + HOME_ACADEMY_CSS + IMG_CSS + MOTION_CSS + shop_css) + MIN_SIZE_CSS)
     shutil.copy(OUT/"tools/members/weather.js", OUT/"assets/js/weather.js")
     shutil.copy(OUT/"tools/forms/inquiry.js", OUT/"assets/js/inquiry.js")
     if exec_url:
@@ -749,6 +749,13 @@ def img_dimensions():
 # and stretch. height:auto is the base; the two logo rules that set only a height get width:auto.
 EVH_PHOTO = (96, 64)  # .evh-photo{width:96px;height:64px} in the events hub style rules
 IMG_CSS = "img{height:auto}.footer .f-lock .heron,.cx img{width:auto}\n"
+# Minimum sizes (go-live audit 2026-12-07, WCAG 2.2 target size): paragraph text at least 16 px, and the
+# footer links at least 24 px tall, by padding, with the same row spacing (11 px gap became 3 + 5 + 3).
+# Written last, after the photo rules, so these win over the June and the earlier build rules.
+MIN_SIZE_CSS = ("/* minimum sizes: paragraphs 16 px, footer links 24 px tall */\n"
+    ".course-body p,.perk p,.pro-card p,.tier-card>p,.footer .f-brand p,.note,.wx-src,.ac-privacy,.gal-head p,p.preview-note,.rv-sub,.rv-msg,.rv-note{font-size:1rem}\n"
+    ".course-body p,.perk p,.pro-card p,.tier-card>p{text-wrap:pretty}\n"
+    ".footer li{margin-bottom:5px}.footer li a,.footer-bottom a{display:inline-block;padding:3px 0}\n")
 
 def og_tags():
     """og:title, og:description and an absolute https og:image (plus og:url, og:type, og:site_name and the

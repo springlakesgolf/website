@@ -513,5 +513,84 @@ class AssetsHaveNoStaffNames(unittest.TestCase):
                 hits += [f"{p.relative_to(REPO)}:{n}: {m}" for m in self.STAFF.findall(line)]
         self.assertEqual(hits, [])
 
+class MinimumSizes(unittest.TestCase):
+    """Paragraph text at least 16 px and header, drawer and footer links at least 24 px tall
+    (WCAG 2.2 target size). Go-live audit 2026-12-07; the browser check at 375 and 1280 found these.
+    Reads the built style sheet, where a later rule for the same selector wins, as in the browser."""
+    CSS = (REPO/"assets/css/style.css").read_text(encoding="utf-8")
+    RULES = [(m.group(1).strip(), m.group(2)) for m in
+             re.finditer(r"([^{}@]+)\{([^{}]*)\}", re.sub(r"/\*.*?\*/", "", CSS, flags=re.S))]
+
+    @staticmethod
+    def px(value):
+        m = re.match(r"\s*([0-9.]+)(rem|em|px)", value or "")
+        if not m: return None
+        return float(m.group(1)) * (1 if m.group(2) == "px" else 16)
+
+    @staticmethod
+    def decl(body, prop):
+        m = re.search(rf"(?:^|;)\s*{prop}\s*:\s*([^;]+)", body)
+        return m.group(1).strip() if m else None
+
+    def last(self, selector, prop):
+        """The value the last rule naming this selector gives prop (None when no rule sets it)."""
+        value = None
+        for sel, body in self.RULES:
+            if selector in [x.strip() for x in sel.split(",")] and self.decl(body, prop) is not None:
+                value = self.decl(body, prop)
+        return value
+
+    def paragraph_classes(self):
+        """Classes on <p> in the built pages, in build.py's page snippets, and on <p> made by the site scripts."""
+        found = set()
+        files = [p for p in REPO.rglob("index.html") if not {".claude", "tools", "node_modules"} & set(p.relative_to(REPO).parts)]
+        files += [REPO/"tools/build.py"] + [p for p in (REPO/"tools").rglob("*.js") if "node_modules" not in p.parts and not p.name.endswith(".test.js")]
+        for f in files:
+            text = f.read_text(encoding="utf-8", errors="ignore")
+            for m in re.finditer(r'<p\b[^>]*class=\\?["\']([^"\'\\]+)', text):
+                found.update(m.group(1).split())
+            for m in re.finditer(r"el\(\s*'p'\s*,\s*'([^']+)'", text):
+                found.update(m.group(1).split())
+        return found - {"reveal", "d1", "d2", "d3"}
+
+    def test_the_build_writes_the_minimums_last(self):
+        self.assertIn("MIN_SIZE_CSS)", (REPO/"tools/build.py").read_text(encoding="utf-8"))
+        self.assertIn("minimum sizes: paragraphs 16 px", self.CSS)
+
+    def test_body_text_is_16px(self):
+        self.assertEqual(self.px(self.last("body", "font-size")), 16)
+
+    def test_no_paragraph_rule_under_16px(self):
+        classes = self.paragraph_classes()
+        self.assertTrue({"note", "rv-sub", "rv-msg", "rv-note"} <= classes, classes)  # the scan still finds paragraph classes
+        small = set()
+        for sel, body in self.RULES:
+            for one in (x.strip() for x in sel.split(",")):
+                if not one: continue
+                end = one.split()[-1].split(">")[-1]
+                if not (re.fullmatch(r"p([.:\[].*)?", end) or any(re.search(rf"\.{re.escape(c)}(?![\w-])", end) for c in classes)):
+                    continue
+                size = self.px(self.last(one, "font-size"))
+                if size is None or size >= 16: continue
+                if "uppercase" in (self.last(one, "text-transform") or ""): continue  # small capital labels, not paragraphs
+                small.add(f"{one} {size:g}px")
+        self.assertEqual(sorted(small), [])
+
+    def test_footer_links_are_padded_blocks(self):
+        for sel in (".footer li a", ".footer-bottom a"):
+            self.assertEqual(self.last(sel, "display"), "inline-block", sel)
+            self.assertGreaterEqual(self.px(self.last(sel, "padding").split()[0]), 3, sel)  # 15 px text x 1.7 + 6 px: over 24
+
+    def test_header_and_drawer_targets(self):
+        self.assertGreaterEqual(self.px(self.last(".btn", "min-height")), 24)
+        self.assertGreaterEqual(self.px(self.last(".nav-cta .btn", "min-height")), 24)
+        self.assertGreaterEqual(self.px(self.last(".menu-toggle", "height")), 24)
+        self.assertGreaterEqual(self.px(self.last(".drawer-close", "height")), 24)
+        self.assertGreaterEqual(self.px(self.last(".drawer a", "padding").split()[0]), 8)
+        self.assertGreaterEqual(self.px(self.last(".nav-links>li>a", "padding").split()[0]), 4)
+        self.assertGreaterEqual(self.px(self.last(".nav-cta .btn", "padding").split()[0]), 8)
+        self.assertGreaterEqual(self.px(self.last(".submenu li a", "padding").split()[0]), 8)
+        self.assertIsNone(self.last(".drawer a.sub", "padding"))  # keeps the 12 px drawer link padding
+
 if __name__ == "__main__":
     unittest.main()
