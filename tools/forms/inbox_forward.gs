@@ -12,6 +12,9 @@ function inboxForward_(form, fields, opt) {
     var url = props.getProperty('inboxUrl');
     var secret = props.getProperty('inboxSecret');
     if (!url || !secret) return null;
+    // Optional Script Property inboxForms, a comma list (for example "contact"): only those forms are copied to the app; the rest stay sheet only.
+    var only = String(props.getProperty('inboxForms') || '').toLowerCase().split(',').map(function (f) { return f.trim(); }).filter(String);
+    if (only.length && only.indexOf(form) < 0) return null;
     var payload = {
       id: (opt && opt.id) || Utilities.getUuid(),
       form: form,
