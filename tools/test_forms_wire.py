@@ -154,7 +154,7 @@ const res = [post({name: 'A', email: 'a@b.co', membership: 'x', year: 'y', websi
   post({form: 'events', name: '=1+1', email: 'a@b.co', message: 'm', website: ''}),
   post({form: 'renewal', 'rn-name': 'R', 'rn-email': 'r@b.co', website: ''}),
   post({form: 'contact', name: 'C', email: 'c@b.co', website: 'bot'}),
-  post({form: 'other', email: 'c@b.co'})];
+  post({form: 'other', email: 'c@b.co'}), post({form: 'contact', name: 'C', email: 'bad', website: ''})];
 const tabs = {}; for (const k in sheets) tabs[k] = sheets[k].rows;
 console.log(JSON.stringify({res, tabs}));
 """
@@ -165,6 +165,7 @@ console.log(JSON.stringify({res, tabs}));
         self.assertEqual([x.get("form") for x in o["res"][:4]], ["membership", "events", "renewal", "contact"])
         self.assertTrue(all(x["ok"] for x in o["res"][:4]))
         self.assertEqual(o["res"][4], {"ok": False, "message": FAIL})
+        self.assertEqual(o["res"][5], {"ok": False, "message": FAIL}, "every server refusal gives the clubhouse phone")
         self.assertEqual(set(o["tabs"]), {"Membership", "Events", "Renewal"}, "honeypot entry is dropped, each form has its tab")
         self.assertEqual(o["tabs"]["Events"][1][1], "'=1+1", "formula kept as text")
         self.assertEqual(o["tabs"]["Renewal"][0][:2], ["Received", "Full name"])
