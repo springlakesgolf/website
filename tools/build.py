@@ -755,7 +755,17 @@ IMG_CSS = "img{height:auto}.footer .f-lock .heron,.cx img{width:auto}\n"
 MIN_SIZE_CSS = ("/* minimum sizes: paragraphs 16 px, footer links 24 px tall */\n"
     ".course-body p,.perk p,.pro-card p,.tier-card>p,.footer .f-brand p,.note,.wx-src,.ac-privacy,.gal-head p,p.preview-note,.rv-sub,.rv-msg,.rv-note{font-size:1rem}\n"
     ".course-body p,.perk p,.pro-card p,.tier-card>p{text-wrap:pretty}\n"
-    ".footer li{margin-bottom:5px}.footer li a,.footer-bottom a{display:inline-block;padding:3px 0}\n")
+    ".footer li{margin-bottom:5px}.footer li a,.footer-bottom a{display:inline-block;padding:3px 0}\n"
+    # Tap targets (webcheck 2026-12-10): 44 px tall hit areas on the course card links, the logo, the breadcrumb,
+    # the social circles and the footer contact and bottom links. Negative margins cancel the extra height so the
+    # page keeps its spacing (the .home-jr link-arrow pattern).
+    "/* tap targets: 44 px tall, negative margins keep the spacing */\n"
+    ".link-arrow{min-height:44px;margin:-12px 0}\n"
+    ".brand{min-height:44px}\n"
+    ".breadcrumb a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;margin:-15px 0}\n"
+    ".socials a{width:44px;height:44px}\n"
+    ".footer .contact-line a{display:inline-block;padding:9px 0;margin:-9px 0;min-height:44px;box-sizing:border-box}\n"
+    ".footer-bottom a{padding:9px 0;margin:-9px 0;min-height:44px;box-sizing:border-box}\n")
 
 def og_tags():
     """og:title, og:description and an absolute https og:image (plus og:url, og:type, og:site_name and the

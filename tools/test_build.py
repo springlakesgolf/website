@@ -581,6 +581,14 @@ class MinimumSizes(unittest.TestCase):
             self.assertEqual(self.last(sel, "display"), "inline-block", sel)
             self.assertGreaterEqual(self.px(self.last(sel, "padding").split()[0]), 3, sel)  # 15 px text x 1.7 + 6 px: over 24
 
+    def test_tap_targets_are_44px_tall(self):
+        # webcheck flags any link outside a paragraph or list under 44 px (2026-12-10)
+        for sel in (".link-arrow", ".brand", ".breadcrumb a", ".footer .contact-line a", ".footer-bottom a"):
+            self.assertGreaterEqual(self.px(self.last(sel, "min-height")), 44, sel)
+        for prop in ("width", "height"):
+            self.assertGreaterEqual(self.px(self.last(".socials a", prop)), 44, prop)
+        self.assertGreaterEqual(self.px(self.last(".breadcrumb a", "min-width")), 44)
+
     def test_header_and_drawer_targets(self):
         self.assertGreaterEqual(self.px(self.last(".btn", "min-height")), 24)
         self.assertGreaterEqual(self.px(self.last(".nav-cta .btn", "min-height")), 24)
