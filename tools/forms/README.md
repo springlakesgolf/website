@@ -110,7 +110,9 @@ not name the form back, so those three show the call message instead of a thank-
 2. Paste `build_forms.gs` in as the code (or add its doPost section and remove the old `doPost`). Never run
    `buildAll` in this project.
 3. Project Settings, Script Properties: set `membershipTab` to the name of the tab membership inquiries go to now,
-   so they keep landing there. If the old script emailed anyone, add those addresses to the `alerts` property, for
+   so they keep landing there. Then check that tab's header row reads Received, Name, Email, Interest, Year,
+   Referral: columns are matched by header name, so rename any that differ (for example a "Timestamp" column to
+   "Received"), or new rows start a new column at the end. If the old script emailed anyone, add those addresses to the `alerts` property, for
    example `{"membership": "...", "events": "...", "renewal": "...", "contact": "..."}` (addresses stay out of
    this public repo).
 4. Deploy, Manage deployments, edit the current web app deployment, Version: New version, Deploy. The `/exec`

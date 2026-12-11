@@ -169,7 +169,7 @@ function doPost(e) {
     var row = {Received: Utilities.formatDate(new Date(), 'America/Toronto', 'yyyy-MM-dd HH:mm')};
     spec.cols.forEach(function (c) { row[c[0]] = inquirySafe_(b[c[1]]); });
     var email = row['Email'];
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return inquiryJson_({ok: false, message: 'Please add a valid email address.'});
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return inquiryJson_({ok: false, message: INQUIRY_FAIL});
     var lock = LockService.getScriptLock();
     lock.waitLock(10000);
     try { inquiryAppend_(inquiryTab_(kind, spec), row); } finally { lock.releaseLock(); }
