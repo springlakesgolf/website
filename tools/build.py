@@ -1020,8 +1020,11 @@ def legal_pages():
     base, n = re.subn(r'</main><section class="cta-band[^"]*">.*?</section>(?=<footer)', "</main>", base, count=1, flags=re.S)
     assert n == 1, ("legal pages", "camps lessons band")
     base = base.replace(' aria-current="page"', "")
-    base, n = re.subn(r' data-photo="golf-camps:[^"]*"', "", base)
-    assert n == 1, ("legal pages", "hero photo slot", n)
+    # the course from the air, not the junior camp photo, and no photo picker slot
+    base, n = re.subn(r'(<div class="ph-bg">)<img [^>]*data-photo="golf-camps:[^"]*"[^>]*>',
+                      lambda m: m.group(1) + f'<img src="../{OG_IMAGE}" alt="Spring Lakes from the air, with the island green, ponds and fairways" fetchpriority="high">',
+                      base, count=1)
+    assert n == 1, ("legal pages", "hero photo", n)
     pages = {
         "privacy": ("Privacy", "How Spring Lakes Golf Club handles the details you send through this website, and how to reach us about them.",
                     privacy_main()),
