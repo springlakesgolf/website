@@ -28,7 +28,6 @@ LIBRARY = {
     "aerial-evening-glow":    (f"{CC}|DJI_20260712202827_0115_D", None, "The evening glow across the course and the clubhouse, seen from the air", "drone"),
     "aerial-golden-mist":     (f"{CC}|DJI_20260712202416_0108_D", None, "A golden mist over the fairways at the end of the day, seen from the air", "drone"),
     "aerial-greens-ponds":    (f"{CC}|DJI_20260712191704_0095_D", None, "Greens, ponds and cart paths across Spring Lakes, seen from the air", "drone"),
-    "aerial-sunset-bunkers":  (f"{CC}|DJI_20260712202527_0109_D", None, "Sunset light over bunkers and fairways, seen from the air", "drone"),
     "aerial-morning-clubhouse": (f"{CD}|DJI_20260701101901_0039_D", None, "The clubhouse and surrounding greens on a summer morning, seen from above", "drone"),
     "aerial-pond-paths":      (f"{CC}|DJI_20260712191652_0094_D", None, "A pond and winding cart paths beside the clubhouse, seen from the air", "drone"),
     "aerial-horizon":         (f"{CC}|DJI_20260712191109_0080_D", None, "The course stretching to the horizon under an evening sky, seen from the air", "drone"),
