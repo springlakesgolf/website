@@ -679,7 +679,7 @@ def build():
     css = OUT/"assets/css/style.css"
     shop_css = "" if SOFT else SHOP_CSS + (SHOP_MENU_CSS if SHOP_PLACEMENT == "menu" else "")
     css.write_text(photos.css(css.read_text() + "\n.btn.menu-toggle{padding:8px;gap:0}.menu-toggle svg{flex-shrink:0}\n.hp{position:absolute;left:-9999px}\n" + WEEK_CSS + NAV_CSS + SR_CSS + HERO_H1_CSS
-                              + ("" if SOFT else HERON_CSS) + JUNIOR_CSS + IMG_CSS + MOTION_CSS + shop_css))
+                              + ("" if SOFT else HERON_CSS) + JUNIOR_CSS + HOME_ACADEMY_CSS + IMG_CSS + MOTION_CSS + shop_css))
     shutil.copy(OUT/"tools/members/weather.js", OUT/"assets/js/weather.js")
     shutil.copy(OUT/"tools/forms/inquiry.js", OUT/"assets/js/inquiry.js")
     if exec_url:
@@ -960,6 +960,25 @@ def cut(s, start, end, new, f):
     assert i >= 0 and j > i, (f, start[:50])
     return s[:i] + new + s[j:]
 
+# Home page Golf Academy band (Cullen 2026-12-10, option B), under the wide Junior Golf card
+HOME_ACADEMY_BAND = ('<div class="home-academy"><h3 class="script">Golf Academy</h3>'
+                     '<p>Private lessons, custom club fitting and clinics with our PGA of Canada professionals.</p>'
+                     '<a class="link-arrow" href="golf-academy/">Meet the Pros <svg width="16" height="16" viewBox="0 0 24 24" fill="none" '
+                     'stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>')
+HOME_ACADEMY_CSS = """
+/* home page: wide Junior Golf card plus Golf Academy band (2026-12-10) */
+.home-jr{display:grid;grid-template-columns:1.2fr 1fr}
+.home-jr .course-art{height:auto;min-height:320px}
+.home-jr .course-body{padding:40px 44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.home-academy{margin-top:22px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--radius);padding:24px 32px;display:flex;align-items:center;gap:32px}
+.home-academy h3{font-size:1.9rem;margin:0;white-space:nowrap}
+.home-academy p{margin:0;color:var(--muted);flex:1}
+.home-academy .link-arrow{white-space:nowrap}
+.section-head p{text-wrap:pretty}
+@media(max-width:900px){.home-jr{grid-template-columns:1fr}.home-jr .course-art{min-height:220px}.home-jr .course-body{padding:24px 26px 30px}
+.home-academy{flex-direction:column;align-items:flex-start;gap:10px;padding:24px 26px}}
+"""
+
 def edit(f, s):
     if f == "index.html":
         s = sub(s, '<div class="badge"><div class="b-num">10</div><div class="b-txt">Years of Spring Lakes</div></div>', "", f)
@@ -996,6 +1015,12 @@ def edit(f, s):
                 '<a class="btn btn-ghost-navy" href="memberships/?interest=social#inquire">Make a membership inquiry</a>', f)
         s, n = re.subn(r'<div class="perks">.*?</p></div></div>(?=<div style="display:flex)', "", s, count=1, flags=re.S)
         assert n == 1 and "Zero Clubhouse Minimums" not in s, (f, "perks")
+        # Academy & Juniors (Cullen 2026-12-10, option B): no usable Academy photo, so the Academy card goes and the
+        # Academy becomes a text band under one wide Junior Golf card (photo left, words right)
+        s, n = re.subn(r'<div class="card-grid two"><article class="course-card reveal"><div class="course-art"><img src="assets/img/g05\.webp" alt=""></div>'
+                       r'.*?</article><article class="course-card reveal d1">(<div class="course-art"><img src="assets/img/g26\.webp" alt=""></div>.*?</article>)</div>',
+                       lambda m: '<article class="course-card reveal home-jr">' + m.group(1) + HOME_ACADEMY_BAND, s, count=1, flags=re.S)
+        assert n == 1 and "g05.webp" not in s, (f, "academy card")
     if f == "memberships.html":
         i = s.find('<main id="main">') + len('<main id="main">')
         j = s.find('<section><div class="container narrow"><div class="section-head center"><span class="eyebrow reveal">Inquire')
