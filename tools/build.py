@@ -543,8 +543,8 @@ SHOP_PAGE_CSS = """
 .shop-intro{padding-top:clamp(24px,2.4vw,32px);padding-bottom:clamp(48px,5vw,72px)}
 .shop-intro .split{align-items:start}
 .page-hero.shop-hero{min-height:40vh;padding-bottom:36px}
-.page-hero.shop-hero::after{background:linear-gradient(180deg,rgba(31,39,64,.62) 0%,rgba(31,39,64,.72) 45%,rgba(31,39,64,.9) 100%)}
-.page-hero.shop-hero .eyebrow{color:var(--gold-soft,#cdb155)}
+.page-hero.shop-hero::after{background:linear-gradient(180deg,rgba(31,39,64,.5) 0%,rgba(31,39,64,.48) 40%,rgba(31,39,64,.86) 100%)}
+.page-hero.shop-hero .eyebrow{color:var(--gold-soft,#cdb155);text-shadow:0 1px 3px rgba(20,26,45,.9),0 0 18px rgba(20,26,45,.75)}
 .shop-intro h2{font-size:clamp(2.2rem,4.4vw,3.2rem);margin:0 0 .8rem}
 .shop-intro .lead-text{margin:0;color:var(--ink)}
 .shop-facts{list-style:none;margin:1.1rem 0 1.4rem;padding:0;border-top:1px solid rgba(184,154,45,.55)}
@@ -556,7 +556,7 @@ SHOP_PAGE_CSS = """
 .shop-intro .figure-frame{aspect-ratio:4/3;background:var(--cream,#f7f5ef);box-shadow:none}
 .shop-intro .figure-wrap{margin-top:.4rem}
 .shop-intro .figure-wrap{order:1}
-@media(max-width:600px){.page-hero.shop-hero{min-height:30vh;padding-bottom:28px}.page-hero.shop-hero .container{padding-top:56px}.shop-facts li{grid-template-columns:1fr}.shop-intro .btn{width:100%;justify-content:center}}
+@media(max-width:600px){.page-hero.shop-hero{min-height:30vh;padding-bottom:28px}.page-hero.shop-hero .container{padding-top:56px}.shop-facts{margin-bottom:1.1rem}.shop-facts li{grid-template-columns:1fr}.shop-intro .btn{width:100%;justify-content:center}}
 """
 # Large text (200 percent zoom on a phone, a viewport about 195 px wide): the heron, the wordmark and the menu button
 # no longer fit, so the header scrolled sideways and pushed the menu button off screen (member test, 2026-12-11).
@@ -686,6 +686,8 @@ def build():
         assert n == 3, (f, "Junior Golf links", n)
         s = restyle(s)
         if SHOP_LIVE: s = shop_link(f, s, prefix=prefix)  # Shop: menu, phone menu and footer to /shop/
+        # at 200 percent text the club email breaks before the @, not mid-word (member test, 2026-12-11)
+        s = s.replace(f">{CLUB_EMAIL}</a>", f">{CLUB_EMAIL.replace('@', '<wbr>@')}</a>")
         s, n = re.subn(r'<li><a href="[^"]*events-spring-lakes/"[^>]*>Events</a></li>|<a href="[^"]*events-spring-lakes/">Events</a>', "", s)
         assert n == 3, (f, "events links", n)
         s, n = re.subn(r'(<a class="btn btn-gold" href="[^"]*members/)(">Book a tee time</a>)', r"\1#book\2", s)
@@ -1134,7 +1136,7 @@ def shop_page():
     base = base.replace(' aria-current="page"', "")
     base, n = re.subn(r'(<div class="ph-bg">)<img [^>]*data-photo="golf-camps:[^"]*"[^>]*>',
                       lambda m: m.group(1) + '<img src="../assets/img/sl26-proshop-path.webp" width="2000" height="1333" '
-                      'alt="Two golfers walking up the path to the Spring Lakes pro shop" fetchpriority="high" style="object-position:50% 62%">',
+                      'alt="Two golfers walking up the path to the Spring Lakes pro shop" fetchpriority="high" style="object-position:46% 58%">',
                       base, count=1)
     assert n == 1, ("shop page", "hero photo", n)
     s = camps_based_page(base, "Shop", "The Spring Lakes pro shop online: golf apparel, shoes and accessories, with pick up at the pro shop or shipping.",
