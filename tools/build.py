@@ -970,15 +970,15 @@ HOME_ACADEMY_CSS = """
 .home-jr{display:grid;grid-template-columns:1.2fr 1fr}
 .home-jr .course-art{height:auto;min-height:320px}
 .home-jr .course-body{padding:40px 44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.home-academy{margin-top:22px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 var(--radius) var(--radius) 0;padding:28px 32px;display:flex;align-items:center;gap:32px}
+.home-academy{margin-top:22px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 var(--radius) var(--radius) 0;padding:34px 36px;display:flex;align-items:center;gap:32px}
 .home-academy h3{font-size:1.9rem;margin:0;white-space:nowrap}
-.home-academy p{margin:0;color:var(--muted);flex:1}
-.home-academy .link-arrow{white-space:nowrap}
+.home-academy p{margin:0;color:var(--muted);flex:1;max-width:30em;text-wrap:balance}
+.home-academy .link-arrow{white-space:nowrap;margin-left:auto}
 .home-jr .course-body p,.home-academy p{font-size:1rem}
 .home-jr .link-arrow,.home-academy .link-arrow{min-height:44px;margin:-12px 0}
-.section-head:has(+.home-jr) p{text-wrap:pretty}
+.section-head:has(+.home-jr) h2,.section-head:has(+.home-jr) p{text-wrap:balance}
 @media(max-width:900px){.home-jr{grid-template-columns:1fr}.home-jr .course-art{min-height:220px}.home-jr .course-body{padding:24px 26px 30px}
-.home-academy{flex-direction:column;align-items:flex-start;gap:10px;padding:24px 26px}}
+.home-academy{flex-direction:column;align-items:flex-start;gap:10px;padding:24px 26px 24px 23px}.home-academy .link-arrow{margin-left:0}}
 """
 
 def edit(f, s):
