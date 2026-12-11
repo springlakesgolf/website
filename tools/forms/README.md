@@ -102,6 +102,13 @@ Contact the page only shows its thank-you when the answer names that form; anyth
 the `form` field and this one endpoint, and that no form posts anywhere else (the Junior Academy form has its own
 script, see below).
 
+## Copy to the staff app inbox
+
+`inbox_forward.gs` sends each saved inquiry to the staff app (Office, Inquiries) as well as the sheet. Paste it into the same Apps
+Script project as its own file. `doPost` calls it after the row is saved; it does nothing until Script Properties `inboxUrl` and
+`inboxSecret` are set, never throws, and logs only the answer code. The live membership script calls it too. Steps and the reasons:
+springlakes-tournaments `docs/INQUIRIES-SPEC.md` section 7 (the app's secret never goes in this public repo).
+
 ## Cullen's one-time switch (about five minutes)
 Until this is done, Events, Renewal and Contact on the staff preview still reach the old script code, which does
 not name the form back, so those three show the call message instead of a thank-you. Memberships is unaffected.
