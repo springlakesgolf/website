@@ -13,7 +13,8 @@ FLYING = ("heron-gold.png", "heron-navy.png", "heron-flying-icon-64.png", "heron
 # the live addresses that must keep working (README, project-website-relaunch)
 ADDRESSES = ["", "golf", "golf-academy", "golf-camps", "memberships", "members", "events-spring-lakes",
              "food-beverage", "tournaments", "course-gallery", "contact-us",
-             "junior-golf", "junior-golf/academy"]  # Junior Golf hub and Academy application (2026-11-20)
+             "junior-golf", "junior-golf/academy",  # Junior Golf hub and Academy application (2026-11-20)
+             "shop"]  # online pro shop front door (2026-12-11)
 
 def build(form):
     out = Path(tempfile.mkdtemp(prefix=f"slg-{form}-"))
@@ -79,12 +80,21 @@ class LaunchForms(unittest.TestCase):
             css = (out/"assets/css/style.css").read_text()
             self.assertIn("@media(prefers-reduced-motion:reduce){video.motion{display:none}}", css)
 
-    def test_soft_has_no_shop_link(self):
-        self.assertNotIn(self.shop, self.soft_text)
-        self.assertNotIn("myshopify", self.soft_text)
-        self.assertNotIn("Pro Shop Online", self.soft_text)
-        self.assertIsNone(re.search(r">\s*Shop\s*<", self.soft_text))
-        self.assertNotIn("shop-band", self.soft_text)
+    def test_shop_page_in_both_forms(self):
+        # Braeden, Slack 2026-12-11: the Shopify store goes on the website now, not with the logo release (SHOP_LIVE).
+        # Menu, phone menu and footer lead to /shop/; only that page's button goes to the store, in the same tab.
+        for out, text in ((self.soft, self.soft_text), (self.full, self.full_text)):
+            home = (out/"index.html").read_text()
+            self.assertRegex(home, r'<nav[^>]*>.*?<a href="shop/">Shop</a>.*?</nav>')
+            self.assertIn('<a href="shop/">Pro Shop Online</a>', home)  # footer
+            self.assertNotIn(self.shop, home)
+            shop = (out/"shop/index.html").read_text()
+            self.assertEqual(shop.count(self.shop), 1)
+            self.assertIn(f'<a class="btn btn-gold" href="{self.shop}">Visit the online store</a>', shop)
+            self.assertEqual(shop.count('href="../shop/" aria-current="page"'), 2)
+            self.assertEqual(text.count(self.shop), 1, out.name)  # nowhere but the /shop/ button
+            self.assertIn(".shop-facts", (out/"assets/css/style.css").read_text())
+        self.assertNotIn('class="bg-cream shop-band"', self.soft_text)  # no home band (placement "menu")
 
     def test_soft_has_no_standing_heron(self):
         for f in STANDING:
@@ -112,9 +122,6 @@ class LaunchForms(unittest.TestCase):
 
     def test_full_has_shop_and_standing_heron(self):
         home = (self.full/"index.html").read_text()
-        self.assertIn(self.shop, home)
-        self.assertRegex(home, r'<nav[^>]*>.*?Shop<span class="sr-only">.*?</nav>')
-        self.assertIn("Pro Shop Online", home)  # footer
         for f in ("heron-mark-reverse.png", "favicon-64.png"):
             self.assertIn(f"assets/img/{f}", home)
         for f in FLYING:
