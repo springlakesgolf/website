@@ -663,6 +663,7 @@ def build():
         (OUT/"dining-staff/index.html").write_text(marks(nodash("staff.html")))
         (OUT/"assets/js/dining-staff.js").write_text(nodash("staff.js"))
     junior_pages()
+    legal_pages()
     # the live /tournaments/ page is leftover template copy, and events are members only (E12): both old
     # addresses keep working and land on the events section of the Member's Area
     stub_to = "../members/" if HIDE_MEMBER_EVENTS else "../members/#events"  # lite form has no events section to land on
@@ -687,13 +688,14 @@ def build():
     css = OUT/"assets/css/style.css"
     shop_css = "" if SOFT else SHOP_CSS + (SHOP_MENU_CSS if SHOP_PLACEMENT == "menu" else "")
     css.write_text(photos.css(css.read_text() + "\n.btn.menu-toggle{padding:8px;gap:0}.menu-toggle svg{flex-shrink:0}\n.hp{position:absolute;left:-9999px}\n" + WEEK_CSS + NAV_CSS + SR_CSS + HERO_H1_CSS
-                              + ("" if SOFT else HERON_CSS) + JUNIOR_CSS + HOME_ACADEMY_CSS + IMG_CSS + MOTION_CSS + shop_css) + MIN_SIZE_CSS)
+                              + ("" if SOFT else HERON_CSS) + JUNIOR_CSS + HOME_ACADEMY_CSS + IMG_CSS + MOTION_CSS + LEGAL_CSS + shop_css) + MIN_SIZE_CSS)
     shutil.copy(OUT/"tools/members/weather.js", OUT/"assets/js/weather.js")
     shutil.copy(OUT/"tools/forms/inquiry.js", OUT/"assets/js/inquiry.js")
     if exec_url:
         # photo picker in the staff edit mode: other photos that fit each image slot (junior slots left out)
         candidates.write(OUT, skip=("members:g12", "members:g28") if HIDE_MEMBER_EVENTS else ())
         (OUT/"assets/js/content.js").write_text((OUT/"tools/members/content.js").read_text().replace("__EXEC_URL__", exec_url))
+    legal_links()  # footer links and form notices on every page written above
     og_tags()
     (OUT/".nojekyll").write_text("")
     (OUT/"robots.txt").write_text("User-agent: *\nDisallow: /\n")
@@ -899,20 +901,25 @@ JUNIOR_CSS = """
 @media(max-width:600px){.ac-row,.ac-row.two{grid-template-columns:1fr}}
 """
 
+def camps_based_page(base, title, desc, eyebrow, h1, crumb, main):
+    """A new page made from the finished camps page: same header, hero photo and footer, with a new title,
+    description, hero eyebrow, h1, breadcrumb and main."""
+    s = base
+    s = re.sub(r"<title>[^<]*</title>", f"<title>{title} | Spring Lakes Golf Club</title>", s, count=1)
+    s = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', s, count=1)
+    s, n = re.subn(r'(<section class="page-hero".*?<span class="eyebrow"[^>]*>)[^<]*(</span><h1>)[^<]*(</h1><div class="breadcrumb">).*?(</div></div></section>)',
+                   lambda m: m.group(1) + eyebrow + m.group(2) + h1 + m.group(3) + crumb + m.group(4), s, count=1, flags=re.S)
+    assert n == 1, (h1, "hero")
+    i = s.index('<main id="main">') + len('<main id="main">'); j = s.index("</main>")
+    return s[:i] + main + s[j:]
+
 def junior_pages():
     """/junior-golf/ (hub) and /junior-golf/academy/ (application), both made from the finished camps page:
     same header, hero photo, footer and private lessons band, with a new title, h1, breadcrumb and main."""
     base = (OUT/"golf-camps/index.html").read_text()
     url, is_open = academy()
     def page(title, desc, eyebrow, h1, crumb, main):
-        s = base
-        s = re.sub(r"<title>[^<]*</title>", f"<title>{title} | Spring Lakes Golf Club</title>", s, count=1)
-        s = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', s, count=1)
-        s, n = re.subn(r'(<section class="page-hero".*?<span class="eyebrow"[^>]*>)[^<]*(</span><h1>)[^<]*(</h1><div class="breadcrumb">).*?(</div></div></section>)',
-                       lambda m: m.group(1) + eyebrow + m.group(2) + h1 + m.group(3) + crumb + m.group(4), s, count=1, flags=re.S)
-        assert n == 1, (h1, "hero")
-        i = s.index('<main id="main">') + len('<main id="main">'); j = s.index("</main>")
-        s = s[:i] + main + s[j:]
+        s = camps_based_page(base, title, desc, eyebrow, h1, crumb, main)
         s = sub(s, 'data-photo="golf-camps:g26"', 'data-photo="junior-golf:g26"', h1)
         return s
     hub = page("Junior Golf", "Junior golf at Spring Lakes: summer camp for ages 6 to 14, Operation 36 and the Junior Academy, taught by our PGA of Canada professionals.",
@@ -932,6 +939,138 @@ def junior_pages():
         (OUT/f).parent.mkdir(parents=True, exist_ok=True)
         (OUT/f).write_text(s)
     shutil.copy(OUT/"tools/forms/academy.js", OUT/"assets/js/academy.js")
+
+# Privacy and Accessibility pages (go-live audit 2026-12-07, website blocker 3 and should 6). Both are linked
+# from every footer, and every form carries FORM_NOTICE linking the privacy page. Staff preview only: the words
+# need Laura's or Cullen's yes before launch. Facts only: what the forms collect, where the entries go
+# (INQUIRY_EXEC, a Google Apps Script that writes to a private Google Sheet), the outside services the pages
+# load, and info@ for questions. No retention periods or legal promises until the club confirms them.
+CLUB_EMAIL = "info@springlakesgolf.com"
+CLUB_PHONE = ('<a href="tel:9056403633">905-640-3633</a>')
+FORM_NOTICE = "We use your details only to answer this inquiry."
+LEGAL_CSS = """
+/* Privacy and Accessibility pages (2026-12-11) */
+.legal{max-width:760px}
+.legal .lead-text{margin:0 0 2.2rem}
+.legal h2{font-size:clamp(1.6rem,3vw,2.1rem);margin:2.4rem 0 .7rem}
+.legal p,.legal li{font-size:1.02rem;line-height:1.7;color:var(--ink)}
+.legal ul{padding-left:1.2rem;margin:0 0 1rem}.legal li{margin-bottom:.45rem}
+.legal a{color:var(--navy);font-weight:600;border-bottom:1px solid var(--gold)}
+.legal .legal-updated{margin-top:2.6rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:1rem}
+.form-privacy{font-size:1rem;color:var(--muted);margin:14px 0 0}
+.form-privacy a{color:var(--navy);font-weight:600;border-bottom:1px solid var(--gold);display:inline-block;padding:10px 0;margin:-10px 0}
+"""
+
+def mail():
+    return f'<a href="mailto:{CLUB_EMAIL}">{CLUB_EMAIL}</a>'
+
+def privacy_main():
+    return (
+      '<section><div class="container legal">'
+      '<p class="lead-text">Spring Lakes Golf Club only collects the details you choose to send us through this website. '
+      'This page explains what we collect, where it goes and how to reach us about it.</p>'
+      '<h2>What we collect</h2>'
+      '<p>When you send a form on this website, we receive the details you type into it. Depending on the form, that is your name, '
+      'email address, phone number, the topic you choose and your message. A Junior Academy application also asks for the player’s '
+      'name, age, golf experience and the parent or guardian’s contact details.</p>'
+      '<p>This website never asks for payment details.</p>'
+      '<h2>Where your details go</h2>'
+      '<p>Form entries are sent through Google Apps Script to a private Google Sheet that only our team can open. '
+      'We do not sell your details, and we do not share them with anyone outside the club for marketing.</p>'
+      '<h2>How we use them</h2>'
+      '<p>We use your details only to answer the inquiry you sent and to follow up on it. Junior Academy details are used only to '
+      'review the application and to contact the parent or guardian about the program.</p>'
+      '<h2>Other services on this website</h2>'
+      '<ul><li>Fonts load from Google Fonts.</li>'
+      '<li>The Member’s Area shows a weather forecast from Environment and Climate Change Canada and recent club emails sent through Mailchimp.</li>'
+      '<li>Links to Facebook, Instagram, X, Google Maps, Chronogolf and CoachNow open those services, which have their own privacy policies.</li></ul>'
+      '<p>This website does not use advertising or analytics tracking. Your browser may keep a copy of the club hours so the page loads faster.</p>'
+      '<h2>Your choices</h2>'
+      f'<p>To ask what details we hold about you, to correct them or to ask us to remove them, email {mail()} or call the clubhouse at {CLUB_PHONE}.</p>'
+      '<h2>Questions</h2>'
+      f'<p>Questions about this page or about your privacy go to {mail()}.</p>'
+      '<p class="legal-updated">Last updated December 2026.</p>'
+      '</div></section>')
+
+def accessibility_main():
+    return (
+      '<section><div class="container legal">'
+      '<p class="lead-text">Spring Lakes Golf Club wants everyone to be able to use this website, including people who use a screen reader, '
+      'a keyboard, larger text or other assistive technology.</p>'
+      '<h2>Our standard</h2>'
+      '<p>We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.0 at Level AA, the standard set for websites under Ontario’s '
+      'Accessibility for Ontarians with Disabilities Act (AODA).</p>'
+      '<h2>What we have done</h2>'
+      '<ul><li>Text is at least 16 pixels, and links and buttons are large enough to tap on a phone.</li>'
+      '<li>Every form field has a label, and photos have text descriptions.</li>'
+      '<li>Pages can be used with a keyboard, and the menu, headings and links are marked up for screen readers.</li>'
+      '<li>Moving video stops when your device asks for reduced motion.</li></ul>'
+      '<h2>Ask for another format</h2>'
+      f'<p>If any part of this website is hard to use, or you would like its information in another format, such as large print, '
+      f'a plain text email or a phone call, email {mail()} or call the clubhouse at {CLUB_PHONE}. Our team will help.</p>'
+      '<h2>Tell us what got in the way</h2>'
+      '<p>If something on this website does not work for you, tell us the page and what happened. We read every message and use it to fix the site.</p>'
+      '<p class="legal-updated">Last updated December 2026.</p>'
+      '</div></section>')
+
+def legal_pages():
+    """/privacy/ and /accessibility/, made from the finished camps page like the Junior Golf hub, without the
+    camps page's private lessons band, its current-page marks or its photo picker slot."""
+    base = (OUT/"golf-camps/index.html").read_text()
+    base, n = re.subn(r'</main><section class="cta-band[^"]*">.*?</section>(?=<footer)', "</main>", base, count=1, flags=re.S)
+    assert n == 1, ("legal pages", "camps lessons band")
+    base = base.replace(' aria-current="page"', "")
+    # the course from the air, not the junior camp photo, and no photo picker slot
+    base, n = re.subn(r'(<div class="ph-bg">)<img [^>]*data-photo="golf-camps:[^"]*"[^>]*>',
+                      lambda m: m.group(1) + f'<img src="../{OG_IMAGE}" alt="Spring Lakes from the air, with the island green, ponds and fairways" fetchpriority="high">',
+                      base, count=1)
+    assert n == 1, ("legal pages", "hero photo", n)
+    pages = {
+        "privacy": ("Privacy", "How Spring Lakes Golf Club handles the details you send through this website, and how to reach us about them.",
+                    privacy_main()),
+        "accessibility": ("Accessibility", "Spring Lakes Golf Club aims to meet WCAG 2.0 Level AA. How to ask for information in another format.",
+                          accessibility_main()),
+    }
+    for slug, (h1, desc, main) in pages.items():
+        s = camps_based_page(base, h1, desc, "Spring Lakes Golf Club", h1, f'<a href="../">Home</a> &nbsp;/&nbsp; {h1}', main)
+        s = re.sub(r'<link rel="canonical"[^>]*>', "", s)
+        for bad in ("—", "–", "$", "enquiry", "SLGC2026", *NOT_MARKS, "Piccione", "Pacas", "Golf Camps",
+                    *((SHOP_URL, "Pro Shop Online") if SOFT else ())):
+            assert bad not in s, (slug, bad)
+        (OUT/slug).mkdir(exist_ok=True)
+        (OUT/slug/"index.html").write_text(s)
+
+# pages built without the site footer: the old-address redirect stubs
+NO_FOOTER = {"tournaments/index.html", "events-spring-lakes/index.html"}
+
+def legal_links():
+    """Privacy and Accessibility in every footer, and FORM_NOTICE under every form, on every built page.
+    Runs after all pages are written, so each link gets the right ../ for its page's depth."""
+    for f in sorted(OUT.glob("**/index.html")):
+        rel_path = f.relative_to(OUT)
+        if rel_path.parts[0] in {"tools", "_site"} or rel_path.parts[0].startswith("."): continue
+        name = rel_path.as_posix()
+        prefix = "../" * (len(rel_path.parts) - 1)
+        s = f.read_text()
+        if name in NO_FOOTER:
+            assert "<footer" not in s and "<form" not in s, (name, "redirect stub")
+            continue
+        links = (f'<a href="{prefix}privacy/">Privacy</a> &nbsp;·&nbsp; <a href="{prefix}accessibility/">Accessibility</a> &nbsp;·&nbsp; ')
+        s, n = re.subn(r'(<div class="footer-bottom"><span>[^<]*</span><span>)', lambda m: m.group(1) + links, s)
+        assert n == 1, (name, "footer links", n)
+        privacy = f'<a href="{prefix}privacy/">Privacy</a>'
+        def notice(m):
+            form = m.group(0)
+            if 'class="ac-privacy"' in form:
+                # the Junior Academy form already says how its details are used: the link joins that line
+                form, k = re.subn(r'<p class="ac-privacy">([^<]*)</p>',
+                                  lambda a: f'<p class="ac-privacy form-privacy">{a.group(1)} {privacy}</p>', form, count=1)
+            else:
+                form, k = re.subn(r'(<p class="form-note)', f'<p class="form-privacy">{FORM_NOTICE} {privacy}</p>' + r"\1", form, count=1)
+            assert k == 1, (name, "form notice", form[:80])
+            return form
+        s = re.sub(r"<form\b.*?</form>", notice, s, flags=re.S)
+        f.write_text(s)
 
 def camp_button():
     # E6: waitlist form now; in December set "registration_open": true in tools/forms/config.json
