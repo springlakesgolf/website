@@ -540,14 +540,14 @@ SHOP_CSS = """
 # the words and button come first. The three facts sit on gold hairlines; their labels are navy (gold text on white
 # is under 4.5 to 1).
 SHOP_PAGE_CSS = """
-.shop-intro{padding-top:clamp(36px,4vw,56px)}
+.shop-intro{padding-top:clamp(24px,2.4vw,32px)}
 .shop-intro .split{align-items:start}
-.page-hero.shop-hero{min-height:40vh}
+.page-hero.shop-hero{min-height:40vh;padding-bottom:36px}
 .page-hero.shop-hero::after{background:linear-gradient(180deg,rgba(31,39,64,.6) 0%,rgba(31,39,64,.55) 40%,rgba(31,39,64,.9) 100%)}
 .shop-intro h2{font-size:clamp(2.2rem,4.4vw,3.2rem);margin:0 0 .8rem}
 .shop-intro .lead-text{margin:0;color:var(--ink)}
-.shop-facts{list-style:none;margin:1.4rem 0 1.8rem;padding:0;border-top:1px solid rgba(184,154,45,.55)}
-.shop-facts li{display:grid;grid-template-columns:9.5rem 1fr;gap:2px 20px;padding:11px 0;border-bottom:1px solid rgba(184,154,45,.55)}
+.shop-facts{list-style:none;margin:1.1rem 0 1.4rem;padding:0;border-top:1px solid rgba(184,154,45,.55)}
+.shop-facts li{display:grid;grid-template-columns:9.5rem 1fr;gap:2px 20px;padding:8px 0;border-bottom:1px solid rgba(184,154,45,.55)}
 .shop-facts b{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);font-weight:700;padding-top:4px}
 .shop-facts span{color:var(--ink)}
 .shop-facts a{color:var(--navy);font-weight:600;white-space:nowrap}
