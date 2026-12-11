@@ -136,17 +136,17 @@ class ShopATest(unittest.TestCase):
     """shop_a: one same-tab link to the /shop/ page (only that page's button leaves for the Shopify store)."""
 
     def test_link_to_shop_page(self):
-        self.assertEqual(b.shop_a("Shop"), '<a href="shop/">Shop</a>')
-        self.assertEqual(b.shop_a("Shop", "", "../"), '<a href="../shop/">Shop</a>')
+        self.assertEqual(b.shop_a("Pro Shop"), '<a href="shop/">Pro Shop</a>')
+        self.assertEqual(b.shop_a("Pro Shop", "", "../"), '<a href="../shop/">Pro Shop</a>')
 
     def test_no_class_attribute_without_class(self):
-        self.assertNotIn("class=", b.shop_a("Shop"))
+        self.assertNotIn("class=", b.shop_a("Pro Shop"))
 
     def test_class_only_when_given(self):
         self.assertTrue(b.shop_a("Visit the shop", "btn btn-navy").startswith('<a class="btn btn-navy" href='))
 
     def test_same_tab_and_never_the_store_itself(self):
-        for a in (b.shop_a("Shop"), b.shop_a("Pro Shop Online", "sub", "../../")):
+        for a in (b.shop_a("Pro Shop"), b.shop_a("Pro Shop Online", "sub", "../../")):
             self.assertNotIn("_blank", a)
             self.assertNotIn(b.SHOP_URL, a)
 
@@ -180,8 +180,8 @@ class ShopLinkTest(unittest.TestCase):
 
     def test_menu_adds_top_menu_and_phone_menu(self):
         s = b.shop_link("about/index.html", PAGE, "menu", "../")
-        self.assertIn("<li>" + b.shop_a("Shop", "", "../") + '</li><li><a href="../contact-us/">Contact Us</a></li></ul></nav>', s)
-        self.assertIn(b.shop_a("Shop", "", "../") + '<a href="contact-us/">Contact Us</a><a class="btn btn-gold"', s)
+        self.assertIn("<li>" + b.shop_a("Pro Shop", "", "../") + '</li><li><a href="../contact-us/">Contact Us</a></li></ul></nav>', s)
+        self.assertIn(b.shop_a("Pro Shop", "", "../") + '<a href="contact-us/">Contact Us</a><a class="btn btn-gold"', s)
         self.assertEqual(self.count(s), 3)
         self.assertNotIn("shop-band", s)
         self.assertNotIn("sub-arrow", s)

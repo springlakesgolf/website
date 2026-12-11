@@ -85,7 +85,7 @@ class LaunchForms(unittest.TestCase):
         # Menu, phone menu and footer lead to /shop/; only that page's button goes to the store, in the same tab.
         for out, text in ((self.soft, self.soft_text), (self.full, self.full_text)):
             home = (out/"index.html").read_text()
-            self.assertRegex(home, r'<nav[^>]*>.*?<a href="shop/">Shop</a>.*?</nav>')
+            self.assertRegex(home, r'<nav[^>]*>.*?<a href="shop/">Pro Shop</a>.*?</nav>')
             self.assertIn('<a href="shop/">Pro Shop Online</a>', home)  # footer
             self.assertNotIn(self.shop, home)
             shop = (out/"shop/index.html").read_text()

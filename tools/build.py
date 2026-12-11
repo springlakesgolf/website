@@ -587,8 +587,8 @@ def shop_link(f, s, where=None, prefix=""):
         assert n == 1, (f, "shop link", label)
     one(r'(Member.s Area</a></li>)(</ul></div>)', r"\1<li>" + shop_a("Pro Shop Online", "", prefix) + r"</li>\2", "footer")
     if where == "menu":
-        one(r'(<li><a href="[^"]*contact-us/"[^>]*>Contact Us</a></li></ul></nav>)', "<li>" + shop_a("Shop", "", prefix) + r"</li>\1", "top menu")
-        one(r'(<a href="[^"]*contact-us/"[^>]*>Contact Us</a><a class="btn btn-gold")', shop_a("Shop", "", prefix) + r"\1", "phone menu")
+        one(r'(<li><a href="[^"]*contact-us/"[^>]*>Contact Us</a></li></ul></nav>)', "<li>" + shop_a("Pro Shop", "", prefix) + r"</li>\1", "top menu")
+        one(r'(<a href="[^"]*contact-us/"[^>]*>Contact Us</a><a class="btn btn-gold")', shop_a("Pro Shop", "", prefix) + r"\1", "phone menu")
     elif where == "golf":
         item = f'<li><a href="{prefix}shop/">Pro Shop Online{ARROW}</a></li>'
         one(r'(<ul class="submenu">.*?)(</ul>)', r"\1" + item.replace("\\", "\\\\") + r"\2", "Golf dropdown", re.S)
@@ -1139,12 +1139,12 @@ def shop_page():
                       'alt="Two golfers walking up the path to the Spring Lakes pro shop" fetchpriority="high" style="object-position:46% 58%">',
                       base, count=1)
     assert n == 1, ("shop page", "hero photo", n)
-    s = camps_based_page(base, "Shop", "The Spring Lakes pro shop online: golf apparel, shoes and accessories, with pick up at the pro shop or shipping.",
-                         "Pro Shop Online", "Shop", '<a href="../">Home</a> &nbsp;/&nbsp; Shop', shop_main())
+    s = camps_based_page(base, "Pro Shop", "The Spring Lakes pro shop online: golf apparel, shoes and accessories, with pick up at the pro shop or shipping.",
+                         "Pro Shop Online", "Pro Shop", '<a href="../">Home</a> &nbsp;/&nbsp; Pro Shop', shop_main())
     s = re.sub(r'<link rel="canonical"[^>]*>', "", s)
     s, n = re.subn(r'<section class="page-hero"', '<section class="page-hero shop-hero"', s, count=1)
     assert n == 1, ("shop page", "hero class", n)  # a deeper shade: the garden photo is brighter than the others
-    s, n = re.subn(r'<a href="\.\./shop/">Shop</a>', '<a href="../shop/" aria-current="page">Shop</a>', s)
+    s, n = re.subn(r'<a href="\.\./shop/">Pro Shop</a>', '<a href="../shop/" aria-current="page">Pro Shop</a>', s)
     assert n == (2 if SHOP_PLACEMENT == "menu" else 0), ("shop page", "current page marks", n)
     s = staff_edits("shop/index.html", s)
     assert s.count(SHOP_URL) == 1, ("shop page", "one store link")
