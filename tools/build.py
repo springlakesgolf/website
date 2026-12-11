@@ -540,10 +540,11 @@ SHOP_CSS = """
 # the words and button come first. The three facts sit on gold hairlines; their labels are navy (gold text on white
 # is under 4.5 to 1).
 SHOP_PAGE_CSS = """
-.shop-intro{padding-top:clamp(24px,2.4vw,32px)}
+.shop-intro{padding-top:clamp(24px,2.4vw,32px);padding-bottom:clamp(48px,5vw,72px)}
 .shop-intro .split{align-items:start}
 .page-hero.shop-hero{min-height:40vh;padding-bottom:36px}
-.page-hero.shop-hero::after{background:linear-gradient(180deg,rgba(31,39,64,.6) 0%,rgba(31,39,64,.55) 40%,rgba(31,39,64,.9) 100%)}
+.page-hero.shop-hero::after{background:linear-gradient(180deg,rgba(31,39,64,.62) 0%,rgba(31,39,64,.72) 45%,rgba(31,39,64,.9) 100%)}
+.page-hero.shop-hero .eyebrow{color:var(--gold-soft,#cdb155)}
 .shop-intro h2{font-size:clamp(2.2rem,4.4vw,3.2rem);margin:0 0 .8rem}
 .shop-intro .lead-text{margin:0;color:var(--ink)}
 .shop-facts{list-style:none;margin:1.1rem 0 1.4rem;padding:0;border-top:1px solid rgba(184,154,45,.55)}
@@ -555,13 +556,14 @@ SHOP_PAGE_CSS = """
 .shop-intro .figure-frame{aspect-ratio:4/3;background:var(--cream,#f7f5ef);box-shadow:none}
 .shop-intro .figure-wrap{margin-top:.4rem}
 .shop-intro .figure-wrap{order:1}
-@media(max-width:600px){.shop-facts li{grid-template-columns:1fr}.shop-intro .btn{width:100%;justify-content:center}}
+@media(max-width:600px){.page-hero.shop-hero{min-height:30vh;padding-bottom:28px}.page-hero.shop-hero .container{padding-top:56px}.shop-facts li{grid-template-columns:1fr}.shop-intro .btn{width:100%;justify-content:center}}
 """
 # Large text (200 percent zoom on a phone, a viewport about 195 px wide): the heron, the wordmark and the menu button
 # no longer fit, so the header scrolled sideways and pushed the menu button off screen (member test, 2026-12-11).
 # Below 360 px the wordmark stays for screen readers but leaves the row, and the heron and the menu button stay.
+# The footer lockup wraps and the home page title shrinks with the screen, so nothing scrolls sideways (member test round 2).
 NARROW_CSS = """
-@media(max-width:359px){.nav .brand{margin-right:0;gap:0;padding-left:0}.nav .brand .wordmark{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
+@media(max-width:359px){.nav .brand{margin-right:0;gap:0;padding-left:0}.nav .brand .wordmark{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.f-lock{flex-wrap:wrap}.f-lock .wordmark,.f-lock .wordmark-sub{white-space:normal;letter-spacing:.1em}.footer a{overflow-wrap:anywhere}.stats .container{grid-template-columns:1fr}.hero h1.hero-title{font-size:12.5vw;letter-spacing:.06em}}
 """
 # a seventh top-menu item needs about 1100px on one line, so below that the menu button takes over
 SHOP_MENU_CSS = """
