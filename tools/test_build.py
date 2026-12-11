@@ -541,10 +541,15 @@ class MinimumSizes(unittest.TestCase):
         return value
 
     def paragraph_classes(self):
+        """Classes on <p> in the built pages, in build.py's page snippets, and on <p> made by the site scripts."""
         found = set()
-        for page in REPO.rglob("index.html"):
-            if {".claude", "tools", "node_modules"} & set(page.relative_to(REPO).parts): continue
-            for m in re.finditer(r'<p\b[^>]*class="([^"]+)"', page.read_text(encoding="utf-8", errors="ignore")):
+        files = [p for p in REPO.rglob("index.html") if not {".claude", "tools", "node_modules"} & set(p.relative_to(REPO).parts)]
+        files += [REPO/"tools/build.py"] + [p for p in (REPO/"tools").rglob("*.js") if "node_modules" not in p.parts and not p.name.endswith(".test.js")]
+        for f in files:
+            text = f.read_text(encoding="utf-8", errors="ignore")
+            for m in re.finditer(r'<p\b[^>]*class=\\?["\']([^"\'\\]+)', text):
+                found.update(m.group(1).split())
+            for m in re.finditer(r"el\(\s*'p'\s*,\s*'([^']+)'", text):
                 found.update(m.group(1).split())
         return found - {"reveal", "d1", "d2", "d3"}
 
@@ -557,7 +562,7 @@ class MinimumSizes(unittest.TestCase):
 
     def test_no_paragraph_rule_under_16px(self):
         classes = self.paragraph_classes()
-        self.assertIn("note", classes)  # the page scan still finds paragraph classes
+        self.assertTrue({"note", "rv-sub", "rv-msg", "rv-note"} <= classes, classes)  # the scan still finds paragraph classes
         small = set()
         for sel, body in self.RULES:
             for one in (x.strip() for x in sel.split(",")):
@@ -583,6 +588,9 @@ class MinimumSizes(unittest.TestCase):
         self.assertGreaterEqual(self.px(self.last(".drawer-close", "height")), 24)
         self.assertGreaterEqual(self.px(self.last(".drawer a", "padding").split()[0]), 8)
         self.assertGreaterEqual(self.px(self.last(".nav-links>li>a", "padding").split()[0]), 4)
+        self.assertGreaterEqual(self.px(self.last(".nav-cta .btn", "padding").split()[0]), 8)
+        self.assertGreaterEqual(self.px(self.last(".submenu li a", "padding").split()[0]), 8)
+        self.assertIsNone(self.last(".drawer a.sub", "padding"))  # keeps the 12 px drawer link padding
 
 if __name__ == "__main__":
     unittest.main()
