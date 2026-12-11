@@ -76,3 +76,46 @@ SLG_ACADEMY_EXEC=http://127.0.0.1:8756/exec SLG_ACADEMY_OPEN=1 python3 /tmp/acad
 node tools/forms/academy_mock.js /tmp/academy-check 8756 /tmp/academy-check/rows.json
 ```
 Open http://127.0.0.1:8756/junior-golf/academy/, send an application; it lands in the Test tab of `rows.json` with a [TEST] alert.
+
+# Website inquiry forms (one Apps Script for all of them)
+
+Go-live audit 2026-12-07, website blocker 2. Every inquiry form on the site posts to one Apps Script web app,
+`INQUIRY_EXEC` in `tools/build.py` (the same script as springlakesgolf.github.io/membership). Each post carries a
+hidden `form` field naming the form and a hidden `website` honeypot. The page script is `inquiry.js` (copied to
+`assets/js/inquiry.js` by the build). If a post fails, the golfer sees: "That did not go through. Please call the
+clubhouse at 905-640-3633."
+
+| Form | Page | `form` value | Sheet tab | Columns after Received |
+|---|---|---|---|---|
+| Membership inquiry | /memberships/ | `membership` | Membership (or Script Property `membershipTab`) | Name, Email, Interest, Year, Referral |
+| Plan your event with us | /members/ (full form only) | `events` | Events | Name, Email, Phone, Message |
+| Renew your membership | /members/ | `renewal` | Renewal | Full name, Membership number, Membership category, Email, Phone, Preferred payment, Notes |
+| Contact us | /contact-us/ | `contact` | Contact | Name, Email, Phone, Topic, Message |
+
+The script's code is `doPost` at the bottom of `build_forms.gs`. A post with no `form` field is treated as a
+membership inquiry, so the live Memberships form keeps working through the switch. Columns are matched by header
+name, so an existing tab keeps its order. A filled honeypot is answered ok and dropped, and a cell that starts
+like a formula is kept as text. The script answers `{ok: true, form: "<name>"}`, and for Events, Renewal and
+Contact the page only shows its thank-you when the answer names that form; anything else shows the call message.
+
+`python3 tools/test_forms_wire.py` builds the site both ways and checks that every inquiry form has the honeypot,
+the `form` field and this one endpoint, and that no form posts anywhere else (the Junior Academy form has its own
+script, see below).
+
+## Cullen's one-time switch (about five minutes)
+Until this is done, Events, Renewal and Contact on the staff preview still reach the old script code, which does
+not name the form back, so those three show the call message instead of a thank-you. Memberships is unaffected.
+1. Open the existing membership inquiry Apps Script project (the one behind the Membership Inquiries sheet).
+   Keep a copy of its current code in a second file first.
+2. Paste `build_forms.gs` in as the code (or add its doPost section and remove the old `doPost`). Never run
+   `buildAll` in this project.
+3. Project Settings, Script Properties: set `membershipTab` to the name of the tab membership inquiries go to now,
+   so they keep landing there. Then check that tab's header row reads Received, Name, Email, Interest, Year,
+   Referral: columns are matched by header name, so rename any that differ (for example a "Timestamp" column to
+   "Received"), or new rows start a new column at the end. If the old script emailed anyone, add those addresses to the `alerts` property, for
+   example `{"membership": "...", "events": "...", "renewal": "...", "contact": "..."}` (addresses stay out of
+   this public repo).
+4. Deploy, Manage deployments, edit the current web app deployment, Version: New version, Deploy. The `/exec`
+   address stays the same, so nothing on the site changes.
+5. One test entry per form on the staff preview, then check each lands in its own tab (his call, not done by
+   the build).

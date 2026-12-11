@@ -1,5 +1,6 @@
 /**
- * Builds the three Google Forms the website links to (staff edits E6 and E8, 2026-10-16):
+ * Two parts. doPost at the bottom is the club inquiry web app every website form posts to.
+ * buildAll builds the three Google Forms the website links to (staff edits E6 and E8, 2026-10-16):
  *   1. 2027 Camp Waitlist      open now, each entry emails Braeden
  *   2. 2027 Camp Registration  built closed; open it in December
  *   3. Lost Item Report        open now, each report emails reception
@@ -127,4 +128,104 @@ function notify(e) {
   });
   MailApp.sendEmail(ALERTS[key], 'New ' + e.source.getTitle().replace('Spring Lakes ', ''), lines.join('\n') +
     '\n\nAll responses: ' + SpreadsheetApp.openById(e.source.getDestinationId()).getUrl());
+}
+
+/* ==========================================================================
+ * Website inquiry forms (go-live audit 2026-12-07, website blocker 2).
+ * This doPost is the code of the club inquiry Apps Script, the one web app every website form posts to
+ * (INQUIRY_EXEC in tools/build.py, also used by springlakesgolf.github.io/membership). Each post is JSON
+ * with a "form" field naming the form, and each form is filed into its own tab of the script's sheet:
+ *   membership  Membership       events  Events       renewal  Renewal       contact  Contact
+ * A post with no "form" field is a membership inquiry with today's field names, so redeploying this cannot
+ * break the live Memberships form. The tab gets its header row the first time; columns are matched by header
+ * name, so an existing tab keeps its own order and a missing header is added at the end.
+ * A filled "website" honeypot is answered ok and dropped. Cells that start like a formula are kept as text.
+ * The answer names the form back ({ok: true, form: ...}); the website only thanks the golfer when it does.
+ * Alerts: Script Properties > alerts may also hold "membership", "events", "renewal", "contact" addresses.
+ * Sheet: the spreadsheet this script is bound to, or Script Properties > SHEET_ID for a standalone script.
+ * The Membership tab name can be set with Script Properties > membershipTab (to keep an existing tab).
+ * ======================================================================== */
+
+var INQUIRY_FAIL = 'That did not go through. Please call the clubhouse at 905-640-3633.';
+var INQUIRY_MAX = 10 * 1024;  // bytes per post
+var INQUIRY_FORMS = {
+  membership: {tab: 'Membership', cols: [['Name', 'name'], ['Email', 'email'], ['Interest', 'membership'],
+                                        ['Year', 'year'], ['Referral', 'referral']]},
+  events: {tab: 'Events', cols: [['Name', 'name'], ['Email', 'email'], ['Phone', 'phone'], ['Message', 'message']]},
+  renewal: {tab: 'Renewal', cols: [['Full name', 'rn-name'], ['Membership number', 'rn-no'], ['Membership category', 'rn-cat'],
+                                   ['Email', 'rn-email'], ['Phone', 'rn-phone'], ['Preferred payment', 'rn-pay'], ['Notes', 'rn-notes']]},
+  contact: {tab: 'Contact', cols: [['Name', 'name'], ['Email', 'email'], ['Phone', 'phone'], ['Topic', 'interest'], ['Message', 'message']]}
+};
+
+function doPost(e) {
+  try {
+    var raw = e && e.postData && e.postData.contents || '';
+    if (!raw || raw.length > INQUIRY_MAX) return inquiryJson_({ok: false, message: INQUIRY_FAIL});
+    var b = JSON.parse(raw);
+    var kind = String(b.form || 'membership').trim().toLowerCase();
+    var spec = INQUIRY_FORMS[kind];
+    if (!spec) return inquiryJson_({ok: false, message: INQUIRY_FAIL});
+    if (String(b.website || '').trim()) return inquiryJson_({ok: true, form: kind});  // honeypot: drop it quietly
+    var row = {Received: Utilities.formatDate(new Date(), 'America/Toronto', 'yyyy-MM-dd HH:mm')};
+    spec.cols.forEach(function (c) { row[c[0]] = inquirySafe_(b[c[1]]); });
+    var email = row['Email'];
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return inquiryJson_({ok: false, message: INQUIRY_FAIL});
+    var lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    try { inquiryAppend_(inquiryTab_(kind, spec), row); } finally { lock.releaseLock(); }
+    inquiryAlert_(kind, spec, row);
+    return inquiryJson_({ok: true, form: kind});
+  } catch (err) {
+    console.error(err);
+    return inquiryJson_({ok: false, message: INQUIRY_FAIL});
+  }
+}
+
+function inquiryJson_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+
+// a cell that starts with = + - or @ would run as a formula in Sheets
+function inquirySafe_(v) {
+  v = String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim().slice(0, 2000);
+  return /^[=+\-@]/.test(v) ? "'" + v : v;
+}
+
+function inquiryBook_() {
+  var id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
+  return id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
+}
+
+function inquiryTab_(kind, spec) {
+  var ss = inquiryBook_();
+  var name = (kind === 'membership' && PropertiesService.getScriptProperties().getProperty('membershipTab')) || spec.tab;
+  var sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+    var head = ['Received'].concat(spec.cols.map(function (c) { return c[0]; }));
+    sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold').setBackground('#323C60').setFontColor('#ffffff');
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+// appends one row, matching columns by header name; a header the tab lacks is added at the end
+function inquiryAppend_(sh, row) {
+  var width = Math.max(sh.getLastColumn(), 1);
+  var head = sh.getRange(1, 1, 1, width).getDisplayValues()[0].map(function (h) { return String(h).trim(); });
+  Object.keys(row).forEach(function (k) {
+    if (head.indexOf(k) < 0) {
+      var at = head[head.length - 1] === '' && head.length === 1 ? 0 : head.length;
+      head[at] = k;
+      sh.getRange(1, at + 1).setValue(k).setFontWeight('bold');
+    }
+  });
+  sh.appendRow(head.map(function (h) { return row.hasOwnProperty(h) ? row[h] : ''; }));
+}
+
+function inquiryAlert_(kind, spec, row) {
+  if (!ALERTS[kind]) return;
+  var lines = ['Received'].concat(spec.cols.map(function (c) { return c[0]; })).map(function (h) { return h + ': ' + row[h]; });
+  try {
+    MailApp.sendEmail({to: ALERTS[kind], replyTo: row['Email'], subject: 'New website ' + kind + ' form',
+                       body: lines.join('\n') + '\n\nAll entries: ' + inquiryBook_().getUrl()});
+  } catch (err) { console.error(err); }
 }

@@ -19,9 +19,9 @@ HIDE_MEMBER_EVENTS = SOFT  # Cullen 2026-12-08: the lite (soft) form keeps membe
 MEMBER_PIECES = {
     "reservations": False,   # Reserve a table on Dining, plus /food-beverage/cancel/ and the /dining-staff/ iPad page.
                              # Off until Laura's settings are real (tools/dining/README.md).
-    "event_inquiry": True,   # "Plan your event with us" form in Member events (not wired yet, see LAUNCH-CHECKLIST.md).
+    "event_inquiry": True,   # "Plan your event with us" form in Member events (posts to INQUIRY_EXEC as form "events").
                              # Off shows a call-the-clubhouse line instead.
-    "renewal_form": True,    # the renewal form under "Renew your membership" (not wired yet). Off keeps the dates and
+    "renewal_form": True,    # the renewal form under "Renew your membership" (posts to INQUIRY_EXEC as form "renewal"). Off keeps the dates and
                              # a call-the-clubhouse line.
 }
 
@@ -120,9 +120,18 @@ FORMS = OUT/"tools/forms/config.json"
 def forms():
     return json.loads(FORMS.read_text()) if FORMS.exists() else {}
 
-# membership inquiries post to the Apps Script that writes the "Membership Inquiries" sheet,
-# the same endpoint as springlakesgolf.github.io/membership (staff edit E7)
+# Every website inquiry form (membership, events, renewal, contact) posts to this one Apps Script, the
+# same endpoint as springlakesgolf.github.io/membership (staff edit E7). Its code is doPost in
+# tools/forms/build_forms.gs: the hidden "form" field names the form and each one gets its own sheet tab.
+# Go-live audit 2026-12-07, website blocker 2. tools/test_forms_wire.py checks no form points anywhere else.
 INQUIRY_EXEC = "https://script.google.com/macros/s/AKfycbztt-0KQKXHHbw0jHFwxzUqiNxbCPboNhR5qOKorbzOHpJEfpjUCQMus26GyOLJExzv/exec"
+
+def wired_form(kind, hp_id):
+    """Attributes and hidden fields that put a form on INQUIRY_EXEC: data-live (so the site.js preview stub
+    leaves it alone), the endpoint, the "form" field naming it, and the "website" honeypot."""
+    return (f' data-live data-exec="{INQUIRY_EXEC}"><input type="hidden" name="form" value="{kind}">'
+            f'<div class="hp" aria-hidden="true"><label for="{hp_id}">Website</label>'
+            f'<input name="website" id="{hp_id}" type="text" tabindex="-1" autocomplete="off"></div>')
 
 # members page "This Week" band: 7-day ECCC forecast and the latest club
 # Mailchimp campaigns, both rendered by tools/members/weather.js; the emails come
@@ -241,8 +250,7 @@ MEMBER_EVENTS = (
   '<article class="course-card reveal d2"><div class="course-art"><img src="../assets/img/g28.webp" alt=""></div>'
   '<div class="course-body"><h3 style="font-size:1.6rem">Social celebrations</h3><p>Birthdays, anniversaries and gatherings of every size, with food and service handled by our team.</p></div></article></div>'
   '<!--event-inquiry--><div class="ev-form"><h3 id="event-inquiry">Plan your event with us</h3><p>Tell us what you have in mind and we will put together the right space, menu and quote for your occasion.</p>'
-  '<form class="inquiry-form" data-subject="Spring Lakes member event inquiry">'
-  '<div class="hp" aria-hidden="true"><label for="ev-w">Website</label><input name="website" id="ev-w" type="text" tabindex="-1" autocomplete="off"></div>'
+  '<form class="inquiry-form" id="event-form" data-subject="Spring Lakes member event inquiry"' + wired_form("events", "ev-w") +
   '<div class="field"><label for="ev-n">Name</label><input name="name" id="ev-n" type="text" autocomplete="name" required></div>'
   '<div class="field"><label for="ev-e">Email</label><input name="email" id="ev-e" type="email" autocomplete="email" required></div>'
   '<div class="field"><label for="ev-p">Phone</label><input name="phone" id="ev-p" type="tel" autocomplete="tel"></div>'
@@ -1065,8 +1073,7 @@ def edit(f, s):
         s, n = re.subn(r'<div class="field"><label for="if-m">Message</label><textarea[^>]*></textarea></div>', "", s, count=1)
         assert n == 1, (f, "message field")
         s = sub(s, '<form class="inquiry-form" data-subject="Spring Lakes membership inquiry">',
-                f'<form class="inquiry-form" id="mem-inquiry" data-live data-exec="{INQUIRY_EXEC}">'
-                '<div class="hp" aria-hidden="true"><label for="if-w">Website</label><input name="website" id="if-w" type="text" tabindex="-1" autocomplete="off"></div>', f)
+                '<form class="inquiry-form" id="mem-inquiry"' + wired_form("membership", "if-w"), f)
         s = s.replace("</body>", '<script src="../assets/js/inquiry.js" defer></script></body>', 1)
     if f == "dining.html":
         # E14 (Cullen, 2026-10-28): social membership goes through the membership inquiry form, not its own form here
@@ -1137,7 +1144,12 @@ def edit(f, s):
                 '<div id="hours-wrap" class="hours-public" hidden><h3 style="font-size:1.5rem;margin:0 0 6px">Hours</h3>'
                 '<div id="hours-box" class="hr-list" data-scope="public" aria-live="polite"></div></div>'
                 '<h3 style="font-size:1.5rem;margin:34px 0 6px">Staff Directory</h3>', f)
-        s = s.replace("</body>", '<script src="../assets/js/content.js" defer></script></body>', 1)
+        s = s.replace("</body>", '<script src="../assets/js/content.js" defer></script><script src="../assets/js/inquiry.js" defer></script></body>', 1)
+        # go-live audit 2026-12-07, blocker 2: the contact form posts to the inquiry script as form "contact"
+        s, n = re.subn(r'<form class="inquiry-form"(?: data-to="[^"]*")? data-subject="Spring Lakes website inquiry">',
+                       lambda m: '<form class="inquiry-form" id="contact-form" data-subject="Spring Lakes website inquiry"'
+                       + wired_form("contact", "ct-w"), s, count=1)
+        assert n == 1, (f, "contact form tag")
         s = re.sub(r' ·\s*<a href="mailto:[a-z]+@springlakesgolf\.com"[^>]*>[a-z]+@springlakesgolf\.com</a>', "", s)
         assert not re.search(r'(braeden|luke|cullen|rhys|laura|ashley|kelly|chris)@', s), f
         # review item 16 / E14: no separate dining topic; social membership goes through the membership inquiry
@@ -1166,7 +1178,8 @@ def edit(f, s):
         s = sub(s, '</section><section><div class="container split"><div class="figure-wrap reveal"><div class="figure-frame ratio-54"><img src="../assets/img/member-leagues.webp"',
                 '</section>' + lost_found() + '<section id="leagues"><div class="container split"><div class="figure-wrap reveal"><div class="figure-frame ratio-54"><img src="../assets/img/member-leagues.webp"', f)
         s = league_hub(s, f)
-        s = s.replace("</body>", '<script src="../assets/js/weather.js" defer></script><script src="../assets/js/content.js" defer></script></body>', 1)
+        s = s.replace("</body>", '<script src="../assets/js/weather.js" defer></script><script src="../assets/js/content.js" defer></script>'
+                      '<script src="../assets/js/inquiry.js" defer></script></body>', 1)
         k = s.find("Member Documents"); i = s.rfind("<section", 0, k); j = s.find("</section>", k) + len("</section>")
         assert k > 0 and i > 0, f
         s = s[:i] + s[j:]
@@ -1184,7 +1197,14 @@ def edit(f, s):
         s = sub(s, "<option>E-transfer</option><option>Cheque</option><option>Call me to arrange</option><option>Other</option>",
                 "<option>E-transfer</option><option>One cheque (by January 31)</option><option>Two cheques (January 31 and March 31)</option>"
                 "<option>Credit card (service fee applies)</option><option>Call me to arrange</option>", f)
-        if not MEMBER_PIECES["renewal_form"]:
+        if MEMBER_PIECES["renewal_form"]:
+            # go-live audit 2026-12-07, blocker 2: the renewal form posts to the inquiry script as form "renewal"
+            # (the June tag also has a data-to address list, which the build drops; match with or without it)
+            s, n = re.subn(r'<form class="inquiry-form reveal d2"(?: data-to="[^"]*")? data-subject="Spring Lakes membership renewal">',
+                           lambda m: '<form class="inquiry-form reveal d2" id="renewal-form" data-subject="Spring Lakes membership renewal"'
+                           + wired_form("renewal", "rn-w"), s, count=1)
+            assert n == 1, (f, "renewal form tag")
+        else:
             s, n = re.subn(r'(<section id="renew">.*?)<form class="inquiry-form[^"]*"[^>]*data-subject="Spring Lakes membership renewal">.*?</form>',
                            lambda m: m.group(1) + '<p class="center">To renew, call the clubhouse at <a href="tel:9056403633">905-640-3633</a>.</p>',
                            s, count=1, flags=re.S)
