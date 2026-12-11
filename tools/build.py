@@ -1121,7 +1121,7 @@ def shop_main():
             '<p class="lead-text">Shop the Spring Lakes pro shop from home, any time.</p>'
             f'<ul class="shop-facts">{items}</ul>'
             f'<a class="btn btn-gold" href="{SHOP_URL}">Visit the online store</a>'
-            '<p class="shop-note">This opens our online store, run&nbsp;on&nbsp;Shopify.</p></div>'
+            '<p class="shop-note">This opens our online store.</p></div>'
             '<div class="figure-wrap reveal d1"><div class="figure-frame">'
             '<img src="../assets/img/sl26-proshop-gardens.webp" width="2000" height="1334" '
             'alt="The Spring Lakes pro shop, its porch hung with flower baskets above the gardens" decoding="async">'
