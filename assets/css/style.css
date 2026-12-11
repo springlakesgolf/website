@@ -516,6 +516,8 @@ img{height:auto}.footer .f-lock .heron,.cx img{width:auto}
 
 .nav-links>li>a{white-space:nowrap}
 @media(max-width:1120px){.nav-links,.nav-cta .btn:not(.menu-toggle){display:none}.menu-toggle{display:flex}}
+
+@media(max-width:359px){.nav .brand{margin-right:0;gap:0;padding-left:0}.nav .brand .wordmark{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
 /* photos:start */
 /* 2026 photos: crop positions (set per image in tools/photos/photos.py), course gallery and photo viewer */
 img[data-photo],.hero-bg img[data-photo],.page-hero .ph-bg img[data-photo]{object-position:var(--pos,center)}
@@ -563,5 +565,3 @@ img[data-photo],.hero-bg img[data-photo],.page-hero .ph-bg img[data-photo]{objec
 .socials a{width:44px;height:44px}
 .footer .contact-line a{display:inline-block;padding:9px 0;margin:-9px 0;min-height:44px;box-sizing:border-box}
 .footer-bottom a{padding:9px 0;margin:-9px 0;min-height:44px;box-sizing:border-box}
-
-@media(max-width:359px){.nav .brand{margin-right:0;gap:0;padding-left:0}.nav .brand .wordmark{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}

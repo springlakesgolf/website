@@ -730,7 +730,7 @@ def build():
     css = OUT/"assets/css/style.css"
     shop_css = SHOP_CSS + SHOP_PAGE_CSS + (SHOP_MENU_CSS if SHOP_PLACEMENT == "menu" else "") if SHOP_LIVE else ""
     css.write_text(photos.css(css.read_text() + "\n.btn.menu-toggle{padding:8px;gap:0}.menu-toggle svg{flex-shrink:0}\n.hp{position:absolute;left:-9999px}\n" + WEEK_CSS + NAV_CSS + SR_CSS + HERO_H1_CSS
-                              + ("" if SOFT else HERON_CSS) + JUNIOR_CSS + HOME_ACADEMY_CSS + IMG_CSS + MOTION_CSS + LEGAL_CSS + shop_css) + MIN_SIZE_CSS + NARROW_CSS)
+                              + ("" if SOFT else HERON_CSS) + JUNIOR_CSS + HOME_ACADEMY_CSS + IMG_CSS + MOTION_CSS + LEGAL_CSS + shop_css + NARROW_CSS) + MIN_SIZE_CSS)
     shutil.copy(OUT/"tools/members/weather.js", OUT/"assets/js/weather.js")
     shutil.copy(OUT/"tools/forms/inquiry.js", OUT/"assets/js/inquiry.js")
     if exec_url:
