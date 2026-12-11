@@ -563,7 +563,7 @@ SHOP_PAGE_CSS = """
 # Below 360 px the wordmark stays for screen readers but leaves the row, and the heron and the menu button stay.
 # The footer lockup wraps and the home page title shrinks with the screen, so nothing scrolls sideways (member test round 2).
 NARROW_CSS = """
-@media(max-width:359px){.nav .brand{margin-right:0;gap:0;padding-left:0}.nav .brand .wordmark{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.f-lock{flex-wrap:wrap}.f-lock .wordmark,.f-lock .wordmark-sub{white-space:normal;letter-spacing:.1em}.footer a{overflow-wrap:anywhere}.stats .container{grid-template-columns:1fr}.hero h1.hero-title{font-size:12.5vw;letter-spacing:.06em}}
+@media(max-width:359px){.nav .brand{margin-right:0;gap:0;padding-left:0}.nav .brand .wordmark{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.f-lock{flex-wrap:wrap}.f-lock .wordmark,.f-lock .wordmark-sub{white-space:normal;letter-spacing:.1em}.footer a{overflow-wrap:anywhere}.stats .container{grid-template-columns:1fr}.hero h1:is(.hero-title){font-size:12.5vw;letter-spacing:.06em}}
 """
 # a seventh top-menu item needs about 1100px on one line, so below that the menu button takes over
 SHOP_MENU_CSS = """

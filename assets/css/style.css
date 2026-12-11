@@ -518,7 +518,7 @@ img{height:auto}.footer .f-lock .heron,.cx img{width:auto}
 .nav-links>li>a{white-space:nowrap}
 @media(max-width:1120px){.nav-links,.nav-cta .btn:not(.menu-toggle){display:none}.menu-toggle{display:flex}}
 
-@media(max-width:359px){.nav .brand{margin-right:0;gap:0;padding-left:0}.nav .brand .wordmark{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.f-lock{flex-wrap:wrap}.f-lock .wordmark,.f-lock .wordmark-sub{white-space:normal;letter-spacing:.1em}.footer a{overflow-wrap:anywhere}.stats .container{grid-template-columns:1fr}.hero h1.hero-title{font-size:12.5vw;letter-spacing:.06em}}
+@media(max-width:359px){.nav .brand{margin-right:0;gap:0;padding-left:0}.nav .brand .wordmark{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.f-lock{flex-wrap:wrap}.f-lock .wordmark,.f-lock .wordmark-sub{white-space:normal;letter-spacing:.1em}.footer a{overflow-wrap:anywhere}.stats .container{grid-template-columns:1fr}.hero h1:is(.hero-title){font-size:12.5vw;letter-spacing:.06em}}
 /* photos:start */
 /* 2026 photos: crop positions (set per image in tools/photos/photos.py), course gallery and photo viewer */
 img[data-photo],.hero-bg img[data-photo],.page-hero .ph-bg img[data-photo]{object-position:var(--pos,center)}
