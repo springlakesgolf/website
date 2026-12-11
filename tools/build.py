@@ -29,6 +29,12 @@ MEMBER_PIECES = {
 # a photo. Facebook, iMessage and the rest need absolute https addresses, so SITE_URL is where this build is
 # served: the GitHub Pages staff preview now. At launch change this one line to "https://springlakesgolf.com".
 SITE_URL = "https://springlakesgolf.github.io/website"
+# Public (launch) build, for the domain: SLG_PUBLIC=1 python3 tools/build.py. It drops the noindex meta, the
+# Staff preview pill and edit-mode.js, writes a robots.txt that allows and names the sitemap plus a sitemap.xml,
+# and points og:url at the final domain (SLG_SITE_URL overrides it). Unset, the staff preview build is unchanged.
+# tools/test_launch_build.py checks a public build.
+PUBLIC = os.environ.get("SLG_PUBLIC") == "1"
+if PUBLIC: SITE_URL = os.environ.get("SLG_SITE_URL", "https://springlakesgolf.com")
 OG_IMAGE = "assets/img/hero-aerial.jpg"
 # Link cards travel further than the page, so a page whose own description reads like an advert gets a neutral
 # card line here (dining is for members and their guests, not advertised to the public).
@@ -67,6 +73,7 @@ PREVIEW_HEAD = ('<meta name="robots" content="noindex,nofollow">'
   'border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.25)}.preview-note{background:#f6f1e3;border-left:3px solid #B89A2D;'
   'padding:12px 16px;margin:0 0 24px;font-size:.92rem;color:#323C60}</style>')
 PREVIEW_PILL = '<div class="preview-pill" aria-hidden="true">Staff preview</div>'
+if PUBLIC: PREVIEW_HEAD, PREVIEW_PILL = PREVIEW_HEAD.replace('<meta name="robots" content="noindex,nofollow">', ""), ""
 # "Suggest an edit" mode: Apps Script URL from tools/edit-mode/config.json,
 # or SLG_EDIT_EXEC to point a test build at a mock
 EDIT_DIR = OUT/"tools/edit-mode"
@@ -608,7 +615,7 @@ def build():
     global MAILS, WEEK
     MAILS, WEEK = club_emails.write()
     exec_url = edit_exec()
-    if exec_url:
+    if exec_url and not PUBLIC:
         (OUT/"assets/js/edit-mode.js").write_text((EDIT_DIR/"edit-mode.js").read_text().replace("__EXEC_URL__", exec_url))
     dining = dining_exec()
     if dining:
@@ -629,7 +636,7 @@ def build():
         s = s.replace("assets/img/heron-gold.png", f'assets/img/{MARK["reverse"]}')
         s = s.replace("<head>", f'<head><link rel="icon" type="image/png" href="{prefix}assets/img/{MARK["icon"]}">'
                       f'<link rel="apple-touch-icon" href="{prefix}assets/img/{MARK["touch"]}">', 1)
-        tail = PREVIEW_PILL + (f'<script src="{prefix}assets/js/edit-mode.js" defer></script>' if exec_url else "")
+        tail = PREVIEW_PILL + (f'<script src="{prefix}assets/js/edit-mode.js" defer></script>' if exec_url and not PUBLIC else "")
         s = s.replace("</body>", tail + "</body>", 1)
         s = re.sub(r' data-to="[^"]*"', "", s)
         s = edit(f, s)
@@ -698,7 +705,11 @@ def build():
     legal_links()  # footer links and form notices on every page written above
     og_tags()
     (OUT/".nojekyll").write_text("")
-    (OUT/"robots.txt").write_text("User-agent: *\nDisallow: /\n")
+    if PUBLIC:
+        sitemap()
+        (OUT/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
+    else:
+        (OUT/"robots.txt").write_text("User-agent: *\nDisallow: /\n")
     # the June images the new photos replaced are not shipped (these are this build's own copies)
     photos.prune(OUT)
     img_dimensions()
@@ -800,6 +811,25 @@ def og_tags():
                 f'<meta name="twitter:card" content="summary_large_image">')
         s = s[:desc.end()] + tags + s[desc.end():]
         f.write_text(s)
+
+def site_pages():
+    """Every built page a visitor lands on (index.html files outside tools/ and hidden folders), as paths
+    relative to OUT. Redirect stubs and pages marked noindex are left out."""
+    pages = []
+    for f in sorted(OUT.glob("**/index.html")):
+        rel = f.relative_to(OUT)
+        if rel.parts[0] in {"tools", "_site"} or rel.parts[0].startswith("."): continue
+        s = f.read_text()
+        if 'http-equiv="refresh"' in s or re.search(r'<meta name="robots" content="[^"]*noindex', s): continue
+        pages.append(rel)
+    return pages
+
+def sitemap():
+    """sitemap.xml at the site root listing every page (public build only)."""
+    urls = "".join(f"<url><loc>{SITE_URL}/{rel.parent.as_posix()}/</loc></url>" if rel.parent.parts
+                   else f"<url><loc>{SITE_URL}/</loc></url>" for rel in site_pages())
+    (OUT/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+        f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
 
 LINK_ARROW = ('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'
               '<path d="M5 12h14M13 6l6 6-6 6"/></svg>')
