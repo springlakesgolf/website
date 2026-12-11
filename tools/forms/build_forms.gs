@@ -173,6 +173,11 @@ function doPost(e) {
     var lock = LockService.getScriptLock();
     lock.waitLock(10000);
     try { inquiryAppend_(inquiryTab_(kind, spec), row); } finally { lock.releaseLock(); }
+    if (typeof inboxForward_ === 'function') {  // inbox_forward.gs: a copy to the staff app's Inquiries inbox, off until its Script Properties are set
+      var sent = {};
+      spec.cols.forEach(function (c) { sent[c[1]] = b[c[1]]; });
+      inboxForward_(kind, sent);
+    }
     inquiryAlert_(kind, spec, row);
     return inquiryJson_({ok: true, form: kind});
   } catch (err) {

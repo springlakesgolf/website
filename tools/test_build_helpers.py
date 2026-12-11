@@ -133,21 +133,22 @@ class CutTest(unittest.TestCase):
 
 
 class ShopATest(unittest.TestCase):
-    """shop_a: one link to the online pro shop that opens in a new tab."""
+    """shop_a: one same-tab link to the /shop/ page (only that page's button leaves for the Shopify store)."""
 
-    def test_link_to_shop_in_new_tab(self):
-        a = b.shop_a("Shop")
-        self.assertEqual(a, f'<a href="{b.SHOP_URL}" target="_blank" rel="noopener">Shop{b.NEW_TAB}</a>')
+    def test_link_to_shop_page(self):
+        self.assertEqual(b.shop_a("Shop"), '<a href="shop/">Shop</a>')
+        self.assertEqual(b.shop_a("Shop", "", "../"), '<a href="../shop/">Shop</a>')
 
     def test_no_class_attribute_without_class(self):
-        self.assertNotIn("class=", b.shop_a("Shop").replace(b.NEW_TAB, ""))
+        self.assertNotIn("class=", b.shop_a("Shop"))
 
     def test_class_only_when_given(self):
         self.assertTrue(b.shop_a("Visit the shop", "btn btn-navy").startswith('<a class="btn btn-navy" href='))
 
-    def test_new_tab_note_for_screen_readers(self):
-        self.assertIn("(opens in a new tab)", b.shop_a("Shop"))
-        self.assertIn('rel="noopener"', b.shop_a("Shop", "sub"))
+    def test_same_tab_and_never_the_store_itself(self):
+        for a in (b.shop_a("Shop"), b.shop_a("Pro Shop Online", "sub", "../../")):
+            self.assertNotIn("_blank", a)
+            self.assertNotIn(b.SHOP_URL, a)
 
 
 # a made up page with every spot shop_link looks for
@@ -160,16 +161,17 @@ PAGE = TOP + GOLF + PHONE + MAIN + FOOTER
 
 
 class ShopLinkTest(unittest.TestCase):
-    URL = b.SHOP_URL
+    URL = "../shop/"  # the made up pages below sit one folder deep
 
     def count(self, s):
-        return s.count(f'href="{self.URL}"')
+        return s.count(f'href="{self.URL}"') + s.count('href="shop/"')
 
     def test_footer_link_for_every_placement(self):
         for where in ("menu", "golf", "footer", "home"):
             for f in ("index.html", "about/index.html"):
-                s = b.shop_link(f, PAGE, where)
-                self.assertIn("Member's Area</a></li><li>" + b.shop_a("Pro Shop Online") + "</li></ul></div>", s, (where, f))
+                pre = "../" if "/" in f else ""
+                s = b.shop_link(f, PAGE, where, pre)
+                self.assertIn("Member's Area</a></li><li>" + b.shop_a("Pro Shop Online", "", pre) + "</li></ul></div>", s, (where, f))
 
     def test_footer_only(self):
         s = b.shop_link("index.html", PAGE, "footer")
@@ -177,20 +179,20 @@ class ShopLinkTest(unittest.TestCase):
         self.assertEqual(s, PAGE.replace("</li></ul></div>", "</li><li>" + b.shop_a("Pro Shop Online") + "</li></ul></div>"))
 
     def test_menu_adds_top_menu_and_phone_menu(self):
-        s = b.shop_link("about/index.html", PAGE, "menu")
-        self.assertIn("<li>" + b.shop_a("Shop") + '</li><li><a href="../contact-us/">Contact Us</a></li></ul></nav>', s)
-        self.assertIn(b.shop_a("Shop") + '<a href="contact-us/">Contact Us</a><a class="btn btn-gold"', s)
+        s = b.shop_link("about/index.html", PAGE, "menu", "../")
+        self.assertIn("<li>" + b.shop_a("Shop", "", "../") + '</li><li><a href="../contact-us/">Contact Us</a></li></ul></nav>', s)
+        self.assertIn(b.shop_a("Shop", "", "../") + '<a href="contact-us/">Contact Us</a><a class="btn btn-gold"', s)
         self.assertEqual(self.count(s), 3)
         self.assertNotIn("shop-band", s)
         self.assertNotIn("sub-arrow", s)
 
     def test_golf_adds_dropdown_and_phone_menu(self):
-        s = b.shop_link("about/index.html", PAGE, "golf")
-        item = f'<li><a href="{self.URL}" target="_blank" rel="noopener">Pro Shop Online{b.NEW_TAB}{b.ARROW}</a></li></ul>'
+        s = b.shop_link("about/index.html", PAGE, "golf", "../")
+        item = f'<li><a href="{self.URL}">Pro Shop Online{b.ARROW}</a></li></ul>'
         self.assertIn('<li><a href="courses/">Courses</a></li>' + item, s)
-        self.assertIn('Course Gallery</a>' + b.shop_a("Pro Shop Online", "sub"), s)
+        self.assertIn('Course Gallery</a>' + b.shop_a("Pro Shop Online", "sub", "../"), s)
         self.assertEqual(self.count(s), 3)
-        self.assertNotIn(b.shop_a("Shop"), s)
+        self.assertNotIn(">Shop<", s)
 
     def test_home_band_only_on_home_page(self):
         s = b.shop_link("index.html", PAGE, "home")

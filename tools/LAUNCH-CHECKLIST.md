@@ -12,12 +12,12 @@ From the review on 2026-10-16 (CullenAI/Knowledge/Website-Review-2026-10-16.md, 
 
 ## In the build
 - [ ] Soft launch goes live with `LAUNCH = "soft"` in `tools/build.py`. Before DNS moves, check each line in `MEMBER_PIECES` (reservations stay `False` until Laura's settings are real).
-- [ ] Full launch, on the logo release date: set `LAUNCH = "full"`, rebuild, check the Shop link and the standing heron, then push.
+- [ ] Full launch, on the logo release date: set `LAUNCH = "full"`, rebuild, check the standing heron, then push.
 - [ ] Remove PREVIEW_HEAD's `noindex,nofollow` meta and the "Staff preview" pill.
 - [ ] Replace `robots.txt` (`Disallow: /`) with an allow plus a sitemap line, served from the domain root.
 - [ ] Stop injecting `edit-mode.js`, or keep it behind a separate staff-only preview build.
 - [ ] Remove the "Preview only" note on /members/ and the form stub in `site.js`.
-- [ ] Shop link: once Braeden opens the Shopify store (its storefront password page is off) and `shop.springlakesgolf.com` points at Shopify, change `SHOP_URL` in `tools/build.py` to `https://shop.springlakesgolf.com/` and rebuild.
+- [ ] Shop: `/shop/` is live in both forms (`SHOP_LIVE`). Before the site goes live, open the store link on `/shop/`: if it still shows the Shopify password page, set `SHOP_LIVE = False` and rebuild. Once Braeden opens the Shopify store (its storefront password page is off) and `shop.springlakesgolf.com` points at Shopify, change `SHOP_URL` in `tools/build.py` to `https://shop.springlakesgolf.com/` and rebuild.
 
 ## Cutover
 - [ ] Change only the `@` A records and the `www` CNAME. Leave MX, `mail`, `autodiscover` and the TXT records alone.

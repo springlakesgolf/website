@@ -24,6 +24,11 @@ MEMBER_PIECES = {
     "renewal_form": True,    # the renewal form under "Renew your membership" (posts to INQUIRY_EXEC as form "renewal"). Off keeps the dates and
                              # a call-the-clubhouse line.
 }
+# Online pro shop (Braeden on Slack, 2026-12-11: "shopify is updated ... just on the website"). This replaces the
+# 2026-11-20 soft launch call (no Shop until the logo release): True puts Shop in the top menu, phone menu and footer,
+# all leading to the /shop/ page, whose button opens the Shopify store (SHOP_URL below). Applies in both forms.
+# Set it to False if the store is still behind its Shopify password when the site goes live.
+SHOP_LIVE = True
 
 # Link preview card (og: tags) on every built page, so a shared link shows the page's title, description and
 # a photo. Facebook, iMessage and the rest need absolute https addresses, so SITE_URL is where this build is
@@ -531,36 +536,67 @@ SHOP_CSS = """
 .shop-band p{color:var(--muted);font-size:1.02rem;margin:.6rem 0 0;max-width:520px}
 @media(max-width:520px){.shop-band .btn{width:100%;justify-content:center}}
 """
+# /shop/ page (2026-12-11): the words and the one button on the left, the pro shop photo on the right; on a phone
+# the words and button come first. The three facts sit on gold hairlines; their labels are navy (gold text on white
+# is under 4.5 to 1).
+SHOP_PAGE_CSS = """
+.shop-intro{padding-top:clamp(24px,2.4vw,32px);padding-bottom:clamp(48px,5vw,72px)}
+.shop-intro .split{align-items:start}
+.page-hero.shop-hero{min-height:40vh;padding-bottom:36px}
+.page-hero.shop-hero::after{background:linear-gradient(180deg,rgba(31,39,64,.5) 0%,rgba(31,39,64,.48) 40%,rgba(31,39,64,.86) 100%)}
+.page-hero.shop-hero .eyebrow{color:var(--gold-soft,#cdb155);text-shadow:0 1px 3px rgba(20,26,45,.9),0 0 18px rgba(20,26,45,.75)}
+.shop-intro h2{font-size:clamp(2.2rem,4.4vw,3.2rem);margin:0 0 .8rem}
+.shop-intro .lead-text{margin:0;color:var(--ink)}
+.shop-facts{list-style:none;margin:1.1rem 0 1.4rem;padding:0;border-top:1px solid rgba(184,154,45,.55)}
+.shop-facts li{display:grid;grid-template-columns:9.5rem 1fr;gap:2px 20px;padding:8px 0;border-bottom:1px solid rgba(184,154,45,.55)}
+.shop-facts b{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);font-weight:700;padding-top:4px}
+.shop-facts span{color:var(--ink)}
+.shop-facts a{color:var(--navy);font-weight:600;white-space:nowrap}
+.shop-note{font-size:1.0625rem;color:var(--navy);margin:.9rem 0 0}
+.shop-intro .figure-frame{aspect-ratio:4/3;background:var(--cream,#f7f5ef);box-shadow:none}
+.shop-intro .figure-wrap{margin-top:.4rem}
+.shop-intro .figure-wrap{order:1}
+@media(max-width:600px){.page-hero.shop-hero{min-height:30vh;padding-bottom:28px}.page-hero.shop-hero .container{padding-top:56px}.shop-facts{margin-bottom:1.1rem}.shop-facts li{grid-template-columns:1fr}.shop-intro .btn{width:100%;justify-content:center}}
+"""
+# Large text (200 percent zoom on a phone, a viewport about 195 px wide): the heron, the wordmark and the menu button
+# no longer fit, so the header scrolled sideways and pushed the menu button off screen (member test, 2026-12-11).
+# Below 360 px the wordmark stays for screen readers but leaves the row, and the heron and the menu button stay.
+# The footer lockup wraps and the home page title shrinks with the screen, so nothing scrolls sideways (member test round 2).
+NARROW_CSS = """
+@media(max-width:359px){.nav .brand{margin-right:0;gap:0;padding-left:0}.nav .brand .wordmark{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.f-lock{flex-wrap:wrap}.f-lock .wordmark,.f-lock .wordmark-sub{white-space:normal;letter-spacing:.1em}.footer a{overflow-wrap:anywhere}.stats .container{grid-template-columns:1fr}.hero h1:is(.hero-title){font-size:12.5vw;letter-spacing:.06em}}
+"""
 # a seventh top-menu item needs about 1100px on one line, so below that the menu button takes over
 SHOP_MENU_CSS = """
 .nav-links>li>a{white-space:nowrap}
 @media(max-width:1120px){.nav-links,.nav-cta .btn:not(.menu-toggle){display:none}.menu-toggle{display:flex}}
 """
 
-def shop_a(label, cls=""):
+def shop_a(label, cls="", prefix=""):
+    """A link to the /shop/ page (same tab). prefix is the page's way back to the site root ("" or "../")."""
     c = f' class="{cls}"' if cls else ""
-    return f'<a{c} href="{SHOP_URL}" target="_blank" rel="noopener">{label}{NEW_TAB}</a>'
+    return f'<a{c} href="{prefix}shop/">{label}</a>'
 
-def shop_link(f, s, where=None):
-    """Add the online pro shop link to one built page (after restyle, so the dropdown arrow is already in place)."""
+def shop_link(f, s, where=None, prefix=""):
+    """Add the online pro shop link to one built page (after restyle, so the dropdown arrow is already in place).
+    Every link goes to the /shop/ page; only that page's button leaves for the Shopify store."""
     where = where or SHOP_PLACEMENT
     assert where in ("menu", "golf", "footer", "home"), ("SLG_SHOP", where)
     def one(pat, rep, label, flags=0):
         nonlocal s
         s, n = re.subn(pat, rep, s, count=1, flags=flags)
         assert n == 1, (f, "shop link", label)
-    one(r'(Member.s Area</a></li>)(</ul></div>)', r"\1<li>" + shop_a("Pro Shop Online") + r"</li>\2", "footer")
+    one(r'(Member.s Area</a></li>)(</ul></div>)', r"\1<li>" + shop_a("Pro Shop Online", "", prefix) + r"</li>\2", "footer")
     if where == "menu":
-        one(r'(<li><a href="[^"]*contact-us/"[^>]*>Contact Us</a></li></ul></nav>)', "<li>" + shop_a("Shop") + r"</li>\1", "top menu")
-        one(r'(<a href="[^"]*contact-us/"[^>]*>Contact Us</a><a class="btn btn-gold")', shop_a("Shop") + r"\1", "phone menu")
+        one(r'(<li><a href="[^"]*contact-us/"[^>]*>Contact Us</a></li></ul></nav>)', "<li>" + shop_a("Shop", "", prefix) + r"</li>\1", "top menu")
+        one(r'(<a href="[^"]*contact-us/"[^>]*>Contact Us</a><a class="btn btn-gold")', shop_a("Shop", "", prefix) + r"\1", "phone menu")
     elif where == "golf":
-        item = f'<li><a href="{SHOP_URL}" target="_blank" rel="noopener">Pro Shop Online{NEW_TAB}{ARROW}</a></li>'
+        item = f'<li><a href="{prefix}shop/">Pro Shop Online{ARROW}</a></li>'
         one(r'(<ul class="submenu">.*?)(</ul>)', r"\1" + item.replace("\\", "\\\\") + r"\2", "Golf dropdown", re.S)
-        one(r'(<a class="sub" href="[^"]*course-gallery/"[^>]*>Course Gallery</a>)', r"\1" + shop_a("Pro Shop Online", "sub"), "phone menu")
+        one(r'(<a class="sub" href="[^"]*course-gallery/"[^>]*>Course Gallery</a>)', r"\1" + shop_a("Pro Shop Online", "sub", prefix), "phone menu")
     elif where == "home" and f == "index.html":
         band = ('<section class="bg-cream shop-band"><div class="container shop-band-in"><div><span class="eyebrow">Pro Shop</span>'
                 '<h2>The Pro Shop, Online</h2><p>The Spring Lakes pro shop has its own online store.</p></div>'
-                + shop_a("Visit the shop", "btn btn-navy") + '</div></section>')
+                + shop_a("Visit the shop", "btn btn-navy", prefix) + '</div></section>')
         one(r'(</section>)(</main>)', r"\1" + band + r"\2", "home band")
     return s
 
@@ -649,7 +685,9 @@ def build():
         s, n = re.subn(r'href="([^"]*)golf-camps/"([^>]*)>Junior Golf', r'href="\1junior-golf/"\2>Junior Golf', s)
         assert n == 3, (f, "Junior Golf links", n)
         s = restyle(s)
-        if not SOFT: s = shop_link(f, s)  # the Shop is not live at the soft launch
+        if SHOP_LIVE: s = shop_link(f, s, prefix=prefix)  # Shop: menu, phone menu and footer to /shop/
+        # at 200 percent text the club email breaks before the @, not mid-word (member test, 2026-12-11)
+        s = s.replace(f">{CLUB_EMAIL}</a>", f">{CLUB_EMAIL.replace('@', '<wbr>@')}</a>")
         s, n = re.subn(r'<li><a href="[^"]*events-spring-lakes/"[^>]*>Events</a></li>|<a href="[^"]*events-spring-lakes/">Events</a>', "", s)
         assert n == 3, (f, "events links", n)
         s, n = re.subn(r'(<a class="btn btn-gold" href="[^"]*members/)(">Book a tee time</a>)', r"\1#book\2", s)
@@ -657,7 +695,7 @@ def build():
         s = staff_edits(f"{slug}/index.html" if slug else "index.html", s)
         for bad in ("—", "–", "SLGC2026", "Renewal-Form.pdf", "Member-Calendar.pdf", "b-num", "Winter-", "Golf Camps",
                     "Restaurant-Menu.pdf", "Wine-List.pdf", *NOT_MARKS,
-                    *((SHOP_URL, "Pro Shop Online") if SOFT else ())):
+                    SHOP_URL, *(() if SHOP_LIVE else ("Pro Shop Online", "shop/"))):
             assert bad not in s, (f, bad)
         dest = OUT/slug/"index.html" if slug else OUT/"index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -671,6 +709,7 @@ def build():
         (OUT/"assets/js/dining-staff.js").write_text(nodash("staff.js"))
     junior_pages()
     legal_pages()
+    if SHOP_LIVE: shop_page()
     # the live /tournaments/ page is leftover template copy, and events are members only (E12): both old
     # addresses keep working and land on the events section of the Member's Area
     stub_to = "../members/" if HIDE_MEMBER_EVENTS else "../members/#events"  # lite form has no events section to land on
@@ -693,9 +732,9 @@ def build():
     js.write_text(t + MOTION_JS)
     # June CSS: the mobile .btn padding squeezed the menu icon to 4px wide
     css = OUT/"assets/css/style.css"
-    shop_css = "" if SOFT else SHOP_CSS + (SHOP_MENU_CSS if SHOP_PLACEMENT == "menu" else "")
+    shop_css = SHOP_CSS + SHOP_PAGE_CSS + (SHOP_MENU_CSS if SHOP_PLACEMENT == "menu" else "") if SHOP_LIVE else ""
     css.write_text(photos.css(css.read_text() + "\n.btn.menu-toggle{padding:8px;gap:0}.menu-toggle svg{flex-shrink:0}\n.hp{position:absolute;left:-9999px}\n" + WEEK_CSS + NAV_CSS + SR_CSS + HERO_H1_CSS
-                              + ("" if SOFT else HERON_CSS) + JUNIOR_CSS + HOME_ACADEMY_CSS + IMG_CSS + MOTION_CSS + LEGAL_CSS + shop_css) + MIN_SIZE_CSS)
+                              + ("" if SOFT else HERON_CSS) + JUNIOR_CSS + HOME_ACADEMY_CSS + IMG_CSS + MOTION_CSS + LEGAL_CSS + shop_css + NARROW_CSS) + MIN_SIZE_CSS)
     shutil.copy(OUT/"tools/members/weather.js", OUT/"assets/js/weather.js")
     shutil.copy(OUT/"tools/forms/inquiry.js", OUT/"assets/js/inquiry.js")
     if exec_url:
@@ -964,7 +1003,7 @@ def junior_pages():
     for f, s in pages.items():
         s = staff_edits(f, s)
         for bad in ("—", "–", "$", "SLGC2026", *NOT_MARKS, "camp-2027-flyer", "Golf Camps",
-                    *((SHOP_URL, "Pro Shop Online") if SOFT else ())):
+                    SHOP_URL, *(() if SHOP_LIVE else ("Pro Shop Online", "shop/"))):
             assert bad not in s, (f, bad)
         (OUT/f).parent.mkdir(parents=True, exist_ok=True)
         (OUT/f).write_text(s)
@@ -1065,10 +1104,54 @@ def legal_pages():
         s = camps_based_page(base, h1, desc, "Spring Lakes Golf Club", h1, f'<a href="../">Home</a> &nbsp;/&nbsp; {h1}', main)
         s = re.sub(r'<link rel="canonical"[^>]*>', "", s)
         for bad in ("—", "–", "$", "enquiry", "SLGC2026", *NOT_MARKS, "Piccione", "Pacas", "Golf Camps",
-                    *((SHOP_URL, "Pro Shop Online") if SOFT else ())):
+                    SHOP_URL, *(() if SHOP_LIVE else ("Pro Shop Online", "shop/"))):
             assert bad not in s, (slug, bad)
         (OUT/slug).mkdir(exist_ok=True)
         (OUT/slug/"index.html").write_text(s)
+
+def shop_main():
+    """The /shop/ page's main: what the online store is and one button to it (same tab, so a phone's back button
+    returns here). No products or prices: the store holds those."""
+    facts = (("In the store", "Golf apparel, shoes and accessories from the pro shop."),
+             ("Pick up or ship", "Pick up your order at the pro shop, or have it shipped to you."),
+             ("Questions", 'Call the pro shop at <a href="tel:9056403633">905-640-3633</a> and our team will help.'))
+    items = "".join(f"<li><b>{k}</b><span>{v}</span></li>" for k, v in facts)
+    return ('<section class="shop-intro"><div class="container split">'
+            '<div class="reveal"><span class="eyebrow">Order online</span><h2>The pro shop, online</h2>'
+            '<p class="lead-text">Shop the Spring Lakes pro shop from home, any time.</p>'
+            f'<ul class="shop-facts">{items}</ul>'
+            f'<a class="btn btn-gold" href="{SHOP_URL}">Visit the online store</a>'
+            '<p class="shop-note">This opens our online store.</p></div>'
+            '<div class="figure-wrap reveal d1"><div class="figure-frame">'
+            '<img src="../assets/img/sl26-proshop-gardens.webp" width="2000" height="1334" '
+            'alt="The Spring Lakes pro shop, its porch hung with flower baskets above the gardens" decoding="async">'
+            '</div></div></div></section>')
+
+def shop_page():
+    """/shop/, made from the finished camps page like the legal pages: same header and footer, the pro shop path
+    photo in the hero, no lessons band, no photo picker slot. Its own Shop menu link is marked as the current page."""
+    base = (OUT/"golf-camps/index.html").read_text()
+    base, n = re.subn(r'</main><section class="cta-band[^"]*">.*?</section>(?=<footer)', "</main>", base, count=1, flags=re.S)
+    assert n == 1, ("shop page", "camps lessons band")
+    base = base.replace(' aria-current="page"', "")
+    base, n = re.subn(r'(<div class="ph-bg">)<img [^>]*data-photo="golf-camps:[^"]*"[^>]*>',
+                      lambda m: m.group(1) + '<img src="../assets/img/sl26-proshop-path.webp" width="2000" height="1333" '
+                      'alt="Two golfers walking up the path to the Spring Lakes pro shop" fetchpriority="high" style="object-position:46% 58%">',
+                      base, count=1)
+    assert n == 1, ("shop page", "hero photo", n)
+    s = camps_based_page(base, "Shop", "The Spring Lakes pro shop online: golf apparel, shoes and accessories, with pick up at the pro shop or shipping.",
+                         "Pro Shop Online", "Shop", '<a href="../">Home</a> &nbsp;/&nbsp; Shop', shop_main())
+    s = re.sub(r'<link rel="canonical"[^>]*>', "", s)
+    s, n = re.subn(r'<section class="page-hero"', '<section class="page-hero shop-hero"', s, count=1)
+    assert n == 1, ("shop page", "hero class", n)  # a deeper shade: the garden photo is brighter than the others
+    s, n = re.subn(r'<a href="\.\./shop/">Shop</a>', '<a href="../shop/" aria-current="page">Shop</a>', s)
+    assert n == (2 if SHOP_PLACEMENT == "menu" else 0), ("shop page", "current page marks", n)
+    s = staff_edits("shop/index.html", s)
+    assert s.count(SHOP_URL) == 1, ("shop page", "one store link")
+    for bad in ("—", "–", "$", "enquiry", "SLGC2026", *NOT_MARKS, "Piccione", "Pacas", "Golf Camps", "target=\"_blank\" rel=\"noopener\">Visit"):
+        assert bad not in s, ("shop", bad)
+    (OUT/"shop").mkdir(exist_ok=True)
+    (OUT/"shop/index.html").write_text(s)
 
 # pages built without the site footer: the old-address redirect stubs
 NO_FOOTER = {"tournaments/index.html", "events-spring-lakes/index.html"}
