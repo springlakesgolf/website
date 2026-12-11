@@ -64,7 +64,7 @@ def slots(hero):
             ("course-south.webp", "south-sunset", "m", None, "50% 50%", "50% 50%"),
         ],
         "golf-academy": [("g05.webp", "academy-panel.webp", "", None, "50% 35%", "70% 50%")],
-        "golf-camps": [("g26.webp", "camp-range", "", None, "50% 30%", "55% 50%")],
+        "golf-camps": [("g26.webp", "camp-range", "", None, "50% 30%", "75% 50%")],  # phone 75%: crouching camper out of the eyebrow and H1 (design review 2026-12-11)
         "memberships": [("g15.webp", "clubhouse-green", "", None, "50% 42%", "52% 50%")],
         "contact-us": [("g04.webp", "clubhouse-aerial", "", None, "50% 55%", "58% 50%")],
         "food-beverage": [
