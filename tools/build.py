@@ -577,7 +577,7 @@ def marks(s):
 def build():
     if OUT.joinpath("index.html").exists():
         for p in OUT.iterdir():
-            if p.name not in {".git", ".github", ".gitignore", ".impeccable", ".superpowers", "README.md", "PRODUCT.md", "DESIGN.md", "PHOTO-REFRESH.md", "tools", ".claude"}:
+            if p.name not in {".git", ".github", ".gitignore", ".impeccable", ".superpowers", "README.md", "PRODUCT.md", "DESIGN.md", "PHOTO-REFRESH.md", "tools", ".claude", ".design"}:
                 shutil.rmtree(p) if p.is_dir() else p.unlink()
     old_heron = () if SOFT else ("heron-gold.png", "heron-navy.png")
     shutil.copytree(SRC/"assets", OUT/"assets", ignore=shutil.ignore_patterns(".DS_Store", "video", "camp-2026.webp", *old_heron, *PRIVATE_DOCS, *RETIRED_DOCS))

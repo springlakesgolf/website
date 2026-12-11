@@ -33,7 +33,8 @@ HEROES = {
     "E": ("property-sky", "30% 40%", "55% 50%"),
 }
 # alt text for files that are not in manifest.py
-FILE_ALT = {"hero-aerial.jpg": "Spring Lakes from the air in autumn, with the island green, ponds and fairways"}
+FILE_ALT = {"hero-aerial.jpg": "Spring Lakes from the air in autumn, with the island green, ponds and fairways",
+            "academy-panel.webp": "", "academy-panel-card.webp": ""}  # Academy: navy panel with Damascus contour lines, decorative so empty alt
 
 def src(pid, size=""):
     """The web file for a photo id, or the file itself when the id is a file name."""
@@ -53,8 +54,8 @@ def slots(hero):
             ("course-north.webp", "golden-fairways", "m", None, "50% 50%", "50% 50%"),  # North and South: Club Championship evening drone flight, same light as the East (Cullen 2026-12-10)
             ("course-south.webp", "south-sunset", "m", None, "50% 50%", "50% 50%"),
             ("g25.webp", "clubhouse-fountain", "m", None, "0% 40%", "0% 40%"),  # clubhouse and dining teaser: the real clubhouse, never a proshop-* photo
-            ("g05.webp", "coach-watching", "m", None, "50% 15%", "50% 15%"),
-            ("g26.webp", "bunker-blue-sky", "m", None, "50% 55%", "50% 55%"),
+            ("g05.webp", "academy-panel-card.webp", "m", None, "50% 50%", "50% 50%"),  # Academy card: navy Damascus panel, Cullen picked option A 2026-12-10 (no photo, no PGA/TPI marks)
+            ("g26.webp", "coach-watching", "m", None, "50% 15%", "50% 15%"),  # Junior Golf card: coach watching a junior (Cullen 2026-12-10)
         ],
         "golf": [
             ("golf-aerial.jpg", golf, "", None, "50% 55%" if golf == "property-wide" else "50% 30%", "56% 50%" if golf == "property-wide" else "36% 50%"),
@@ -62,7 +63,7 @@ def slots(hero):
             ("course-north.webp", "golden-fairways", "m", None, "50% 50%", "50% 50%"),  # North and South: Club Championship evening drone flight, same light as the East (Cullen 2026-12-10)
             ("course-south.webp", "south-sunset", "m", None, "50% 50%", "50% 50%"),
         ],
-        "golf-academy": [("g05.webp", "coach-grip", "", None, "50% 28%", "50% 50%")],
+        "golf-academy": [("g05.webp", "academy-panel.webp", "", None, "50% 35%", "70% 50%")],
         "golf-camps": [("g26.webp", "camp-range", "", None, "50% 30%", "55% 50%")],
         "memberships": [("g15.webp", "clubhouse-green", "", None, "50% 42%", "52% 50%")],
         "contact-us": [("g04.webp", "clubhouse-aerial", "", None, "50% 55%", "58% 50%")],

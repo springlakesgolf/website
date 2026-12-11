@@ -136,12 +136,6 @@
     "group": "drone"
    },
    {
-    "id": "aerial-sunset-bunkers",
-    "file": "sl26-aerial-sunset-bunkers-t.webp",
-    "alt": "Sunset light over bunkers and fairways, seen from the air",
-    "group": "drone"
-   },
-   {
     "id": "aerial-morning-clubhouse",
     "file": "sl26-aerial-morning-clubhouse-t.webp",
     "alt": "The clubhouse and surrounding greens on a summer morning, seen from above",
@@ -325,12 +319,6 @@
     "id": "aerial-greens-ponds",
     "file": "sl26-aerial-greens-ponds-t.webp",
     "alt": "Greens, ponds and cart paths across Spring Lakes, seen from the air",
-    "group": "drone"
-   },
-   {
-    "id": "aerial-sunset-bunkers",
-    "file": "sl26-aerial-sunset-bunkers-t.webp",
-    "alt": "Sunset light over bunkers and fairways, seen from the air",
     "group": "drone"
    },
    {
@@ -1312,9 +1300,1179 @@
     "group": "drone"
    },
    {
-    "id": "aerial-sunset-bunkers",
-    "file": "sl26-aerial-sunset-bunkers-t.webp",
-    "alt": "Sunset light over bunkers and fairways, seen from the air",
+    "id": "aerial-morning-clubhouse",
+    "file": "sl26-aerial-morning-clubhouse-t.webp",
+    "alt": "The clubhouse and surrounding greens on a summer morning, seen from above",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-pond-paths",
+    "file": "sl26-aerial-pond-paths-t.webp",
+    "alt": "A pond and winding cart paths beside the clubhouse, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-horizon",
+    "file": "sl26-aerial-horizon-t.webp",
+    "alt": "The course stretching to the horizon under an evening sky, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-midday-clubhouse",
+    "file": "sl26-aerial-midday-clubhouse-t.webp",
+    "alt": "The clubhouse and greens on a bright summer day, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-green-bunkers",
+    "file": "sl26-aerial-green-bunkers-t.webp",
+    "alt": "A green ringed by bunkers near the clubhouse, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-evening-low",
+    "file": "sl26-aerial-evening-low-t.webp",
+    "alt": "Evening light over the clubhouse grounds and fairways, seen low from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-fairway-rows",
+    "file": "sl26-aerial-fairway-rows-t.webp",
+    "alt": "Parallel fairways lined with trees, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-clubhouse-tall",
+    "file": "sl26-aerial-clubhouse-tall-t.webp",
+    "alt": "The clubhouse, greens and bunkers seen from high above",
+    "group": "drone"
+   }
+  ]
+ },
+ "home:course-north": {
+  "label": "Home page, North Course card",
+  "current": "sl26-golden-fairways-m.webp",
+  "options": [
+   {
+    "id": "bunker-blue-sky",
+    "file": "sl26-bunker-blue-sky-t.webp",
+    "alt": "A bunker and fairway under a blue summer sky",
+    "group": "land"
+   },
+   {
+    "id": "green-big-sky",
+    "file": "sl26-green-big-sky-t.webp",
+    "alt": "A green on the East Course under a big summer sky",
+    "group": "land"
+   },
+   {
+    "id": "storm-fairway",
+    "file": "sl26-storm-fairway-t.webp",
+    "alt": "Storm clouds building over a fairway",
+    "group": "land"
+   },
+   {
+    "id": "bunker-big-sky",
+    "file": "sl26-bunker-big-sky-t.webp",
+    "alt": "A greenside bunker under a wide sky",
+    "group": "land"
+   },
+   {
+    "id": "pond-pines",
+    "file": "sl26-pond-pines-t.webp",
+    "alt": "A pond edged with reeds and tall pines",
+    "group": "land"
+   },
+   {
+    "id": "flag-green-pond",
+    "file": "sl26-flag-green-pond-t.webp",
+    "alt": "A Canada flag on a green beside a pond",
+    "group": "land"
+   },
+   {
+    "id": "pond-reflection",
+    "file": "sl26-pond-reflection-t.webp",
+    "alt": "Golfers on a green, reflected in a pond",
+    "group": "land"
+   },
+   {
+    "id": "fescue",
+    "file": "sl26-fescue-t.webp",
+    "alt": "Tall fescue in front of a line of spruce",
+    "group": "land"
+   },
+   {
+    "id": "swan",
+    "file": "sl26-swan-t.webp",
+    "alt": "A swan on one of the ponds",
+    "group": "land"
+   },
+   {
+    "id": "sun-rays",
+    "file": "sl26-sun-rays-t.webp",
+    "alt": "Sun rays breaking through storm cloud over a fairway",
+    "group": "land"
+   },
+   {
+    "id": "green-bunker",
+    "file": "sl26-green-bunker-t.webp",
+    "alt": "A green and bunker framed by maples",
+    "group": "land"
+   },
+   {
+    "id": "pond-channel",
+    "file": "sl26-pond-channel-t.webp",
+    "alt": "A quiet channel of water between reeds and willows",
+    "group": "land"
+   },
+   {
+    "id": "fairway-summer-trees",
+    "file": "sl26-fairway-summer-trees-t.webp",
+    "alt": "A wide fairway under a summer sky with trees in the distance",
+    "group": "land"
+   },
+   {
+    "id": "fairway-blue-sky",
+    "file": "sl26-fairway-blue-sky-t.webp",
+    "alt": "A freshly mown fairway under a deep blue sky",
+    "group": "land"
+   },
+   {
+    "id": "bunker-green-wide",
+    "file": "sl26-bunker-green-wide-t.webp",
+    "alt": "A large greenside bunker in front of a green",
+    "group": "land"
+   },
+   {
+    "id": "green-sprinkler",
+    "file": "sl26-green-sprinkler-t.webp",
+    "alt": "A sprinkler misting a green edged with tall grass",
+    "group": "land"
+   },
+   {
+    "id": "pond-green-spruce",
+    "file": "sl26-pond-green-spruce-t.webp",
+    "alt": "A green beyond a pond with spruce trees behind",
+    "group": "land"
+   },
+   {
+    "id": "maples-shade",
+    "file": "sl26-maples-shade-t.webp",
+    "alt": "Golfers in the shade of big maples beside a fairway",
+    "group": "land"
+   },
+   {
+    "id": "fairway-fescue-edge",
+    "file": "sl26-fairway-fescue-edge-t.webp",
+    "alt": "A golfer walking a fairway framed by tall fescue",
+    "group": "land"
+   },
+   {
+    "id": "pond-reeds-wide",
+    "file": "sl26-pond-reeds-wide-t.webp",
+    "alt": "Reeds and still water in front of a distant green",
+    "group": "land"
+   },
+   {
+    "id": "canada-flag-spruce",
+    "file": "sl26-canada-flag-spruce-t.webp",
+    "alt": "A Canada flag on a green in front of tall spruce",
+    "group": "land"
+   },
+   {
+    "id": "maple-green",
+    "file": "sl26-maple-green-t.webp",
+    "alt": "A broad maple beside a green on a summer day",
+    "group": "land"
+   },
+   {
+    "id": "fairway-spruce-line",
+    "file": "sl26-fairway-spruce-line-t.webp",
+    "alt": "A fairway lined with spruce trees",
+    "group": "land"
+   },
+   {
+    "id": "fairway-cloud-sky",
+    "file": "sl26-fairway-cloud-sky-t.webp",
+    "alt": "A golfer on a fairway under a blue sky with white clouds",
+    "group": "land"
+   },
+   {
+    "id": "green-spruce-wide",
+    "file": "sl26-green-spruce-wide-t.webp",
+    "alt": "A wide green with a line of spruce behind it",
+    "group": "land"
+   },
+   {
+    "id": "canada-flag-green",
+    "file": "sl26-canada-flag-green-t.webp",
+    "alt": "A Canada flag on a green with a tall spruce behind",
+    "group": "land"
+   },
+   {
+    "id": "green-summer-clouds",
+    "file": "sl26-green-summer-clouds-t.webp",
+    "alt": "Golfers on a green under summer clouds",
+    "group": "land"
+   },
+   {
+    "id": "fairway-bunkers-blue",
+    "file": "sl26-fairway-bunkers-blue-t.webp",
+    "alt": "Two golfers walking up a fairway between bunkers under a blue sky",
+    "group": "land"
+   },
+   {
+    "id": "green-trees-sunny",
+    "file": "sl26-green-trees-sunny-t.webp",
+    "alt": "A sunny green surrounded by leafy trees",
+    "group": "land"
+   },
+   {
+    "id": "pond-reeds-green",
+    "file": "sl26-pond-reeds-green-t.webp",
+    "alt": "Reeds along a pond with a green beyond",
+    "group": "land"
+   },
+   {
+    "id": "green-wildflowers",
+    "file": "sl26-green-wildflowers-t.webp",
+    "alt": "Two golfers on a green behind a fringe of wildflowers",
+    "group": "land"
+   },
+   {
+    "id": "bunker-carts-trees",
+    "file": "sl26-bunker-carts-trees-t.webp",
+    "alt": "A bunker in the foreground with carts and tall trees beyond",
+    "group": "land"
+   },
+   {
+    "id": "tree-frame-green",
+    "file": "sl26-tree-frame-green-t.webp",
+    "alt": "A green framed by the branches of a large tree",
+    "group": "land"
+   },
+   {
+    "id": "green-copper-beech",
+    "file": "sl26-green-copper-beech-t.webp",
+    "alt": "A green with a copper beech and spruce behind it",
+    "group": "land"
+   },
+   {
+    "id": "maples-tee",
+    "file": "sl26-maples-tee-t.webp",
+    "alt": "Maples beside a tee box on a summer day",
+    "group": "land"
+   },
+   {
+    "id": "green-leafy-trees",
+    "file": "sl26-green-leafy-trees-t.webp",
+    "alt": "A green tucked among leafy trees",
+    "group": "land"
+   },
+   {
+    "id": "pond-reeds-spruce",
+    "file": "sl26-pond-reeds-spruce-t.webp",
+    "alt": "A pond lined with reeds and spruce",
+    "group": "land"
+   },
+   {
+    "id": "bunker-edge-tall",
+    "file": "sl26-bunker-edge-tall-t.webp",
+    "alt": "The curved edge of a bunker under a bright sky",
+    "group": "land"
+   },
+   {
+    "id": "bunker-trees-cart",
+    "file": "sl26-bunker-trees-cart-t.webp",
+    "alt": "A bunker in front of tall trees with a cart in the distance",
+    "group": "land"
+   },
+   {
+    "id": "green-blue-sky-trees",
+    "file": "sl26-green-blue-sky-trees-t.webp",
+    "alt": "A green under a blue sky with tall trees around it",
+    "group": "land"
+   },
+   {
+    "id": "fairway-trees-sunny",
+    "file": "sl26-fairway-trees-sunny-t.webp",
+    "alt": "Golfers on a sunny fairway between leafy trees",
+    "group": "land"
+   },
+   {
+    "id": "green-tall-grass",
+    "file": "sl26-green-tall-grass-t.webp",
+    "alt": "A green beyond a band of tall grass",
+    "group": "land"
+   },
+   {
+    "id": "pond-green-spruce-2",
+    "file": "sl26-pond-green-spruce-2-t.webp",
+    "alt": "A green across a pond with spruce behind",
+    "group": "land"
+   },
+   {
+    "id": "pond-reeds-golfers",
+    "file": "sl26-pond-reeds-golfers-t.webp",
+    "alt": "Golfers beyond a pond and reeds",
+    "group": "land"
+   },
+   {
+    "id": "pond-wild-edge",
+    "file": "sl26-pond-wild-edge-t.webp",
+    "alt": "A pond with wild grasses along its edge",
+    "group": "land"
+   },
+   {
+    "id": "ball-on-green",
+    "file": "sl26-ball-on-green-t.webp",
+    "alt": "A golf ball resting on a green",
+    "group": "land"
+   },
+   {
+    "id": "cart-path-bend",
+    "file": "sl26-cart-path-bend-t.webp",
+    "alt": "A cart path curving past a fairway and trees",
+    "group": "land"
+   },
+   {
+    "id": "canada-flag-pines",
+    "file": "sl26-canada-flag-pines-t.webp",
+    "alt": "A Canada flag on a green under tall pines",
+    "group": "land"
+   },
+   {
+    "id": "green-shrubs",
+    "file": "sl26-green-shrubs-t.webp",
+    "alt": "A green behind leafy shrubs on a summer day",
+    "group": "land"
+   },
+   {
+    "id": "canada-flag-fairway",
+    "file": "sl26-canada-flag-fairway-t.webp",
+    "alt": "A Canada flag on a green at the end of a fairway",
+    "group": "land"
+   },
+   {
+    "id": "canada-flag-bunker",
+    "file": "sl26-canada-flag-bunker-t.webp",
+    "alt": "A Canada flag on a green beyond a bunker",
+    "group": "land"
+   },
+   {
+    "id": "big-maple",
+    "file": "sl26-big-maple-t.webp",
+    "alt": "Golfers under a big maple beside a fairway",
+    "group": "land"
+   },
+   {
+    "id": "canada-flag-pond",
+    "file": "sl26-canada-flag-pond-t.webp",
+    "alt": "A Canada flag on a green beside a pond",
+    "group": "land"
+   },
+   {
+    "id": "fairway-old-trees",
+    "file": "sl26-fairway-old-trees-t.webp",
+    "alt": "A cart path winding past old trees and tall grass",
+    "group": "land"
+   },
+   {
+    "id": "rough-trees",
+    "file": "sl26-rough-trees-t.webp",
+    "alt": "Tall trees beyond the rough on a summer day",
+    "group": "land"
+   },
+   {
+    "id": "lone-tree-fairway",
+    "file": "sl26-lone-tree-fairway-t.webp",
+    "alt": "A lone shade tree on a wide fairway",
+    "group": "land"
+   },
+   {
+    "id": "fairway-tree-shade",
+    "file": "sl26-fairway-tree-shade-t.webp",
+    "alt": "A fairway seen from the shade of a tree",
+    "group": "land"
+   },
+   {
+    "id": "pond-through-spruce",
+    "file": "sl26-pond-through-spruce-t.webp",
+    "alt": "A pond seen through spruce branches",
+    "group": "land"
+   },
+   {
+    "id": "geese-fairway",
+    "file": "sl26-geese-fairway-t.webp",
+    "alt": "Geese walking across a fairway",
+    "group": "land"
+   },
+   {
+    "id": "cart-path-trees",
+    "file": "sl26-cart-path-trees-t.webp",
+    "alt": "A cart path winding under trees",
+    "group": "land"
+   },
+   {
+    "id": "pond-sky-reflection",
+    "file": "sl26-pond-sky-reflection-t.webp",
+    "alt": "Clouds reflected in a pond edged with reeds",
+    "group": "land"
+   },
+   {
+    "id": "white-chairs-close",
+    "file": "sl26-white-chairs-close-t.webp",
+    "alt": "Two white chairs on the grass in the shade",
+    "group": "land"
+   },
+   {
+    "id": "pond-spruce-blue",
+    "file": "sl26-pond-spruce-blue-t.webp",
+    "alt": "A blue pond seen past spruce branches",
+    "group": "land"
+   },
+   {
+    "id": "bunker-wide-trees",
+    "file": "sl26-bunker-wide-trees-t.webp",
+    "alt": "A wide bunker in front of a green and leafy trees",
+    "group": "land"
+   },
+   {
+    "id": "ducklings-pond",
+    "file": "sl26-ducklings-pond-t.webp",
+    "alt": "Ducklings swimming on a green pond",
+    "group": "land"
+   },
+   {
+    "id": "morning-ponds",
+    "file": "sl26-morning-ponds-t.webp",
+    "alt": "Morning light over two ponds, pines and bunkers at Spring Lakes, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "golden-flare",
+    "file": "sl26-golden-flare-t.webp",
+    "alt": "The sun setting over fairways and bunkers at Spring Lakes, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "property-wide",
+    "file": "sl26-property-wide-t.webp",
+    "alt": "Aerial view across Spring Lakes with the island green and the clubhouse",
+    "group": "drone"
+   },
+   {
+    "id": "property-sky",
+    "file": "sl26-property-sky-t.webp",
+    "alt": "The whole of Spring Lakes from high above, ponds and fairways under a wide sky",
+    "group": "drone"
+   },
+   {
+    "id": "dusk-fairway",
+    "file": "sl26-dusk-fairway-t.webp",
+    "alt": "Dusk over a fairway and bunkers, with the clubhouse in the trees",
+    "group": "drone"
+   },
+   {
+    "id": "island-green",
+    "file": "sl26-island-green-t.webp",
+    "alt": "The island green beside the clubhouse, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "clubhouse-aerial",
+    "file": "sl26-clubhouse-aerial-t.webp",
+    "alt": "The clubhouse and the island green from the air",
+    "group": "drone"
+   },
+   {
+    "id": "ponds-wide",
+    "file": "sl26-ponds-wide-t.webp",
+    "alt": "Wide aerial view of fairways, ponds and bunkers at Spring Lakes",
+    "group": "drone"
+   },
+   {
+    "id": "ponds-above",
+    "file": "sl26-ponds-above-t.webp",
+    "alt": "Two ponds, a green and winding cart paths seen from straight above",
+    "group": "drone"
+   },
+   {
+    "id": "south-sunset",
+    "file": "sl26-south-sunset-t.webp",
+    "alt": "Evening light over bunkers, fairways and a pond at Spring Lakes, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "figure-eight-pond",
+    "file": "sl26-figure-eight-pond-t.webp",
+    "alt": "A figure eight pond ringed by bunkers, seen from straight above",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-golden-haze",
+    "file": "sl26-aerial-golden-haze-t.webp",
+    "alt": "Evening haze over the fairways and bunkers of Spring Lakes, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-clubhouse-pond",
+    "file": "sl26-aerial-clubhouse-pond-t.webp",
+    "alt": "The clubhouse roof above a winding pond and fairways, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-hazy-wide",
+    "file": "sl26-aerial-hazy-wide-t.webp",
+    "alt": "A wide aerial view across the fairways in soft evening light",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-ponds-evening",
+    "file": "sl26-aerial-ponds-evening-t.webp",
+    "alt": "Ponds, bunkers and long tree shadows across Spring Lakes in the evening, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-fairways-shadow",
+    "file": "sl26-aerial-fairways-shadow-t.webp",
+    "alt": "Long evening shadows across fairways and ponds, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-golden-clubhouse",
+    "file": "sl26-aerial-golden-clubhouse-t.webp",
+    "alt": "Golden light over the clubhouse and the fairways around it, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-clubhouse-above",
+    "file": "sl26-aerial-clubhouse-above-t.webp",
+    "alt": "The clubhouse and nearby greens seen from straight above",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-ponds-trees",
+    "file": "sl26-aerial-ponds-trees-t.webp",
+    "alt": "Dark ponds and rows of trees between the fairways, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-sunset-low",
+    "file": "sl26-aerial-sunset-low-t.webp",
+    "alt": "Low evening sun over the fairways and white bunkers, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-clubhouse-golden",
+    "file": "sl26-aerial-clubhouse-golden-t.webp",
+    "alt": "The clubhouse and a ring of greens in evening light, seen from above",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-evening-glow",
+    "file": "sl26-aerial-evening-glow-t.webp",
+    "alt": "The evening glow across the course and the clubhouse, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-golden-mist",
+    "file": "sl26-aerial-golden-mist-t.webp",
+    "alt": "A golden mist over the fairways at the end of the day, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-greens-ponds",
+    "file": "sl26-aerial-greens-ponds-t.webp",
+    "alt": "Greens, ponds and cart paths across Spring Lakes, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-morning-clubhouse",
+    "file": "sl26-aerial-morning-clubhouse-t.webp",
+    "alt": "The clubhouse and surrounding greens on a summer morning, seen from above",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-pond-paths",
+    "file": "sl26-aerial-pond-paths-t.webp",
+    "alt": "A pond and winding cart paths beside the clubhouse, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-horizon",
+    "file": "sl26-aerial-horizon-t.webp",
+    "alt": "The course stretching to the horizon under an evening sky, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-midday-clubhouse",
+    "file": "sl26-aerial-midday-clubhouse-t.webp",
+    "alt": "The clubhouse and greens on a bright summer day, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-green-bunkers",
+    "file": "sl26-aerial-green-bunkers-t.webp",
+    "alt": "A green ringed by bunkers near the clubhouse, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-evening-low",
+    "file": "sl26-aerial-evening-low-t.webp",
+    "alt": "Evening light over the clubhouse grounds and fairways, seen low from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-fairway-rows",
+    "file": "sl26-aerial-fairway-rows-t.webp",
+    "alt": "Parallel fairways lined with trees, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-clubhouse-tall",
+    "file": "sl26-aerial-clubhouse-tall-t.webp",
+    "alt": "The clubhouse, greens and bunkers seen from high above",
+    "group": "drone"
+   }
+  ]
+ },
+ "home:course-south": {
+  "label": "Home page, South Course card",
+  "current": "sl26-south-sunset-m.webp",
+  "options": [
+   {
+    "id": "bunker-blue-sky",
+    "file": "sl26-bunker-blue-sky-t.webp",
+    "alt": "A bunker and fairway under a blue summer sky",
+    "group": "land"
+   },
+   {
+    "id": "green-big-sky",
+    "file": "sl26-green-big-sky-t.webp",
+    "alt": "A green on the East Course under a big summer sky",
+    "group": "land"
+   },
+   {
+    "id": "storm-fairway",
+    "file": "sl26-storm-fairway-t.webp",
+    "alt": "Storm clouds building over a fairway",
+    "group": "land"
+   },
+   {
+    "id": "bunker-big-sky",
+    "file": "sl26-bunker-big-sky-t.webp",
+    "alt": "A greenside bunker under a wide sky",
+    "group": "land"
+   },
+   {
+    "id": "pond-pines",
+    "file": "sl26-pond-pines-t.webp",
+    "alt": "A pond edged with reeds and tall pines",
+    "group": "land"
+   },
+   {
+    "id": "flag-green-pond",
+    "file": "sl26-flag-green-pond-t.webp",
+    "alt": "A Canada flag on a green beside a pond",
+    "group": "land"
+   },
+   {
+    "id": "pond-reflection",
+    "file": "sl26-pond-reflection-t.webp",
+    "alt": "Golfers on a green, reflected in a pond",
+    "group": "land"
+   },
+   {
+    "id": "fescue",
+    "file": "sl26-fescue-t.webp",
+    "alt": "Tall fescue in front of a line of spruce",
+    "group": "land"
+   },
+   {
+    "id": "swan",
+    "file": "sl26-swan-t.webp",
+    "alt": "A swan on one of the ponds",
+    "group": "land"
+   },
+   {
+    "id": "sun-rays",
+    "file": "sl26-sun-rays-t.webp",
+    "alt": "Sun rays breaking through storm cloud over a fairway",
+    "group": "land"
+   },
+   {
+    "id": "green-bunker",
+    "file": "sl26-green-bunker-t.webp",
+    "alt": "A green and bunker framed by maples",
+    "group": "land"
+   },
+   {
+    "id": "pond-channel",
+    "file": "sl26-pond-channel-t.webp",
+    "alt": "A quiet channel of water between reeds and willows",
+    "group": "land"
+   },
+   {
+    "id": "fairway-summer-trees",
+    "file": "sl26-fairway-summer-trees-t.webp",
+    "alt": "A wide fairway under a summer sky with trees in the distance",
+    "group": "land"
+   },
+   {
+    "id": "fairway-blue-sky",
+    "file": "sl26-fairway-blue-sky-t.webp",
+    "alt": "A freshly mown fairway under a deep blue sky",
+    "group": "land"
+   },
+   {
+    "id": "bunker-green-wide",
+    "file": "sl26-bunker-green-wide-t.webp",
+    "alt": "A large greenside bunker in front of a green",
+    "group": "land"
+   },
+   {
+    "id": "green-sprinkler",
+    "file": "sl26-green-sprinkler-t.webp",
+    "alt": "A sprinkler misting a green edged with tall grass",
+    "group": "land"
+   },
+   {
+    "id": "pond-green-spruce",
+    "file": "sl26-pond-green-spruce-t.webp",
+    "alt": "A green beyond a pond with spruce trees behind",
+    "group": "land"
+   },
+   {
+    "id": "maples-shade",
+    "file": "sl26-maples-shade-t.webp",
+    "alt": "Golfers in the shade of big maples beside a fairway",
+    "group": "land"
+   },
+   {
+    "id": "fairway-fescue-edge",
+    "file": "sl26-fairway-fescue-edge-t.webp",
+    "alt": "A golfer walking a fairway framed by tall fescue",
+    "group": "land"
+   },
+   {
+    "id": "pond-reeds-wide",
+    "file": "sl26-pond-reeds-wide-t.webp",
+    "alt": "Reeds and still water in front of a distant green",
+    "group": "land"
+   },
+   {
+    "id": "canada-flag-spruce",
+    "file": "sl26-canada-flag-spruce-t.webp",
+    "alt": "A Canada flag on a green in front of tall spruce",
+    "group": "land"
+   },
+   {
+    "id": "maple-green",
+    "file": "sl26-maple-green-t.webp",
+    "alt": "A broad maple beside a green on a summer day",
+    "group": "land"
+   },
+   {
+    "id": "fairway-spruce-line",
+    "file": "sl26-fairway-spruce-line-t.webp",
+    "alt": "A fairway lined with spruce trees",
+    "group": "land"
+   },
+   {
+    "id": "fairway-cloud-sky",
+    "file": "sl26-fairway-cloud-sky-t.webp",
+    "alt": "A golfer on a fairway under a blue sky with white clouds",
+    "group": "land"
+   },
+   {
+    "id": "green-spruce-wide",
+    "file": "sl26-green-spruce-wide-t.webp",
+    "alt": "A wide green with a line of spruce behind it",
+    "group": "land"
+   },
+   {
+    "id": "canada-flag-green",
+    "file": "sl26-canada-flag-green-t.webp",
+    "alt": "A Canada flag on a green with a tall spruce behind",
+    "group": "land"
+   },
+   {
+    "id": "green-summer-clouds",
+    "file": "sl26-green-summer-clouds-t.webp",
+    "alt": "Golfers on a green under summer clouds",
+    "group": "land"
+   },
+   {
+    "id": "fairway-bunkers-blue",
+    "file": "sl26-fairway-bunkers-blue-t.webp",
+    "alt": "Two golfers walking up a fairway between bunkers under a blue sky",
+    "group": "land"
+   },
+   {
+    "id": "green-trees-sunny",
+    "file": "sl26-green-trees-sunny-t.webp",
+    "alt": "A sunny green surrounded by leafy trees",
+    "group": "land"
+   },
+   {
+    "id": "pond-reeds-green",
+    "file": "sl26-pond-reeds-green-t.webp",
+    "alt": "Reeds along a pond with a green beyond",
+    "group": "land"
+   },
+   {
+    "id": "green-wildflowers",
+    "file": "sl26-green-wildflowers-t.webp",
+    "alt": "Two golfers on a green behind a fringe of wildflowers",
+    "group": "land"
+   },
+   {
+    "id": "bunker-carts-trees",
+    "file": "sl26-bunker-carts-trees-t.webp",
+    "alt": "A bunker in the foreground with carts and tall trees beyond",
+    "group": "land"
+   },
+   {
+    "id": "tree-frame-green",
+    "file": "sl26-tree-frame-green-t.webp",
+    "alt": "A green framed by the branches of a large tree",
+    "group": "land"
+   },
+   {
+    "id": "green-copper-beech",
+    "file": "sl26-green-copper-beech-t.webp",
+    "alt": "A green with a copper beech and spruce behind it",
+    "group": "land"
+   },
+   {
+    "id": "maples-tee",
+    "file": "sl26-maples-tee-t.webp",
+    "alt": "Maples beside a tee box on a summer day",
+    "group": "land"
+   },
+   {
+    "id": "green-leafy-trees",
+    "file": "sl26-green-leafy-trees-t.webp",
+    "alt": "A green tucked among leafy trees",
+    "group": "land"
+   },
+   {
+    "id": "pond-reeds-spruce",
+    "file": "sl26-pond-reeds-spruce-t.webp",
+    "alt": "A pond lined with reeds and spruce",
+    "group": "land"
+   },
+   {
+    "id": "bunker-edge-tall",
+    "file": "sl26-bunker-edge-tall-t.webp",
+    "alt": "The curved edge of a bunker under a bright sky",
+    "group": "land"
+   },
+   {
+    "id": "bunker-trees-cart",
+    "file": "sl26-bunker-trees-cart-t.webp",
+    "alt": "A bunker in front of tall trees with a cart in the distance",
+    "group": "land"
+   },
+   {
+    "id": "green-blue-sky-trees",
+    "file": "sl26-green-blue-sky-trees-t.webp",
+    "alt": "A green under a blue sky with tall trees around it",
+    "group": "land"
+   },
+   {
+    "id": "fairway-trees-sunny",
+    "file": "sl26-fairway-trees-sunny-t.webp",
+    "alt": "Golfers on a sunny fairway between leafy trees",
+    "group": "land"
+   },
+   {
+    "id": "green-tall-grass",
+    "file": "sl26-green-tall-grass-t.webp",
+    "alt": "A green beyond a band of tall grass",
+    "group": "land"
+   },
+   {
+    "id": "pond-green-spruce-2",
+    "file": "sl26-pond-green-spruce-2-t.webp",
+    "alt": "A green across a pond with spruce behind",
+    "group": "land"
+   },
+   {
+    "id": "pond-reeds-golfers",
+    "file": "sl26-pond-reeds-golfers-t.webp",
+    "alt": "Golfers beyond a pond and reeds",
+    "group": "land"
+   },
+   {
+    "id": "pond-wild-edge",
+    "file": "sl26-pond-wild-edge-t.webp",
+    "alt": "A pond with wild grasses along its edge",
+    "group": "land"
+   },
+   {
+    "id": "ball-on-green",
+    "file": "sl26-ball-on-green-t.webp",
+    "alt": "A golf ball resting on a green",
+    "group": "land"
+   },
+   {
+    "id": "cart-path-bend",
+    "file": "sl26-cart-path-bend-t.webp",
+    "alt": "A cart path curving past a fairway and trees",
+    "group": "land"
+   },
+   {
+    "id": "canada-flag-pines",
+    "file": "sl26-canada-flag-pines-t.webp",
+    "alt": "A Canada flag on a green under tall pines",
+    "group": "land"
+   },
+   {
+    "id": "green-shrubs",
+    "file": "sl26-green-shrubs-t.webp",
+    "alt": "A green behind leafy shrubs on a summer day",
+    "group": "land"
+   },
+   {
+    "id": "canada-flag-fairway",
+    "file": "sl26-canada-flag-fairway-t.webp",
+    "alt": "A Canada flag on a green at the end of a fairway",
+    "group": "land"
+   },
+   {
+    "id": "canada-flag-bunker",
+    "file": "sl26-canada-flag-bunker-t.webp",
+    "alt": "A Canada flag on a green beyond a bunker",
+    "group": "land"
+   },
+   {
+    "id": "big-maple",
+    "file": "sl26-big-maple-t.webp",
+    "alt": "Golfers under a big maple beside a fairway",
+    "group": "land"
+   },
+   {
+    "id": "canada-flag-pond",
+    "file": "sl26-canada-flag-pond-t.webp",
+    "alt": "A Canada flag on a green beside a pond",
+    "group": "land"
+   },
+   {
+    "id": "fairway-old-trees",
+    "file": "sl26-fairway-old-trees-t.webp",
+    "alt": "A cart path winding past old trees and tall grass",
+    "group": "land"
+   },
+   {
+    "id": "rough-trees",
+    "file": "sl26-rough-trees-t.webp",
+    "alt": "Tall trees beyond the rough on a summer day",
+    "group": "land"
+   },
+   {
+    "id": "lone-tree-fairway",
+    "file": "sl26-lone-tree-fairway-t.webp",
+    "alt": "A lone shade tree on a wide fairway",
+    "group": "land"
+   },
+   {
+    "id": "fairway-tree-shade",
+    "file": "sl26-fairway-tree-shade-t.webp",
+    "alt": "A fairway seen from the shade of a tree",
+    "group": "land"
+   },
+   {
+    "id": "pond-through-spruce",
+    "file": "sl26-pond-through-spruce-t.webp",
+    "alt": "A pond seen through spruce branches",
+    "group": "land"
+   },
+   {
+    "id": "geese-fairway",
+    "file": "sl26-geese-fairway-t.webp",
+    "alt": "Geese walking across a fairway",
+    "group": "land"
+   },
+   {
+    "id": "cart-path-trees",
+    "file": "sl26-cart-path-trees-t.webp",
+    "alt": "A cart path winding under trees",
+    "group": "land"
+   },
+   {
+    "id": "pond-sky-reflection",
+    "file": "sl26-pond-sky-reflection-t.webp",
+    "alt": "Clouds reflected in a pond edged with reeds",
+    "group": "land"
+   },
+   {
+    "id": "white-chairs-close",
+    "file": "sl26-white-chairs-close-t.webp",
+    "alt": "Two white chairs on the grass in the shade",
+    "group": "land"
+   },
+   {
+    "id": "pond-spruce-blue",
+    "file": "sl26-pond-spruce-blue-t.webp",
+    "alt": "A blue pond seen past spruce branches",
+    "group": "land"
+   },
+   {
+    "id": "bunker-wide-trees",
+    "file": "sl26-bunker-wide-trees-t.webp",
+    "alt": "A wide bunker in front of a green and leafy trees",
+    "group": "land"
+   },
+   {
+    "id": "ducklings-pond",
+    "file": "sl26-ducklings-pond-t.webp",
+    "alt": "Ducklings swimming on a green pond",
+    "group": "land"
+   },
+   {
+    "id": "morning-ponds",
+    "file": "sl26-morning-ponds-t.webp",
+    "alt": "Morning light over two ponds, pines and bunkers at Spring Lakes, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "golden-flare",
+    "file": "sl26-golden-flare-t.webp",
+    "alt": "The sun setting over fairways and bunkers at Spring Lakes, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "property-wide",
+    "file": "sl26-property-wide-t.webp",
+    "alt": "Aerial view across Spring Lakes with the island green and the clubhouse",
+    "group": "drone"
+   },
+   {
+    "id": "property-sky",
+    "file": "sl26-property-sky-t.webp",
+    "alt": "The whole of Spring Lakes from high above, ponds and fairways under a wide sky",
+    "group": "drone"
+   },
+   {
+    "id": "dusk-fairway",
+    "file": "sl26-dusk-fairway-t.webp",
+    "alt": "Dusk over a fairway and bunkers, with the clubhouse in the trees",
+    "group": "drone"
+   },
+   {
+    "id": "island-green",
+    "file": "sl26-island-green-t.webp",
+    "alt": "The island green beside the clubhouse, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "golden-fairways",
+    "file": "sl26-golden-fairways-t.webp",
+    "alt": "Golden evening light over fairways, ponds and bunkers, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "clubhouse-aerial",
+    "file": "sl26-clubhouse-aerial-t.webp",
+    "alt": "The clubhouse and the island green from the air",
+    "group": "drone"
+   },
+   {
+    "id": "ponds-wide",
+    "file": "sl26-ponds-wide-t.webp",
+    "alt": "Wide aerial view of fairways, ponds and bunkers at Spring Lakes",
+    "group": "drone"
+   },
+   {
+    "id": "ponds-above",
+    "file": "sl26-ponds-above-t.webp",
+    "alt": "Two ponds, a green and winding cart paths seen from straight above",
+    "group": "drone"
+   },
+   {
+    "id": "figure-eight-pond",
+    "file": "sl26-figure-eight-pond-t.webp",
+    "alt": "A figure eight pond ringed by bunkers, seen from straight above",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-golden-haze",
+    "file": "sl26-aerial-golden-haze-t.webp",
+    "alt": "Evening haze over the fairways and bunkers of Spring Lakes, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-clubhouse-pond",
+    "file": "sl26-aerial-clubhouse-pond-t.webp",
+    "alt": "The clubhouse roof above a winding pond and fairways, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-hazy-wide",
+    "file": "sl26-aerial-hazy-wide-t.webp",
+    "alt": "A wide aerial view across the fairways in soft evening light",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-ponds-evening",
+    "file": "sl26-aerial-ponds-evening-t.webp",
+    "alt": "Ponds, bunkers and long tree shadows across Spring Lakes in the evening, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-fairways-shadow",
+    "file": "sl26-aerial-fairways-shadow-t.webp",
+    "alt": "Long evening shadows across fairways and ponds, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-golden-clubhouse",
+    "file": "sl26-aerial-golden-clubhouse-t.webp",
+    "alt": "Golden light over the clubhouse and the fairways around it, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-clubhouse-above",
+    "file": "sl26-aerial-clubhouse-above-t.webp",
+    "alt": "The clubhouse and nearby greens seen from straight above",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-ponds-trees",
+    "file": "sl26-aerial-ponds-trees-t.webp",
+    "alt": "Dark ponds and rows of trees between the fairways, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-sunset-low",
+    "file": "sl26-aerial-sunset-low-t.webp",
+    "alt": "Low evening sun over the fairways and white bunkers, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-clubhouse-golden",
+    "file": "sl26-aerial-clubhouse-golden-t.webp",
+    "alt": "The clubhouse and a ring of greens in evening light, seen from above",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-evening-glow",
+    "file": "sl26-aerial-evening-glow-t.webp",
+    "alt": "The evening glow across the course and the clubhouse, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-golden-mist",
+    "file": "sl26-aerial-golden-mist-t.webp",
+    "alt": "A golden mist over the fairways at the end of the day, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-greens-ponds",
+    "file": "sl26-aerial-greens-ponds-t.webp",
+    "alt": "Greens, ponds and cart paths across Spring Lakes, seen from the air",
     "group": "drone"
    },
    {
@@ -1483,7 +2641,7 @@
  },
  "home:g05": {
   "label": "Home page, Golf Academy card",
-  "current": "sl26-coach-watching-m.webp",
+  "current": "academy-panel-card.webp",
   "options": [
    {
     "id": "chip-shot",
@@ -1549,6 +2707,12 @@
     "id": "camp-range",
     "file": "sl26-camp-range-t.webp",
     "alt": "Campers hitting balls on the range with coaches among them",
+    "group": "play"
+   },
+   {
+    "id": "coach-watching",
+    "file": "sl26-coach-watching-t.webp",
+    "alt": "A young golfer finishing a swing on the range while a coach watches",
     "group": "play"
    },
    {
@@ -2053,12 +3217,6 @@
     "id": "aerial-greens-ponds",
     "file": "sl26-aerial-greens-ponds-t.webp",
     "alt": "Greens, ponds and cart paths across Spring Lakes, seen from the air",
-    "group": "drone"
-   },
-   {
-    "id": "aerial-sunset-bunkers",
-    "file": "sl26-aerial-sunset-bunkers-t.webp",
-    "alt": "Sunset light over bunkers and fairways, seen from the air",
     "group": "drone"
    },
    {
@@ -2638,9 +3796,1179 @@
     "group": "drone"
    },
    {
-    "id": "aerial-sunset-bunkers",
-    "file": "sl26-aerial-sunset-bunkers-t.webp",
-    "alt": "Sunset light over bunkers and fairways, seen from the air",
+    "id": "aerial-morning-clubhouse",
+    "file": "sl26-aerial-morning-clubhouse-t.webp",
+    "alt": "The clubhouse and surrounding greens on a summer morning, seen from above",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-pond-paths",
+    "file": "sl26-aerial-pond-paths-t.webp",
+    "alt": "A pond and winding cart paths beside the clubhouse, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-horizon",
+    "file": "sl26-aerial-horizon-t.webp",
+    "alt": "The course stretching to the horizon under an evening sky, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-midday-clubhouse",
+    "file": "sl26-aerial-midday-clubhouse-t.webp",
+    "alt": "The clubhouse and greens on a bright summer day, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-green-bunkers",
+    "file": "sl26-aerial-green-bunkers-t.webp",
+    "alt": "A green ringed by bunkers near the clubhouse, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-evening-low",
+    "file": "sl26-aerial-evening-low-t.webp",
+    "alt": "Evening light over the clubhouse grounds and fairways, seen low from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-fairway-rows",
+    "file": "sl26-aerial-fairway-rows-t.webp",
+    "alt": "Parallel fairways lined with trees, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-clubhouse-tall",
+    "file": "sl26-aerial-clubhouse-tall-t.webp",
+    "alt": "The clubhouse, greens and bunkers seen from high above",
+    "group": "drone"
+   }
+  ]
+ },
+ "golf:course-north": {
+  "label": "Golf page, North Course card",
+  "current": "sl26-golden-fairways-m.webp",
+  "options": [
+   {
+    "id": "bunker-blue-sky",
+    "file": "sl26-bunker-blue-sky-t.webp",
+    "alt": "A bunker and fairway under a blue summer sky",
+    "group": "land"
+   },
+   {
+    "id": "green-big-sky",
+    "file": "sl26-green-big-sky-t.webp",
+    "alt": "A green on the East Course under a big summer sky",
+    "group": "land"
+   },
+   {
+    "id": "storm-fairway",
+    "file": "sl26-storm-fairway-t.webp",
+    "alt": "Storm clouds building over a fairway",
+    "group": "land"
+   },
+   {
+    "id": "bunker-big-sky",
+    "file": "sl26-bunker-big-sky-t.webp",
+    "alt": "A greenside bunker under a wide sky",
+    "group": "land"
+   },
+   {
+    "id": "pond-pines",
+    "file": "sl26-pond-pines-t.webp",
+    "alt": "A pond edged with reeds and tall pines",
+    "group": "land"
+   },
+   {
+    "id": "flag-green-pond",
+    "file": "sl26-flag-green-pond-t.webp",
+    "alt": "A Canada flag on a green beside a pond",
+    "group": "land"
+   },
+   {
+    "id": "pond-reflection",
+    "file": "sl26-pond-reflection-t.webp",
+    "alt": "Golfers on a green, reflected in a pond",
+    "group": "land"
+   },
+   {
+    "id": "fescue",
+    "file": "sl26-fescue-t.webp",
+    "alt": "Tall fescue in front of a line of spruce",
+    "group": "land"
+   },
+   {
+    "id": "swan",
+    "file": "sl26-swan-t.webp",
+    "alt": "A swan on one of the ponds",
+    "group": "land"
+   },
+   {
+    "id": "sun-rays",
+    "file": "sl26-sun-rays-t.webp",
+    "alt": "Sun rays breaking through storm cloud over a fairway",
+    "group": "land"
+   },
+   {
+    "id": "green-bunker",
+    "file": "sl26-green-bunker-t.webp",
+    "alt": "A green and bunker framed by maples",
+    "group": "land"
+   },
+   {
+    "id": "pond-channel",
+    "file": "sl26-pond-channel-t.webp",
+    "alt": "A quiet channel of water between reeds and willows",
+    "group": "land"
+   },
+   {
+    "id": "fairway-summer-trees",
+    "file": "sl26-fairway-summer-trees-t.webp",
+    "alt": "A wide fairway under a summer sky with trees in the distance",
+    "group": "land"
+   },
+   {
+    "id": "fairway-blue-sky",
+    "file": "sl26-fairway-blue-sky-t.webp",
+    "alt": "A freshly mown fairway under a deep blue sky",
+    "group": "land"
+   },
+   {
+    "id": "bunker-green-wide",
+    "file": "sl26-bunker-green-wide-t.webp",
+    "alt": "A large greenside bunker in front of a green",
+    "group": "land"
+   },
+   {
+    "id": "green-sprinkler",
+    "file": "sl26-green-sprinkler-t.webp",
+    "alt": "A sprinkler misting a green edged with tall grass",
+    "group": "land"
+   },
+   {
+    "id": "pond-green-spruce",
+    "file": "sl26-pond-green-spruce-t.webp",
+    "alt": "A green beyond a pond with spruce trees behind",
+    "group": "land"
+   },
+   {
+    "id": "maples-shade",
+    "file": "sl26-maples-shade-t.webp",
+    "alt": "Golfers in the shade of big maples beside a fairway",
+    "group": "land"
+   },
+   {
+    "id": "fairway-fescue-edge",
+    "file": "sl26-fairway-fescue-edge-t.webp",
+    "alt": "A golfer walking a fairway framed by tall fescue",
+    "group": "land"
+   },
+   {
+    "id": "pond-reeds-wide",
+    "file": "sl26-pond-reeds-wide-t.webp",
+    "alt": "Reeds and still water in front of a distant green",
+    "group": "land"
+   },
+   {
+    "id": "canada-flag-spruce",
+    "file": "sl26-canada-flag-spruce-t.webp",
+    "alt": "A Canada flag on a green in front of tall spruce",
+    "group": "land"
+   },
+   {
+    "id": "maple-green",
+    "file": "sl26-maple-green-t.webp",
+    "alt": "A broad maple beside a green on a summer day",
+    "group": "land"
+   },
+   {
+    "id": "fairway-spruce-line",
+    "file": "sl26-fairway-spruce-line-t.webp",
+    "alt": "A fairway lined with spruce trees",
+    "group": "land"
+   },
+   {
+    "id": "fairway-cloud-sky",
+    "file": "sl26-fairway-cloud-sky-t.webp",
+    "alt": "A golfer on a fairway under a blue sky with white clouds",
+    "group": "land"
+   },
+   {
+    "id": "green-spruce-wide",
+    "file": "sl26-green-spruce-wide-t.webp",
+    "alt": "A wide green with a line of spruce behind it",
+    "group": "land"
+   },
+   {
+    "id": "canada-flag-green",
+    "file": "sl26-canada-flag-green-t.webp",
+    "alt": "A Canada flag on a green with a tall spruce behind",
+    "group": "land"
+   },
+   {
+    "id": "green-summer-clouds",
+    "file": "sl26-green-summer-clouds-t.webp",
+    "alt": "Golfers on a green under summer clouds",
+    "group": "land"
+   },
+   {
+    "id": "fairway-bunkers-blue",
+    "file": "sl26-fairway-bunkers-blue-t.webp",
+    "alt": "Two golfers walking up a fairway between bunkers under a blue sky",
+    "group": "land"
+   },
+   {
+    "id": "green-trees-sunny",
+    "file": "sl26-green-trees-sunny-t.webp",
+    "alt": "A sunny green surrounded by leafy trees",
+    "group": "land"
+   },
+   {
+    "id": "pond-reeds-green",
+    "file": "sl26-pond-reeds-green-t.webp",
+    "alt": "Reeds along a pond with a green beyond",
+    "group": "land"
+   },
+   {
+    "id": "green-wildflowers",
+    "file": "sl26-green-wildflowers-t.webp",
+    "alt": "Two golfers on a green behind a fringe of wildflowers",
+    "group": "land"
+   },
+   {
+    "id": "bunker-carts-trees",
+    "file": "sl26-bunker-carts-trees-t.webp",
+    "alt": "A bunker in the foreground with carts and tall trees beyond",
+    "group": "land"
+   },
+   {
+    "id": "tree-frame-green",
+    "file": "sl26-tree-frame-green-t.webp",
+    "alt": "A green framed by the branches of a large tree",
+    "group": "land"
+   },
+   {
+    "id": "green-copper-beech",
+    "file": "sl26-green-copper-beech-t.webp",
+    "alt": "A green with a copper beech and spruce behind it",
+    "group": "land"
+   },
+   {
+    "id": "maples-tee",
+    "file": "sl26-maples-tee-t.webp",
+    "alt": "Maples beside a tee box on a summer day",
+    "group": "land"
+   },
+   {
+    "id": "green-leafy-trees",
+    "file": "sl26-green-leafy-trees-t.webp",
+    "alt": "A green tucked among leafy trees",
+    "group": "land"
+   },
+   {
+    "id": "pond-reeds-spruce",
+    "file": "sl26-pond-reeds-spruce-t.webp",
+    "alt": "A pond lined with reeds and spruce",
+    "group": "land"
+   },
+   {
+    "id": "bunker-edge-tall",
+    "file": "sl26-bunker-edge-tall-t.webp",
+    "alt": "The curved edge of a bunker under a bright sky",
+    "group": "land"
+   },
+   {
+    "id": "bunker-trees-cart",
+    "file": "sl26-bunker-trees-cart-t.webp",
+    "alt": "A bunker in front of tall trees with a cart in the distance",
+    "group": "land"
+   },
+   {
+    "id": "green-blue-sky-trees",
+    "file": "sl26-green-blue-sky-trees-t.webp",
+    "alt": "A green under a blue sky with tall trees around it",
+    "group": "land"
+   },
+   {
+    "id": "fairway-trees-sunny",
+    "file": "sl26-fairway-trees-sunny-t.webp",
+    "alt": "Golfers on a sunny fairway between leafy trees",
+    "group": "land"
+   },
+   {
+    "id": "green-tall-grass",
+    "file": "sl26-green-tall-grass-t.webp",
+    "alt": "A green beyond a band of tall grass",
+    "group": "land"
+   },
+   {
+    "id": "pond-green-spruce-2",
+    "file": "sl26-pond-green-spruce-2-t.webp",
+    "alt": "A green across a pond with spruce behind",
+    "group": "land"
+   },
+   {
+    "id": "pond-reeds-golfers",
+    "file": "sl26-pond-reeds-golfers-t.webp",
+    "alt": "Golfers beyond a pond and reeds",
+    "group": "land"
+   },
+   {
+    "id": "pond-wild-edge",
+    "file": "sl26-pond-wild-edge-t.webp",
+    "alt": "A pond with wild grasses along its edge",
+    "group": "land"
+   },
+   {
+    "id": "ball-on-green",
+    "file": "sl26-ball-on-green-t.webp",
+    "alt": "A golf ball resting on a green",
+    "group": "land"
+   },
+   {
+    "id": "cart-path-bend",
+    "file": "sl26-cart-path-bend-t.webp",
+    "alt": "A cart path curving past a fairway and trees",
+    "group": "land"
+   },
+   {
+    "id": "canada-flag-pines",
+    "file": "sl26-canada-flag-pines-t.webp",
+    "alt": "A Canada flag on a green under tall pines",
+    "group": "land"
+   },
+   {
+    "id": "green-shrubs",
+    "file": "sl26-green-shrubs-t.webp",
+    "alt": "A green behind leafy shrubs on a summer day",
+    "group": "land"
+   },
+   {
+    "id": "canada-flag-fairway",
+    "file": "sl26-canada-flag-fairway-t.webp",
+    "alt": "A Canada flag on a green at the end of a fairway",
+    "group": "land"
+   },
+   {
+    "id": "canada-flag-bunker",
+    "file": "sl26-canada-flag-bunker-t.webp",
+    "alt": "A Canada flag on a green beyond a bunker",
+    "group": "land"
+   },
+   {
+    "id": "big-maple",
+    "file": "sl26-big-maple-t.webp",
+    "alt": "Golfers under a big maple beside a fairway",
+    "group": "land"
+   },
+   {
+    "id": "canada-flag-pond",
+    "file": "sl26-canada-flag-pond-t.webp",
+    "alt": "A Canada flag on a green beside a pond",
+    "group": "land"
+   },
+   {
+    "id": "fairway-old-trees",
+    "file": "sl26-fairway-old-trees-t.webp",
+    "alt": "A cart path winding past old trees and tall grass",
+    "group": "land"
+   },
+   {
+    "id": "rough-trees",
+    "file": "sl26-rough-trees-t.webp",
+    "alt": "Tall trees beyond the rough on a summer day",
+    "group": "land"
+   },
+   {
+    "id": "lone-tree-fairway",
+    "file": "sl26-lone-tree-fairway-t.webp",
+    "alt": "A lone shade tree on a wide fairway",
+    "group": "land"
+   },
+   {
+    "id": "fairway-tree-shade",
+    "file": "sl26-fairway-tree-shade-t.webp",
+    "alt": "A fairway seen from the shade of a tree",
+    "group": "land"
+   },
+   {
+    "id": "pond-through-spruce",
+    "file": "sl26-pond-through-spruce-t.webp",
+    "alt": "A pond seen through spruce branches",
+    "group": "land"
+   },
+   {
+    "id": "geese-fairway",
+    "file": "sl26-geese-fairway-t.webp",
+    "alt": "Geese walking across a fairway",
+    "group": "land"
+   },
+   {
+    "id": "cart-path-trees",
+    "file": "sl26-cart-path-trees-t.webp",
+    "alt": "A cart path winding under trees",
+    "group": "land"
+   },
+   {
+    "id": "pond-sky-reflection",
+    "file": "sl26-pond-sky-reflection-t.webp",
+    "alt": "Clouds reflected in a pond edged with reeds",
+    "group": "land"
+   },
+   {
+    "id": "white-chairs-close",
+    "file": "sl26-white-chairs-close-t.webp",
+    "alt": "Two white chairs on the grass in the shade",
+    "group": "land"
+   },
+   {
+    "id": "pond-spruce-blue",
+    "file": "sl26-pond-spruce-blue-t.webp",
+    "alt": "A blue pond seen past spruce branches",
+    "group": "land"
+   },
+   {
+    "id": "bunker-wide-trees",
+    "file": "sl26-bunker-wide-trees-t.webp",
+    "alt": "A wide bunker in front of a green and leafy trees",
+    "group": "land"
+   },
+   {
+    "id": "ducklings-pond",
+    "file": "sl26-ducklings-pond-t.webp",
+    "alt": "Ducklings swimming on a green pond",
+    "group": "land"
+   },
+   {
+    "id": "morning-ponds",
+    "file": "sl26-morning-ponds-t.webp",
+    "alt": "Morning light over two ponds, pines and bunkers at Spring Lakes, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "golden-flare",
+    "file": "sl26-golden-flare-t.webp",
+    "alt": "The sun setting over fairways and bunkers at Spring Lakes, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "property-wide",
+    "file": "sl26-property-wide-t.webp",
+    "alt": "Aerial view across Spring Lakes with the island green and the clubhouse",
+    "group": "drone"
+   },
+   {
+    "id": "property-sky",
+    "file": "sl26-property-sky-t.webp",
+    "alt": "The whole of Spring Lakes from high above, ponds and fairways under a wide sky",
+    "group": "drone"
+   },
+   {
+    "id": "dusk-fairway",
+    "file": "sl26-dusk-fairway-t.webp",
+    "alt": "Dusk over a fairway and bunkers, with the clubhouse in the trees",
+    "group": "drone"
+   },
+   {
+    "id": "island-green",
+    "file": "sl26-island-green-t.webp",
+    "alt": "The island green beside the clubhouse, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "clubhouse-aerial",
+    "file": "sl26-clubhouse-aerial-t.webp",
+    "alt": "The clubhouse and the island green from the air",
+    "group": "drone"
+   },
+   {
+    "id": "ponds-wide",
+    "file": "sl26-ponds-wide-t.webp",
+    "alt": "Wide aerial view of fairways, ponds and bunkers at Spring Lakes",
+    "group": "drone"
+   },
+   {
+    "id": "ponds-above",
+    "file": "sl26-ponds-above-t.webp",
+    "alt": "Two ponds, a green and winding cart paths seen from straight above",
+    "group": "drone"
+   },
+   {
+    "id": "south-sunset",
+    "file": "sl26-south-sunset-t.webp",
+    "alt": "Evening light over bunkers, fairways and a pond at Spring Lakes, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "figure-eight-pond",
+    "file": "sl26-figure-eight-pond-t.webp",
+    "alt": "A figure eight pond ringed by bunkers, seen from straight above",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-golden-haze",
+    "file": "sl26-aerial-golden-haze-t.webp",
+    "alt": "Evening haze over the fairways and bunkers of Spring Lakes, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-clubhouse-pond",
+    "file": "sl26-aerial-clubhouse-pond-t.webp",
+    "alt": "The clubhouse roof above a winding pond and fairways, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-hazy-wide",
+    "file": "sl26-aerial-hazy-wide-t.webp",
+    "alt": "A wide aerial view across the fairways in soft evening light",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-ponds-evening",
+    "file": "sl26-aerial-ponds-evening-t.webp",
+    "alt": "Ponds, bunkers and long tree shadows across Spring Lakes in the evening, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-fairways-shadow",
+    "file": "sl26-aerial-fairways-shadow-t.webp",
+    "alt": "Long evening shadows across fairways and ponds, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-golden-clubhouse",
+    "file": "sl26-aerial-golden-clubhouse-t.webp",
+    "alt": "Golden light over the clubhouse and the fairways around it, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-clubhouse-above",
+    "file": "sl26-aerial-clubhouse-above-t.webp",
+    "alt": "The clubhouse and nearby greens seen from straight above",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-ponds-trees",
+    "file": "sl26-aerial-ponds-trees-t.webp",
+    "alt": "Dark ponds and rows of trees between the fairways, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-sunset-low",
+    "file": "sl26-aerial-sunset-low-t.webp",
+    "alt": "Low evening sun over the fairways and white bunkers, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-clubhouse-golden",
+    "file": "sl26-aerial-clubhouse-golden-t.webp",
+    "alt": "The clubhouse and a ring of greens in evening light, seen from above",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-evening-glow",
+    "file": "sl26-aerial-evening-glow-t.webp",
+    "alt": "The evening glow across the course and the clubhouse, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-golden-mist",
+    "file": "sl26-aerial-golden-mist-t.webp",
+    "alt": "A golden mist over the fairways at the end of the day, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-greens-ponds",
+    "file": "sl26-aerial-greens-ponds-t.webp",
+    "alt": "Greens, ponds and cart paths across Spring Lakes, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-morning-clubhouse",
+    "file": "sl26-aerial-morning-clubhouse-t.webp",
+    "alt": "The clubhouse and surrounding greens on a summer morning, seen from above",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-pond-paths",
+    "file": "sl26-aerial-pond-paths-t.webp",
+    "alt": "A pond and winding cart paths beside the clubhouse, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-horizon",
+    "file": "sl26-aerial-horizon-t.webp",
+    "alt": "The course stretching to the horizon under an evening sky, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-midday-clubhouse",
+    "file": "sl26-aerial-midday-clubhouse-t.webp",
+    "alt": "The clubhouse and greens on a bright summer day, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-green-bunkers",
+    "file": "sl26-aerial-green-bunkers-t.webp",
+    "alt": "A green ringed by bunkers near the clubhouse, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-evening-low",
+    "file": "sl26-aerial-evening-low-t.webp",
+    "alt": "Evening light over the clubhouse grounds and fairways, seen low from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-fairway-rows",
+    "file": "sl26-aerial-fairway-rows-t.webp",
+    "alt": "Parallel fairways lined with trees, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-clubhouse-tall",
+    "file": "sl26-aerial-clubhouse-tall-t.webp",
+    "alt": "The clubhouse, greens and bunkers seen from high above",
+    "group": "drone"
+   }
+  ]
+ },
+ "golf:course-south": {
+  "label": "Golf page, South Course card",
+  "current": "sl26-south-sunset-m.webp",
+  "options": [
+   {
+    "id": "bunker-blue-sky",
+    "file": "sl26-bunker-blue-sky-t.webp",
+    "alt": "A bunker and fairway under a blue summer sky",
+    "group": "land"
+   },
+   {
+    "id": "green-big-sky",
+    "file": "sl26-green-big-sky-t.webp",
+    "alt": "A green on the East Course under a big summer sky",
+    "group": "land"
+   },
+   {
+    "id": "storm-fairway",
+    "file": "sl26-storm-fairway-t.webp",
+    "alt": "Storm clouds building over a fairway",
+    "group": "land"
+   },
+   {
+    "id": "bunker-big-sky",
+    "file": "sl26-bunker-big-sky-t.webp",
+    "alt": "A greenside bunker under a wide sky",
+    "group": "land"
+   },
+   {
+    "id": "pond-pines",
+    "file": "sl26-pond-pines-t.webp",
+    "alt": "A pond edged with reeds and tall pines",
+    "group": "land"
+   },
+   {
+    "id": "flag-green-pond",
+    "file": "sl26-flag-green-pond-t.webp",
+    "alt": "A Canada flag on a green beside a pond",
+    "group": "land"
+   },
+   {
+    "id": "pond-reflection",
+    "file": "sl26-pond-reflection-t.webp",
+    "alt": "Golfers on a green, reflected in a pond",
+    "group": "land"
+   },
+   {
+    "id": "fescue",
+    "file": "sl26-fescue-t.webp",
+    "alt": "Tall fescue in front of a line of spruce",
+    "group": "land"
+   },
+   {
+    "id": "swan",
+    "file": "sl26-swan-t.webp",
+    "alt": "A swan on one of the ponds",
+    "group": "land"
+   },
+   {
+    "id": "sun-rays",
+    "file": "sl26-sun-rays-t.webp",
+    "alt": "Sun rays breaking through storm cloud over a fairway",
+    "group": "land"
+   },
+   {
+    "id": "green-bunker",
+    "file": "sl26-green-bunker-t.webp",
+    "alt": "A green and bunker framed by maples",
+    "group": "land"
+   },
+   {
+    "id": "pond-channel",
+    "file": "sl26-pond-channel-t.webp",
+    "alt": "A quiet channel of water between reeds and willows",
+    "group": "land"
+   },
+   {
+    "id": "fairway-summer-trees",
+    "file": "sl26-fairway-summer-trees-t.webp",
+    "alt": "A wide fairway under a summer sky with trees in the distance",
+    "group": "land"
+   },
+   {
+    "id": "fairway-blue-sky",
+    "file": "sl26-fairway-blue-sky-t.webp",
+    "alt": "A freshly mown fairway under a deep blue sky",
+    "group": "land"
+   },
+   {
+    "id": "bunker-green-wide",
+    "file": "sl26-bunker-green-wide-t.webp",
+    "alt": "A large greenside bunker in front of a green",
+    "group": "land"
+   },
+   {
+    "id": "green-sprinkler",
+    "file": "sl26-green-sprinkler-t.webp",
+    "alt": "A sprinkler misting a green edged with tall grass",
+    "group": "land"
+   },
+   {
+    "id": "pond-green-spruce",
+    "file": "sl26-pond-green-spruce-t.webp",
+    "alt": "A green beyond a pond with spruce trees behind",
+    "group": "land"
+   },
+   {
+    "id": "maples-shade",
+    "file": "sl26-maples-shade-t.webp",
+    "alt": "Golfers in the shade of big maples beside a fairway",
+    "group": "land"
+   },
+   {
+    "id": "fairway-fescue-edge",
+    "file": "sl26-fairway-fescue-edge-t.webp",
+    "alt": "A golfer walking a fairway framed by tall fescue",
+    "group": "land"
+   },
+   {
+    "id": "pond-reeds-wide",
+    "file": "sl26-pond-reeds-wide-t.webp",
+    "alt": "Reeds and still water in front of a distant green",
+    "group": "land"
+   },
+   {
+    "id": "canada-flag-spruce",
+    "file": "sl26-canada-flag-spruce-t.webp",
+    "alt": "A Canada flag on a green in front of tall spruce",
+    "group": "land"
+   },
+   {
+    "id": "maple-green",
+    "file": "sl26-maple-green-t.webp",
+    "alt": "A broad maple beside a green on a summer day",
+    "group": "land"
+   },
+   {
+    "id": "fairway-spruce-line",
+    "file": "sl26-fairway-spruce-line-t.webp",
+    "alt": "A fairway lined with spruce trees",
+    "group": "land"
+   },
+   {
+    "id": "fairway-cloud-sky",
+    "file": "sl26-fairway-cloud-sky-t.webp",
+    "alt": "A golfer on a fairway under a blue sky with white clouds",
+    "group": "land"
+   },
+   {
+    "id": "green-spruce-wide",
+    "file": "sl26-green-spruce-wide-t.webp",
+    "alt": "A wide green with a line of spruce behind it",
+    "group": "land"
+   },
+   {
+    "id": "canada-flag-green",
+    "file": "sl26-canada-flag-green-t.webp",
+    "alt": "A Canada flag on a green with a tall spruce behind",
+    "group": "land"
+   },
+   {
+    "id": "green-summer-clouds",
+    "file": "sl26-green-summer-clouds-t.webp",
+    "alt": "Golfers on a green under summer clouds",
+    "group": "land"
+   },
+   {
+    "id": "fairway-bunkers-blue",
+    "file": "sl26-fairway-bunkers-blue-t.webp",
+    "alt": "Two golfers walking up a fairway between bunkers under a blue sky",
+    "group": "land"
+   },
+   {
+    "id": "green-trees-sunny",
+    "file": "sl26-green-trees-sunny-t.webp",
+    "alt": "A sunny green surrounded by leafy trees",
+    "group": "land"
+   },
+   {
+    "id": "pond-reeds-green",
+    "file": "sl26-pond-reeds-green-t.webp",
+    "alt": "Reeds along a pond with a green beyond",
+    "group": "land"
+   },
+   {
+    "id": "green-wildflowers",
+    "file": "sl26-green-wildflowers-t.webp",
+    "alt": "Two golfers on a green behind a fringe of wildflowers",
+    "group": "land"
+   },
+   {
+    "id": "bunker-carts-trees",
+    "file": "sl26-bunker-carts-trees-t.webp",
+    "alt": "A bunker in the foreground with carts and tall trees beyond",
+    "group": "land"
+   },
+   {
+    "id": "tree-frame-green",
+    "file": "sl26-tree-frame-green-t.webp",
+    "alt": "A green framed by the branches of a large tree",
+    "group": "land"
+   },
+   {
+    "id": "green-copper-beech",
+    "file": "sl26-green-copper-beech-t.webp",
+    "alt": "A green with a copper beech and spruce behind it",
+    "group": "land"
+   },
+   {
+    "id": "maples-tee",
+    "file": "sl26-maples-tee-t.webp",
+    "alt": "Maples beside a tee box on a summer day",
+    "group": "land"
+   },
+   {
+    "id": "green-leafy-trees",
+    "file": "sl26-green-leafy-trees-t.webp",
+    "alt": "A green tucked among leafy trees",
+    "group": "land"
+   },
+   {
+    "id": "pond-reeds-spruce",
+    "file": "sl26-pond-reeds-spruce-t.webp",
+    "alt": "A pond lined with reeds and spruce",
+    "group": "land"
+   },
+   {
+    "id": "bunker-edge-tall",
+    "file": "sl26-bunker-edge-tall-t.webp",
+    "alt": "The curved edge of a bunker under a bright sky",
+    "group": "land"
+   },
+   {
+    "id": "bunker-trees-cart",
+    "file": "sl26-bunker-trees-cart-t.webp",
+    "alt": "A bunker in front of tall trees with a cart in the distance",
+    "group": "land"
+   },
+   {
+    "id": "green-blue-sky-trees",
+    "file": "sl26-green-blue-sky-trees-t.webp",
+    "alt": "A green under a blue sky with tall trees around it",
+    "group": "land"
+   },
+   {
+    "id": "fairway-trees-sunny",
+    "file": "sl26-fairway-trees-sunny-t.webp",
+    "alt": "Golfers on a sunny fairway between leafy trees",
+    "group": "land"
+   },
+   {
+    "id": "green-tall-grass",
+    "file": "sl26-green-tall-grass-t.webp",
+    "alt": "A green beyond a band of tall grass",
+    "group": "land"
+   },
+   {
+    "id": "pond-green-spruce-2",
+    "file": "sl26-pond-green-spruce-2-t.webp",
+    "alt": "A green across a pond with spruce behind",
+    "group": "land"
+   },
+   {
+    "id": "pond-reeds-golfers",
+    "file": "sl26-pond-reeds-golfers-t.webp",
+    "alt": "Golfers beyond a pond and reeds",
+    "group": "land"
+   },
+   {
+    "id": "pond-wild-edge",
+    "file": "sl26-pond-wild-edge-t.webp",
+    "alt": "A pond with wild grasses along its edge",
+    "group": "land"
+   },
+   {
+    "id": "ball-on-green",
+    "file": "sl26-ball-on-green-t.webp",
+    "alt": "A golf ball resting on a green",
+    "group": "land"
+   },
+   {
+    "id": "cart-path-bend",
+    "file": "sl26-cart-path-bend-t.webp",
+    "alt": "A cart path curving past a fairway and trees",
+    "group": "land"
+   },
+   {
+    "id": "canada-flag-pines",
+    "file": "sl26-canada-flag-pines-t.webp",
+    "alt": "A Canada flag on a green under tall pines",
+    "group": "land"
+   },
+   {
+    "id": "green-shrubs",
+    "file": "sl26-green-shrubs-t.webp",
+    "alt": "A green behind leafy shrubs on a summer day",
+    "group": "land"
+   },
+   {
+    "id": "canada-flag-fairway",
+    "file": "sl26-canada-flag-fairway-t.webp",
+    "alt": "A Canada flag on a green at the end of a fairway",
+    "group": "land"
+   },
+   {
+    "id": "canada-flag-bunker",
+    "file": "sl26-canada-flag-bunker-t.webp",
+    "alt": "A Canada flag on a green beyond a bunker",
+    "group": "land"
+   },
+   {
+    "id": "big-maple",
+    "file": "sl26-big-maple-t.webp",
+    "alt": "Golfers under a big maple beside a fairway",
+    "group": "land"
+   },
+   {
+    "id": "canada-flag-pond",
+    "file": "sl26-canada-flag-pond-t.webp",
+    "alt": "A Canada flag on a green beside a pond",
+    "group": "land"
+   },
+   {
+    "id": "fairway-old-trees",
+    "file": "sl26-fairway-old-trees-t.webp",
+    "alt": "A cart path winding past old trees and tall grass",
+    "group": "land"
+   },
+   {
+    "id": "rough-trees",
+    "file": "sl26-rough-trees-t.webp",
+    "alt": "Tall trees beyond the rough on a summer day",
+    "group": "land"
+   },
+   {
+    "id": "lone-tree-fairway",
+    "file": "sl26-lone-tree-fairway-t.webp",
+    "alt": "A lone shade tree on a wide fairway",
+    "group": "land"
+   },
+   {
+    "id": "fairway-tree-shade",
+    "file": "sl26-fairway-tree-shade-t.webp",
+    "alt": "A fairway seen from the shade of a tree",
+    "group": "land"
+   },
+   {
+    "id": "pond-through-spruce",
+    "file": "sl26-pond-through-spruce-t.webp",
+    "alt": "A pond seen through spruce branches",
+    "group": "land"
+   },
+   {
+    "id": "geese-fairway",
+    "file": "sl26-geese-fairway-t.webp",
+    "alt": "Geese walking across a fairway",
+    "group": "land"
+   },
+   {
+    "id": "cart-path-trees",
+    "file": "sl26-cart-path-trees-t.webp",
+    "alt": "A cart path winding under trees",
+    "group": "land"
+   },
+   {
+    "id": "pond-sky-reflection",
+    "file": "sl26-pond-sky-reflection-t.webp",
+    "alt": "Clouds reflected in a pond edged with reeds",
+    "group": "land"
+   },
+   {
+    "id": "white-chairs-close",
+    "file": "sl26-white-chairs-close-t.webp",
+    "alt": "Two white chairs on the grass in the shade",
+    "group": "land"
+   },
+   {
+    "id": "pond-spruce-blue",
+    "file": "sl26-pond-spruce-blue-t.webp",
+    "alt": "A blue pond seen past spruce branches",
+    "group": "land"
+   },
+   {
+    "id": "bunker-wide-trees",
+    "file": "sl26-bunker-wide-trees-t.webp",
+    "alt": "A wide bunker in front of a green and leafy trees",
+    "group": "land"
+   },
+   {
+    "id": "ducklings-pond",
+    "file": "sl26-ducklings-pond-t.webp",
+    "alt": "Ducklings swimming on a green pond",
+    "group": "land"
+   },
+   {
+    "id": "morning-ponds",
+    "file": "sl26-morning-ponds-t.webp",
+    "alt": "Morning light over two ponds, pines and bunkers at Spring Lakes, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "golden-flare",
+    "file": "sl26-golden-flare-t.webp",
+    "alt": "The sun setting over fairways and bunkers at Spring Lakes, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "property-wide",
+    "file": "sl26-property-wide-t.webp",
+    "alt": "Aerial view across Spring Lakes with the island green and the clubhouse",
+    "group": "drone"
+   },
+   {
+    "id": "property-sky",
+    "file": "sl26-property-sky-t.webp",
+    "alt": "The whole of Spring Lakes from high above, ponds and fairways under a wide sky",
+    "group": "drone"
+   },
+   {
+    "id": "dusk-fairway",
+    "file": "sl26-dusk-fairway-t.webp",
+    "alt": "Dusk over a fairway and bunkers, with the clubhouse in the trees",
+    "group": "drone"
+   },
+   {
+    "id": "island-green",
+    "file": "sl26-island-green-t.webp",
+    "alt": "The island green beside the clubhouse, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "golden-fairways",
+    "file": "sl26-golden-fairways-t.webp",
+    "alt": "Golden evening light over fairways, ponds and bunkers, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "clubhouse-aerial",
+    "file": "sl26-clubhouse-aerial-t.webp",
+    "alt": "The clubhouse and the island green from the air",
+    "group": "drone"
+   },
+   {
+    "id": "ponds-wide",
+    "file": "sl26-ponds-wide-t.webp",
+    "alt": "Wide aerial view of fairways, ponds and bunkers at Spring Lakes",
+    "group": "drone"
+   },
+   {
+    "id": "ponds-above",
+    "file": "sl26-ponds-above-t.webp",
+    "alt": "Two ponds, a green and winding cart paths seen from straight above",
+    "group": "drone"
+   },
+   {
+    "id": "figure-eight-pond",
+    "file": "sl26-figure-eight-pond-t.webp",
+    "alt": "A figure eight pond ringed by bunkers, seen from straight above",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-golden-haze",
+    "file": "sl26-aerial-golden-haze-t.webp",
+    "alt": "Evening haze over the fairways and bunkers of Spring Lakes, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-clubhouse-pond",
+    "file": "sl26-aerial-clubhouse-pond-t.webp",
+    "alt": "The clubhouse roof above a winding pond and fairways, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-hazy-wide",
+    "file": "sl26-aerial-hazy-wide-t.webp",
+    "alt": "A wide aerial view across the fairways in soft evening light",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-ponds-evening",
+    "file": "sl26-aerial-ponds-evening-t.webp",
+    "alt": "Ponds, bunkers and long tree shadows across Spring Lakes in the evening, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-fairways-shadow",
+    "file": "sl26-aerial-fairways-shadow-t.webp",
+    "alt": "Long evening shadows across fairways and ponds, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-golden-clubhouse",
+    "file": "sl26-aerial-golden-clubhouse-t.webp",
+    "alt": "Golden light over the clubhouse and the fairways around it, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-clubhouse-above",
+    "file": "sl26-aerial-clubhouse-above-t.webp",
+    "alt": "The clubhouse and nearby greens seen from straight above",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-ponds-trees",
+    "file": "sl26-aerial-ponds-trees-t.webp",
+    "alt": "Dark ponds and rows of trees between the fairways, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-sunset-low",
+    "file": "sl26-aerial-sunset-low-t.webp",
+    "alt": "Low evening sun over the fairways and white bunkers, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-clubhouse-golden",
+    "file": "sl26-aerial-clubhouse-golden-t.webp",
+    "alt": "The clubhouse and a ring of greens in evening light, seen from above",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-evening-glow",
+    "file": "sl26-aerial-evening-glow-t.webp",
+    "alt": "The evening glow across the course and the clubhouse, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-golden-mist",
+    "file": "sl26-aerial-golden-mist-t.webp",
+    "alt": "A golden mist over the fairways at the end of the day, seen from the air",
+    "group": "drone"
+   },
+   {
+    "id": "aerial-greens-ponds",
+    "file": "sl26-aerial-greens-ponds-t.webp",
+    "alt": "Greens, ponds and cart paths across Spring Lakes, seen from the air",
     "group": "drone"
    },
    {
@@ -2695,7 +5023,7 @@
  },
  "golf-academy:g05": {
   "label": "Golf Academy page, top photo",
-  "current": "sl26-coach-grip.webp",
+  "current": "academy-panel.webp",
   "options": [
    {
     "id": "chip-shot",
@@ -2749,6 +5077,12 @@
     "id": "driver-swing",
     "file": "sl26-driver-swing-t.webp",
     "alt": "A member finishing a driver swing",
+    "group": "play"
+   },
+   {
+    "id": "coach-grip",
+    "file": "sl26-coach-grip-t.webp",
+    "alt": "A coach crouched on the range, setting a junior golfer's grip",
     "group": "play"
    },
    {
@@ -3415,12 +5749,6 @@
     "id": "aerial-greens-ponds",
     "file": "sl26-aerial-greens-ponds-t.webp",
     "alt": "Greens, ponds and cart paths across Spring Lakes, seen from the air",
-    "group": "drone"
-   },
-   {
-    "id": "aerial-sunset-bunkers",
-    "file": "sl26-aerial-sunset-bunkers-t.webp",
-    "alt": "Sunset light over bunkers and fairways, seen from the air",
     "group": "drone"
    },
    {
@@ -4117,12 +6445,6 @@
     "id": "aerial-greens-ponds",
     "file": "sl26-aerial-greens-ponds-t.webp",
     "alt": "Greens, ponds and cart paths across Spring Lakes, seen from the air",
-    "group": "drone"
-   },
-   {
-    "id": "aerial-sunset-bunkers",
-    "file": "sl26-aerial-sunset-bunkers-t.webp",
-    "alt": "Sunset light over bunkers and fairways, seen from the air",
     "group": "drone"
    },
    {
@@ -5785,12 +8107,6 @@
     "id": "aerial-greens-ponds",
     "file": "sl26-aerial-greens-ponds-t.webp",
     "alt": "Greens, ponds and cart paths across Spring Lakes, seen from the air",
-    "group": "drone"
-   },
-   {
-    "id": "aerial-sunset-bunkers",
-    "file": "sl26-aerial-sunset-bunkers-t.webp",
-    "alt": "Sunset light over bunkers and fairways, seen from the air",
     "group": "drone"
    },
    {
